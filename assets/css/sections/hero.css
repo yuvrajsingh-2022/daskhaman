@@ -1,0 +1,279 @@
+/* =================================================================== HERO (dish scroll banner) section css =================================================================== */
+/* A red "stamp" disc with a ring of heritage text rotating INSIDE its edge; the 12 dishes
+   pass across the middle of it. hero.js pins the section and page scroll moves through
+   all dishes. The home page is ONE FOLD: wheel / swipe / drag / keys drive an endless loop
+   (CLAUDE.md §8.2). The active dish name is a fitted "stamp lens" word: outlined on the
+   page, solid cream where the red stamp covers it.
+   .hero--static (no JS / reduced motion) = a plain swipe row with names under each dish. */
+.hero {
+    --disc: min(64vh, 58vw);   /* diameter of the stamp */
+    --disc-y: 53%;             /* vertical centre of the stamp (and of the dish row) */
+    --band-tilt: 10deg;        /* the dish band runs on a diagonal, like the reference marquee */
+    --word-size: 10vw;             /* base size of the name; hero.js scales it to fit */
+    --word-drop: .5;               /* name sits this share of the stamp below the dish row… */
+    --word-y: calc(var(--disc-y) + var(--disc) * var(--word-drop));
+
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 640px;
+    margin-bottom: 0;
+    overflow: hidden;
+    background: var(--surface-cream);
+    touch-action: none;   /* swipes drive the dish loop, not the page (static fallback resets it) */
+
+    /* ---- "Stamp lens" name: two identical layers. --outline sits under the stamp;
+       --fill sits over it, clipped to the stamp circle, so the word turns solid inside it. ---- */
+    & .hero__word {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        user-select: none;
+
+        &.hero__word--fill {
+            z-index: 2;
+            clip-path: circle(calc(var(--disc) / 2) at 50% var(--disc-y));
+        }
+    }
+
+    /* …and runs parallel to the tilted dish row, so the bowls never cover it */
+    & .hero__word-line {
+        position: absolute;
+        top: var(--word-y);
+        left: 50%;
+        display: block;
+        overflow: hidden;   /* masks the letters as they rise in */
+        padding-block: .06em;
+        font-family: var(--font-gloock);
+        font-size: var(--word-size);
+        line-height: 1;
+        letter-spacing: -.01em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        transform: translate(-50%, -50%);
+        transform-origin: 50% 50%;
+        rotate: var(--band-tilt);
+    }
+
+    & .hero__word--outline .hero__word-line {
+        color: transparent;
+        -webkit-text-stroke: .012em var(--ink);
+    }
+
+    & .hero__word--fill .hero__word-line { color: var(--surface-cream); }
+
+    & .hero__word-char { display: inline-block; }
+
+    /* ---- Backdrop: stamp disc + rotating text ---- */
+    & .hero__backdrop {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    & .hero__shape {
+        position: absolute;
+        top: var(--disc-y);
+        left: 50%;
+        width: var(--disc);
+        aspect-ratio: 1;
+        border-radius: var(--r-full);
+        background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent-red) 88%, var(--white)), var(--accent-red) 60%);
+        box-shadow: var(--shadow-lg);
+        transform: translate(-50%, -50%);
+
+        /* inner stamp lines, framing the text band */
+        &::before, &::after {
+            position: absolute;
+            border-radius: var(--r-full);
+            content: "";
+        }
+        &::before { inset: 3%; border: 1.5px solid color-mix(in srgb, var(--primary) 55%, transparent); }
+        &::after  { inset: 17%; border: 1.5px dashed color-mix(in srgb, var(--primary) 45%, transparent); }
+    }
+
+    /* Text ring sits exactly inside the band between the two stamp lines */
+    & .hero__ring {
+        position: absolute;
+        top: var(--disc-y);
+        left: 50%;
+        width: var(--disc);
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+    }
+
+    & .hero__ring-svg { width: 100%; height: 100%; }
+
+    & .hero__ring-text {
+        font-family: var(--font-gloock);
+        font-size: 64px; /* SVG user units inside a 1000-unit viewBox, not a CSS type size */
+        font-weight: 600;
+        letter-spacing: .06em;
+        fill: var(--primary);
+    }
+
+    /* ---- Stage: the dish row (centred on the stamp) ---- */
+    & .hero__stage {
+        position: absolute;
+        top: var(--disc-y);
+        left: -15%;
+        width: 130%;
+        z-index: 3;
+        height: calc(var(--disc) * .7);
+        transform: translateY(-50%) rotate(var(--band-tilt));
+    }
+
+    & .hero__track {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+        touch-action: pan-y;
+        user-select: none;
+
+        &.is-dragging { cursor: grabbing; }
+        &:focus-visible { outline-offset: -8px; }
+    }
+
+    & .hero__dish {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: clamp(150px, 19vw, 340px);
+        will-change: transform;
+    }
+
+    & .hero__dish-img {
+        width: 100%;
+        height: auto;
+        filter: drop-shadow(0 24px 24px rgba(43, 33, 24, .25));
+        pointer-events: none;
+    }
+
+    /* Names show under each dish only in the static fallback */
+    & .hero__dish-name { display: none; }
+
+    /* ---- Bottom: counter + cue (below the stamp) ---- */
+    & .hero__bottom {
+        position: absolute;
+        inset: auto 0 var(--sp15) 0;
+        z-index: 4;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--sp4);
+        text-align: center;
+        pointer-events: none;
+    }
+
+    & .hero__count {
+        font-size: var(--f12);
+        font-weight: 600;
+        letter-spacing: .2em;
+        color: var(--accent-red);
+    }
+
+    & .hero__cue {
+        font-size: var(--f12);
+        font-weight: 600;
+        letter-spacing: .25em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    /* ---- Scroll progress bar (left edge) ---- */
+    & .hero__progress {
+        position: absolute;
+        top: 50%;
+        left: var(--gutter);
+        width: 3px;
+        height: 30%;
+        border-radius: var(--r-full);
+        background: var(--line);
+        transform: translateY(-50%);
+        overflow: hidden;
+    }
+
+    & .hero__progress-bar {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: var(--accent-red);
+        transform: scaleY(0);
+        transform-origin: top;
+    }
+
+    /* ---- Pause / play the rotating text (WCAG 2.2.2) ---- */
+    & .hero__pause {
+        position: absolute;
+        right: var(--gutter);
+        bottom: var(--sp30);
+        z-index: 5;
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border: 1.5px solid currentColor;
+        border-radius: var(--r-full);
+        color: var(--ink);
+
+        &:hover { background: var(--ink); color: var(--white); }
+        & .hero__pause-icon--play { display: none; }
+        &[aria-pressed="true"] .hero__pause-icon--pause { display: none; }
+        &[aria-pressed="true"] .hero__pause-icon--play { display: block; }
+    }
+
+    /* ---- Static fallback (no JS / reduced motion) ---- */
+    &.hero--static {
+        touch-action: auto;
+
+        & .hero__track {
+            display: flex;
+            align-items: center;
+            gap: var(--g30);
+            padding-inline: var(--gutter);
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            cursor: auto;
+        }
+
+        & .hero__dish { position: relative; flex: 0 0 auto; scroll-snap-align: center; }
+
+        & .hero__dish-name {
+            display: block;
+            margin-top: var(--sp10);
+            font-family: var(--font-gloock);
+            font-size: var(--f20);
+            text-align: center;
+        }
+
+        & .hero__count, & .hero__word, & .hero__pause, & .hero__progress { display: none; }
+    }
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 991.98px) {
+    .hero {
+        --disc: min(64vh, 76vw);
+        --disc-y: 50%;
+        --band-tilt: 8deg;
+
+        & .hero__dish { width: 30vw; }
+        & .hero__progress { display: none; }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .hero {
+        --disc: 90vw;
+        --disc-y: 48%;
+        --band-tilt: 6deg;
+
+        min-height: 560px;
+
+        & .hero__dish { width: 44vw; }
+        & .hero__pause { bottom: var(--sp20); width: 36px; height: 36px; }
+    }
+}

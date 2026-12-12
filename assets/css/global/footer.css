@@ -1,0 +1,70 @@
+/* =================================================================== SITE FOOTER css =================================================================== */
+.site-footer {
+    padding-block: var(--sp80) var(--sp40);
+    background: var(--ink);
+    color: var(--white);
+
+    & .site-footer__grid {
+        display: grid;
+        grid-template-columns: 1.3fr 1.6fr .7fr;
+        gap: var(--sp50);
+        padding-bottom: var(--sp50);
+        border-bottom: 1px solid var(--muted);
+    }
+
+    & .site-footer__brand {
+        font-family: var(--font-gloock);
+        font-size: var(--f40);
+        font-weight: 700;
+        line-height: var(--lhTight);
+    }
+
+    & .site-footer__text {
+        margin-top: var(--sp15);
+        font-size: var(--f16);
+        color: var(--line);
+    }
+
+    & .site-footer__heading {
+        margin-bottom: var(--sp20);
+        font-family: var(--font-poppins);
+        font-size: var(--f14);
+        font-weight: 700;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+        color: var(--primary);
+    }
+
+    & .site-footer__ctas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--sp10);
+    }
+
+    & .site-footer__address {
+        font-size: var(--f16);
+        font-style: normal;
+        line-height: var(--bodyLh);
+        color: var(--line);
+    }
+
+    & .site-footer__link {
+        color: var(--white);
+        &:hover { color: var(--primary); }
+    }
+
+    & .site-footer__copy {
+        padding-top: var(--sp25);
+        font-size: var(--f14);
+        color: var(--line);
+    }
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 1199.98px) {
+    .site-footer .site-footer__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 575.98px) {
+    .site-footer .site-footer__grid { grid-template-columns: 1fr; gap: var(--sp40); }
+}

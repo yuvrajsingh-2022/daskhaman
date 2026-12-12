@@ -1,0 +1,485 @@
+/* ===================================================================
+   DAS KHAMAN — vendor.css (GLOBAL ONLY)
+   Tokens are PROPOSED (TOKENS.md, confirmed 2026-12-12) — no Figma source.
+   Closed to section code: every section gets its own file.
+   =================================================================== */
+
+/* ===================================================================
+   TOKENS
+   =================================================================== */
+:root {
+    /* COLORS — BRAND */
+    --primary-yellow: #F2C230;
+    --primary-yellow-dark: #D9A916;
+    --accent-green: #3F7D3A;
+    --accent-red: #C8402F;
+
+    /* COLORS — NEUTRALS */
+    --black: #1A140E;
+    --white: #FFFFFF;
+    --ink: #2B2118;
+    --muted: #6B5E50;
+    --line: #D8CBB3;
+    --surface-cream: #FBF6EC;
+    --surface-sand: #EADFC8;
+
+    /* ROLE ALIASES */
+    --text: var(--ink);
+    --primary: var(--primary-yellow);
+
+    /* FONTS */
+    --font-gloock: "Gloock", Georgia, serif;
+    --font-poppins: "Poppins", system-ui, sans-serif;
+
+    /* RAW TYPE SCALE (name==value) */
+    --f12: 12px;
+    --f14: 14px;
+    --f16: 16px;
+    --f18: 18px;
+    --f20: 20px;
+    --f24: 24px;
+    --f30: 30px;
+    --f40: 40px;
+    --f50: clamp(2.5rem, 2.375rem + 0.625vw, 3.125rem);        /* 50 - 40 */
+    --f70: clamp(3.4375rem, 3.25rem + 0.9375vw, 4.375rem);     /* 70 - 55 */
+    --f90: 90px;
+
+    --bodyLh: 1.6;
+    --lhTight: 1.05;
+
+    /* CONTAINER & SPACE */
+    --container: 1400px;
+    --gutter: 40px;
+    --sectionGap: 100px;
+    --sectiongapHalf: 50px;
+    --sp4: 4px;
+    --sp8: 8px;
+    --sp10: 10px;
+    --sp15: 15px;
+    --sp20: 20px;
+    --sp25: 25px;
+    --sp30: 30px;
+    --sp40: 40px;
+    --sp50: 50px;
+    --sp60: 60px;
+    --sp80: 80px;
+    --sp100: 100px;
+    --g30: 30px;
+
+    /* RADIUS / SHADOW / Z / EASE */
+    --r-sm: 8px;
+    --r-md: 16px;
+    --r-lg: 24px;
+    --r-xl: 40px;
+    --r-btn: 50px;
+    --r-full: 9999px;
+    --shadow-sm: 0 6px 16px rgba(43, 33, 24, .08);
+    --shadow-lg: 0 30px 60px rgba(43, 33, 24, .18);
+    --overlay: rgba(0, 0, 0, .55);
+    --z-sticky: 200;
+    --z-drop: 210;
+    --z-modal: 300;
+    --ease: .25s ease;
+    --ease-out: .3s cubic-bezier(.2, .7, .3, 1);
+    --transition: all .3s ease-in-out;
+
+    /* SCROLLBAR */
+    --scrollbar-width: 10px;
+    --scrollbar-thumb: var(--primary);
+    --scrollbar-thumb-hover: var(--primary-yellow-dark);
+
+    /* ---------------------------------------------------------------
+       GLOBAL BREAKPOINTS — container / gutter / gap / type tokens step
+       down here, so every layout using .container or these tokens
+       follows automatically.
+       --------------------------------------------------------------- */
+    @media (max-width: 1599.98px) {
+        --container: 1345px;
+    }
+    @media (max-width: 1439.98px) {
+        --container: 1290px;
+    }
+    @media (max-width: 1365.98px) {
+        --container: 1175px;
+    }
+    @media (max-width: 1199.98px) {
+        --container: 1065px;
+        --sectionGap: 60px;
+        --sectiongapHalf: 30px;
+        --g30: 25px;
+        --f14: 13px;
+        --f16: 15px;
+        --f18: 17px;
+        --f20: 18px;
+        --f24: 20px;
+        --f40: 35px;
+        --f50: 40px;
+        --f70: 55px;
+        --f90: 70px;
+        --sp25: 20px;
+        --sp30: 25px;
+        --sp40: 30px;
+        --sp50: 40px;
+        --sp60: 50px;
+        --sp80: 65px;
+        --sp100: 80px;
+    }
+    @media (max-width: 991.98px) {
+        --container: 960px;
+        --g30: 18px;
+        --f14: 12px;
+        --f16: 14px;
+        --f18: 15px;
+        --f20: 17px;
+        --f30: 25px;
+        --f90: 55px;
+        --sp25: 16px;
+        --sp30: 20px;
+        --sp40: 25px;
+        --sp50: 35px;
+        --sp60: 40px;
+        --sp80: 50px;
+        --sp100: 65px;
+    }
+    @media (max-width: 767.98px) {
+        --container: 100%;
+        --gutter: 30px;
+        --sectionGap: 50px;
+        --sectiongapHalf: 25px;
+        --g30: 15px;
+        --f18: 14px;
+        --f20: 16px;
+        --f24: 19px;
+        --f40: 30px;
+        --f90: 40px;
+        --sp25: 13px;
+        --sp30: 15px;
+        --sp40: 20px;
+        --sp50: 25px;
+        --sp60: 30px;
+        --sp80: 40px;
+        --sp100: 50px;
+    }
+    @media (max-width: 575.98px) {
+        --g30: 12px;
+        --f50: 30px;
+        --f70: 40px;
+        --f90: 30px;
+    }
+}
+
+/* ===================================================================
+   RESET / BASE
+   =================================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+[hidden] { display: none !important; }
+
+html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+}
+
+/* NOT nested under html — WebKit only honours these at the top level. */
+::-webkit-scrollbar { width: var(--scrollbar-width); }
+::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: var(--r-full);
+    &:hover { background: var(--scrollbar-thumb-hover); }
+}
+
+body {
+    font-family: var(--font-poppins);
+    font-size: var(--f16);
+    line-height: var(--bodyLh);
+    color: var(--text);
+    background: var(--surface-cream); /* confirmed deviation from boilerplate --white (TOKENS.md #3) */
+    -webkit-font-smoothing: antialiased;
+    font-synthesis-weight: none; /* Gloock has one weight — never fake-bold it */
+    overflow-x: clip;
+}
+
+img, video, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button {
+    border: 0; background: none; color: inherit;
+    font-family: inherit; cursor: pointer;
+    transition: var(--transition);
+}
+
+/* The one global vertical rhythm rule. Section padding stacks on top of this,
+   so the real gap between two sections is padding + sectionGap + padding. */
+main section { margin-bottom: var(--sectionGap); overflow-x: clip; }
+
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* ===================================================================
+   TYPOGRAPHY
+   =================================================================== */
+h1, h2, h3, h4 {
+    font-family: var(--font-gloock);
+    font-weight: 600;
+    line-height: var(--lhTight);
+    letter-spacing: -.02em;
+}
+h1 { font-size: var(--f90); }
+h2 { font-size: var(--f50); }
+h3 { font-size: var(--f30); }
+h4 { font-size: var(--f24); }
+
+h5, h6 {
+    font-family: var(--font-poppins);
+    font-weight: 700;
+    line-height: var(--lhTight);
+}
+h5 { font-size: var(--f20); }
+h6 { font-size: var(--f18); }
+
+p {
+    font-family: var(--font-poppins);
+    font-size: var(--f18);
+    line-height: var(--bodyLh);
+}
+p + p { margin-top: var(--sp20); }
+
+/* ===================================================================
+   LAYOUT UTILITIES
+   =================================================================== */
+.container {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+.sr-only {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0, 0, 0, 0); border: 0;
+}
+
+.skip-link {
+    position: fixed; inset-block-start: 0; inset-inline-start: 0;
+    z-index: var(--z-modal);
+    width: 0; height: 0; overflow: hidden;
+    background: var(--white); color: var(--ink);
+}
+.skip-link:focus {
+    width: auto; height: auto;
+    padding: var(--sp15) var(--sp25);
+    font-weight: 600; clip: auto;
+}
+
+/* ===================================================================
+   BUTTONS
+   =================================================================== */
+.btn {
+    display: block;
+    width: max-content;
+    padding: var(--sp15) var(--sp30);
+    border: 1.5px solid transparent;
+    border-radius: var(--r-btn);
+    font-family: var(--font-poppins);
+    font-size: var(--f16);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    transition: var(--transition);
+
+    /* Yellow fill, ink text — yellow is never used as text (TOKENS.md #4) */
+    &.btn-primary {
+        background: var(--primary);
+        color: var(--ink);
+        &:hover { background: var(--primary-yellow-dark); }
+    }
+    &.btn-secondary {
+        background: var(--ink);
+        color: var(--white);
+        &:hover { background: var(--black); }
+    }
+    &.btn-outline {
+        border-color: var(--ink);
+        color: var(--ink);
+        &:hover { background: var(--ink); color: var(--white); }
+    }
+
+    @media (max-width: 575.98px) {
+        width: 100%;
+        padding: var(--sp15) var(--sp20);
+        text-align: center;
+    }
+}
+
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp10);
+
+    & svg { width: 18px; height: 18px; }
+}
+
+/* The arrow link. The arrow is a masked SVG on ::after whose background-color is
+   currentColor, so it always matches the link's own colour and no section ever
+   writes arrow markup or arrow CSS. */
+.btn-link {
+    position: relative;
+    display: flex; align-items: center;
+    width: max-content; max-width: 100%;
+    font-family: var(--font-gloock);
+    font-size: var(--f18);
+
+    &::after {
+        flex: 0 0 auto;
+        width: 22px; height: 10px;
+        margin-left: var(--sp10);
+        background-color: currentColor;
+        content: '';
+        transition: var(--transition);
+        -webkit-mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 10" fill="none"><path d="M17 9L21 5L17 1M21 5H1" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat center;
+                mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 10" fill="none"><path d="M17 9L21 5L17 1M21 5H1" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat center;
+        -webkit-mask-size: contain;
+                mask-size: contain;
+    }
+    &:hover::after { margin-left: var(--sp20); }
+
+    &.btn-black  { color: var(--black); }
+    &.btn-accent { color: var(--accent-red); }
+}
+
+/* ===================================================================
+   SECTION TITLES
+   =================================================================== */
+/* One block for every section heading on the site. Sections never style
+   their own title — that is the whole point of this component. */
+.section-title-wrap {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: var(--sp10);
+    margin-bottom: var(--sp50);
+    text-align: center;
+
+    &:last-child { margin-bottom: 0; }
+
+    & .title-eyebrow {
+        font-size: var(--f14);
+        font-weight: 700;
+        letter-spacing: .2em;
+        text-transform: uppercase;
+        color: var(--accent-red);
+    }
+
+    & h2:not(.section-title) span { color: var(--accent-green); }
+
+    & .section-title-desc {
+        max-width: 640px;
+        margin-top: var(--sp10);
+        & p { font-size: var(--f20); }
+    }
+
+    &.section-title-left { align-items: flex-start; text-align: left; }
+}
+
+/* centred heading with a rule on each side */
+.section-title {
+    display: flex; align-items: center; justify-content: center;
+    gap: var(--sp30);
+    width: 100%;
+    text-align: center;
+
+    &::before, &::after {
+        flex: 1;
+        height: 1px;
+        max-width: min(50vw, 820px);
+        background: var(--black);
+        content: "";
+    }
+}
+
+.heading-accent span { color: var(--accent-green); }
+
+/* ===================================================================
+   SLIDERS — Slick 1.8.1 (core slick.min.css from cdnjs, NO slick-theme:
+   it ships an icon font). Arrows are inline SVG buttons in the markup.
+   (The hero dish track is a documented GSAP exception — CLAUDE.md §8.2.)
+   =================================================================== */
+[data-slider] {
+    --slider-gap: var(--g30);
+    --per-view: 1;
+
+    &[data-slider="cards"] { --per-view: 3; }
+    &[data-slider="logos"] { --per-view: 6; }
+
+    &:not(.slick-initialized) {
+        display: flex;
+        gap: var(--slider-gap);
+        overflow: hidden;
+
+        & > * {
+            flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--slider-gap)) / var(--per-view));
+        }
+    }
+
+    & .slick-list  { margin-inline: calc(var(--slider-gap) / -2); }
+    & .slick-track { display: flex; }
+    & .slick-slide {
+        height: auto;
+        margin-inline: calc(var(--slider-gap) / 2);
+    }
+
+    @media (max-width: 1199.98px) {
+        &[data-slider="cards"] { --per-view: 2; }
+        &[data-slider="logos"] { --per-view: 5; }
+    }
+    @media (max-width: 991.98px) {
+        &[data-slider="logos"] { --per-view: 4; }
+    }
+    @media (max-width: 767.98px) {
+        &[data-slider="cards"] { --per-view: 1; }
+        &[data-slider="logos"] { --per-view: 3; }
+    }
+    @media (max-width: 575.98px) {
+        &[data-slider="logos"] { --per-view: 2; }
+    }
+}
+
+.slider-nav {
+    display: flex;
+    gap: var(--sp10);
+}
+
+.slider-arrow {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    color: var(--ink);
+
+    & svg { width: 18px; height: 18px; }
+    &:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+    &.slick-disabled { opacity: .4; pointer-events: none; }
+}
+
+.slick-dots {
+    display: flex; justify-content: center;
+    gap: var(--sp10);
+    margin-top: var(--sp30);
+
+    & button {
+        width: 10px; height: 10px;
+        border-radius: 50%;
+        background: currentColor;
+        font-size: 0;
+        opacity: .3;
+    }
+    & .slick-active button { background: var(--primary); opacity: 1; }
+}
+
+/* ===================================================================
+   HELPERS
+   =================================================================== */
+.txt-primary { color: var(--accent-red); }

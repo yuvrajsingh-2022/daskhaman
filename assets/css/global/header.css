@@ -1,0 +1,156 @@
+/* =================================================================== SITE HEADER css =================================================================== */
+/* Centred logo, "House of Khaman 1922" badge left, Menu pill right — transparent over the hero,
+   solid once the hero scrolls away (.is-solid, set by vendor.js). */
+.site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: var(--z-sticky);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    --header-pad: var(--sp20);
+
+    padding: var(--header-pad) var(--gutter);
+    color: var(--ink);
+    transition: background-color .3s ease, box-shadow .3s ease, padding .3s ease;
+
+    &.is-solid {
+        --header-pad: var(--sp10);
+
+        padding-block: var(--header-pad);
+        background: var(--surface-cream);
+        box-shadow: var(--shadow-sm);
+    }
+
+    /* "The House of Khaman · 1922" badge from the live site (vector, kept as SVG) */
+    & .site-header__badge {
+        justify-self: start;
+        width: 70px;
+        height: auto;
+        transition: var(--transition);
+    }
+
+    &.is-solid .site-header__badge { width: 52px; }
+
+    /* Logo sits straight on the page — no background tab. The header uses
+       logo-das-khaman-dark.webp, whose "SINCE 1922" line is black so it reads on cream
+       (the loader keeps the white-text original on its red disc). */
+    & .site-header__logo {
+        position: relative;
+        z-index: calc(var(--z-modal) + 1);
+        display: block;
+        transition: var(--transition);
+
+        &:hover { opacity: .85; }
+    }
+
+    & .site-header__logo-img {
+        width: 160px;
+        transition: var(--transition);
+    }
+
+    &.is-solid .site-header__logo-img { width: 115px; }
+
+    & .site-header__toggle {
+        position: relative;
+        z-index: calc(var(--z-modal) + 1);
+        display: flex;
+        align-items: center;
+        gap: var(--sp10);
+        justify-self: end;
+        padding: var(--sp8) var(--sp8) var(--sp8) var(--sp20);
+        border: 1.5px solid currentColor;
+        border-radius: var(--r-full);
+        font-size: var(--f14);
+        font-weight: 700;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+
+        &:hover { background: var(--ink); color: var(--white); }
+        &[aria-expanded="true"] { border-color: var(--white); color: var(--white); }
+    }
+
+    /* Red dot holding an inline-SVG hamburger; the three lines fold into an X when open */
+    & .site-header__toggle-dot {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: var(--r-full);
+        background: var(--accent-red);
+        color: var(--white);
+        transition: var(--transition);
+    }
+
+    & .site-header__burger { width: 16px; height: 16px; overflow: visible; }
+
+    & .site-header__burger-line {
+        transform-box: fill-box;
+        transform-origin: center;
+        transition: transform var(--ease-out), opacity var(--ease);
+    }
+
+    & .site-header__toggle:hover .site-header__burger-line--mid { transform: scaleX(.6); }
+
+    & .site-header__toggle[aria-expanded="true"] {
+        & .site-header__toggle-dot { background: var(--primary); color: var(--ink); }
+        & .site-header__burger-line--top { transform: translateY(3.5px) rotate(45deg); }
+        & .site-header__burger-line--mid { opacity: 0; transform: scaleX(0); }
+        & .site-header__burger-line--bot { transform: translateY(-3.5px) rotate(-45deg); }
+    }
+
+    /* Full-screen overlay menu */
+    & .site-header__nav {
+        position: fixed;
+        inset: 0;
+        z-index: var(--z-modal);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: var(--sp100) var(--gutter);
+        background: var(--ink);
+        color: var(--white);
+        clip-path: circle(0% at calc(100% - 70px) 45px);
+        transition: clip-path .7s cubic-bezier(.77, 0, .18, 1);
+
+        &.is-open { clip-path: circle(150% at calc(100% - 70px) 45px); }
+    }
+
+    & .site-header__nav-link {
+        display: inline-block;
+        padding-block: var(--sp4);
+        font-family: var(--font-gloock);
+        font-size: var(--f70);
+        line-height: 1.15;
+        transition: var(--transition);
+
+        &:hover, &:focus-visible { color: var(--primary); transform: translateX(var(--sp10)); }
+    }
+
+    & .site-header__nav-meta {
+        margin-top: var(--sp40);
+        font-size: var(--f16);
+        color: var(--line);
+    }
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 767.98px) {
+    .site-header {
+        --header-pad: var(--sp15);
+
+        padding: var(--header-pad) var(--gutter);
+
+        & .site-header__badge { width: 54px; }
+        &.is-solid .site-header__badge { width: 44px; }
+        & .site-header__logo-img { width: 130px; }
+        &.is-solid .site-header__logo-img { width: 95px; }
+        & .site-header__toggle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+        & .site-header__toggle { padding: var(--sp8); }
+        & .site-header__toggle-dot { width: 30px; height: 30px; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header .site-header__nav { transition: none; }
+}

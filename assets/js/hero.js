@@ -90,16 +90,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ================= DISH SCENE: light tone + floating ingredients ================= */
     const ingLayer = hero.querySelector('[data-hero-ingredients]');
-    // slots (% of the hero) around the front dish, clear of the header and the name
-    // four layouts (% of the hero, rotation) around the front dish; each dish gets its own, so placement changes per slide
-    // Slots live only in the free zones: the top band (between header and dish row, clear of the
-    // logo and menu) and the bottom corners beside the name — never over the bowls or the name.
-    const LAYOUTS = [
-        [[20, 24, -18], [66, 22, 16], [14, 70, 12], [84, 68, -14], [36, 24, 24], [78, 22, -10]],
-        [[12, 30, 20], [80, 22, -12], [23, 72, -24], [89, 64, 18], [61, 24, 10], [28, 22, -16]],
-        [[18, 24, 14], [70, 24, -20], [12, 72, -8], [82, 72, 22], [39, 25, 16], [88, 30, -12]],
-        [[25, 23, -14], [78, 21, 18], [18, 74, 10], [87, 66, -20], [63, 25, 8], [10, 32, -18]],
+    // Candidate spots (% of the hero) in the free zones only: the top band (between header and dish row,
+    // clear of the logo and menu) and the bottom corners beside the name, never over the bowls or the name.
+    // Each slide picks a random, well-spaced subset, so placement differs on every dish.
+    const SPOTS = [
+        [10, 31], [12, 24], [18, 23], [25, 22], [30, 24], [36, 24], [40, 25],
+        [61, 24], [64, 22], [69, 24], [75, 21], [80, 22], [86, 26], [89, 31],
+        [11, 72], [17, 74], [23, 71], [14, 66],
+        [83, 71], [88, 65], [86, 76], [91, 70],
     ];
+    const MIN_GAP = 11;                                   // min distance between two ingredients (% units)
+    const rand = (min, max) => min + Math.random() * (max - min);
+    const shuffle = (arr) => {
+        for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+        return arr;
+    };
+    let lastSpots = [];
+    function pickSpots(count) {
+        // prefer spots the previous slide did not use, then keep picks apart from each other
+        const pool = shuffle(SPOTS.slice()).sort((p, q) => lastSpots.includes(p) - lastSpots.includes(q));
+        const picked = [];
+        for (const s of pool) {
+            if (picked.length === count) break;
+            if (picked.every((p) => Math.hypot(p[0] - s[0], p[1] - s[1]) >= MIN_GAP)) picked.push(s);
+        }
+        lastSpots = picked;
+        return picked;
+    }
     let sceneTimer = 0;
     function setScene(li) {
         const tone = getComputedStyle(hero).getPropertyValue('--tone-' + (li.dataset.tone || '')).trim();
@@ -113,11 +130,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 gsap.to(el, { opacity: 0, scale: 0.6, duration: 0.3, ease: 'power1.in', onComplete: () => el.remove() });
             });
             const list = (li.dataset.ingredients || '').split(' ').filter(Boolean);
-            // repeat the dish's ingredients so every slot around the dish is filled (no blank areas)
-            const fill = list.length ? Array.from({ length: 6 }, (_, i) => list[i % list.length]) : [];
-            fill.forEach((name, i) => {
-                const SLOTS = LAYOUTS[items.indexOf(li) % LAYOUTS.length];
-                const [x, y, r] = SLOTS[i % SLOTS.length];
+            // each ingredient appears once per dish, at a random free spot with a random tilt
+            const unique = [...new Set(list)];
+            const spots = pickSpots(unique.length);
+            unique.forEach((name, i) => {
+                if (!spots[i]) return;
+                const x = spots[i][0] + rand(-1.5, 1.5);
+                const y = spots[i][1] + rand(-1.5, 1.5);
+                const r = Math.round(rand(-24, 24));
                 const el = document.createElement('img');
                 el.className = 'hero__ing';
                 el.src = 'assets/images/ing-' + name + '.webp';

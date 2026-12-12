@@ -1,0 +1,2 @@
+# Docs stay local; the repo holds only the site (HTML + assets)
+*.md

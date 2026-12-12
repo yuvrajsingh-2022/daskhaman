@@ -2,8 +2,8 @@
    - Preloader: logo on a red disc, gold ring drawing 0–100% while the 12 dishes appear on an orbit; the disc then fills the screen (gated on the hero images
      loading), then the loader lifts away and the hero fades in.
    - One-fold dish loop: the home page is a single screen (no page scroll). Wheel, swipe, drag
-     and arrow keys move the endless dish loop, snapping to each dish. Centre dish is larger and
-     upright; the others tilt and lift. Fast movement adds a motion blur.
+     and arrow keys turn a 3D ring of dishes, snapping to each dish. The front dish is large and
+     sharp; dishes towards the sides shrink, rise and soften; the back half is hidden. Fast movement adds a motion blur.
    - "Stamp lens" name [data-hero-word] (×2): the active dish name, fitted to the screen width,
      outlined behind the stamp and solid cream inside it. Letters rise in on each change.
    - The text ring rotates slowly; [data-hero-pause] stops it (WCAG 2.2.2).
@@ -27,7 +27,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const items = track ? [...track.children] : [];
     const n = items.length;
     const nameEl = hero.querySelector('[data-hero-name]');
-    const indexEl = hero.querySelector('[data-hero-index]');
     const progressEl = hero.querySelector('[data-hero-progress]');
     const pauseBtn = hero.querySelector('[data-hero-pause]');
     const words = [...hero.querySelectorAll('[data-hero-word]')];
@@ -41,14 +40,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ================= DISH ROW ================= */
-    const TILT = [-8, 6, -4, 9, -7, 4, -9, 7, -3, 8, -6, 3];   // per-dish wobble on top of the band tilt
-    const LIFT = [-0.22, 0.12, -0.08, 0.2, -0.16, 0.06, -0.24, 0.16, -0.02, -0.12, 0.18, -0.06];
+    /* 3D ring: dishes sit on a circle seen slightly from above; scrolling turns it */
+    const RING_RADIUS = 0.5;       // × hero width — the front arc spans the full screen (never under 1.8 dishes)
+    const RING_RISE = 0.38;        // × dish height — how far the back of the ring rises
+    const RING_YAW = 38;           // deg each dish turns to face outward at the sides
     const WHEEL_GAIN = 0.9;        // dish-offset px per wheel delta px
     const SNAP_DELAY = 140;        // ms of quiet input before snapping to the nearest dish
     const WORD_WIDTH = 0.94;       // fitted name spans this share of the hero width
-    const WORD_HEIGHT = 0.27;      // …but stays this share of the stamp tall (fits under the dish row)
+    const WORD_HEIGHT = 0.38;      // …but stays this share of the stamp tall (fits under the dish row)
 
-    let W = 0, H = 0, S = 0, total = 0, cx = 0, cy = 0;
+    let W = 0, H = 0, S = 0, total = 0, cx = 0, cy = 0, R = 0;
     let target = 0, offset = 0, speed = 0, current = -1;
 
     const measure = () => {
@@ -58,29 +59,36 @@ document.addEventListener('DOMContentLoaded', () => {
         total = S * n;
         cx = track.clientWidth / 2;
         cy = track.clientHeight / 2;
+        R = Math.max(hero.clientWidth * RING_RADIUS, W * 1.8);
     };
 
     const render = () => {
         const blur = Math.min(Math.abs(speed) / 900, 5);
         let nearest = 0, best = Infinity;
         for (let i = 0; i < n; i++) {
-            let x = ((i * S - offset) % total + total) % total;
-            if (x > total / 2) x -= total;
-            const d = Math.min(Math.abs(x) / (S * 1.1), 1);
-            const scale = 1 + 0.42 * (1 - d) * (1 - d);
+            const a = ((i * S - offset) / total) * Math.PI * 2;   // angle on the ring, 0 = front
+            const sin = Math.sin(a), cos = Math.cos(a);
+            const depth = (cos + 1) / 2;                           // 1 front … 0 back
+            const scale = (0.32 + 0.68 * depth * depth) * (1 + 0.55 * Math.pow(depth, 14));   // front dish pops, neighbours step back
+            const x = cx - W / 2 + R * sin;
+            const y = cy - H / 2 - RING_RISE * H * (1 - cos);
             const el = items[i];
-            el.style.transform = `translate3d(${cx + x - W / 2}px, ${cy - H / 2 + LIFT[i] * H * d}px, 0) rotate(${TILT[i] * d}deg) scale(${scale})`;
-            el.style.zIndex = String(100 - Math.round(d * 50));
-            el.style.filter = blur > 0.4 ? `blur(${blur.toFixed(1)}px)` : '';
-            if (Math.abs(x) < best) { best = Math.abs(x); nearest = i; }
+            el.style.transform = `translate3d(${x}px, ${y}px, 0) perspective(900px) rotateY(${(-sin * RING_YAW).toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+            el.style.zIndex = String(Math.round(depth * 100));
+            const show = Math.min(Math.max(cos / 0.3, 0), 1);       // back half of the ring is hidden
+            el.style.opacity = show.toFixed(3);
+            el.style.visibility = show > 0 ? '' : 'hidden';
+            const b = blur + (1 - depth) * 2;                      // motion blur + depth of field
+            el.style.filter = b > 0.4 ? `blur(${b.toFixed(1)}px)` : '';
+            if (1 - cos < best) { best = 1 - cos; nearest = i; }
         }
         if (nearest !== current) {
             current = nearest;
             const name = items[nearest].dataset.name || '';
             if (nameEl) nameEl.textContent = name;
-            if (indexEl) indexEl.textContent = String(nearest + 1).padStart(2, '0');
+            const nameGu = items[nearest].dataset.nameGu || name;
             if (progressEl) progressEl.style.transform = `scaleY(${(nearest + 1) / n})`;
-            setWord(name, true);
+            setWord(nameGu, true);
         }
     };
 
@@ -101,20 +109,24 @@ document.addEventListener('DOMContentLoaded', () => {
     function setWord(name, animate) {
         if (!words.length) return;
         wordName = name;
+        /* Split by WORD, not by letter: Gujarati letters join (conjuncts, vowel signs),
+           and wrapping single code points in separate boxes would break that shaping. */
+        const parts = name.split(' ');
         words.forEach((w) => {
             w.textContent = '';
-            [...name].forEach((ch) => {
+            parts.forEach((part, i) => {
                 const c = document.createElement('span');
                 c.className = 'hero__word-char';
-                c.textContent = ch === ' ' ? '\u00A0' : ch;
+                c.textContent = part;
                 w.append(c);
+                if (i < parts.length - 1) w.append(' ');
             });
         });
         fitWord();
         if (animate) {
-            gsap.fromTo(words.map((w) => [...w.children]).flat(),
-                { yPercent: 105, rotate: 6 },
-                { yPercent: 0, rotate: 0, duration: 0.7, ease: 'expo.out', stagger: { each: 0.028, grid: [words.length, name.length] }, overwrite: true });
+            gsap.fromTo(words.map((w) => [...w.querySelectorAll('.hero__word-char')]).flat(),
+                { yPercent: 110, rotate: 4 },
+                { yPercent: 0, rotate: 0, duration: 0.8, ease: 'expo.out', stagger: { each: 0.09, grid: [words.length, parts.length] }, overwrite: true });
         }
     }
 
@@ -182,7 +194,10 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     document.addEventListener('keydown', onKey);
 
-    if (document.fonts) document.fonts.ready.then(fitWord);
+    if (document.fonts) {
+        document.fonts.ready.then(fitWord);
+        document.fonts.load('600 1em Rasa', 'ખમણ').then(fitWord).catch(() => {});
+    }
     window.addEventListener('resize', () => { measure(); render(); fitWord(); });
 
     /* ---- Rotating text ring + pause ---- */

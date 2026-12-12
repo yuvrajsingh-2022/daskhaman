@@ -30,6 +30,7 @@
     /* FONTS */
     --font-gloock: "Gloock", Georgia, serif;
     --font-poppins: "Poppins", system-ui, sans-serif;
+    --font-gujarati: "Rasa", "Noto Serif Gujarati", "Shruti", serif;   /* Gujarati script (Gloock has no Gujarati glyphs) */
 
     /* RAW TYPE SCALE (name==value) */
     --f12: 12px;

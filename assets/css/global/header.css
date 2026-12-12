@@ -33,7 +33,7 @@
     &.is-solid .site-header__badge { width: 52px; }
 
     /* Logo sits straight on the page — no background tab. The header uses
-       logo-das-khaman-dark.webp, whose "SINCE 1922" line is black so it reads on cream
+       logo-das-khaman.svg (vector, from daskhaman.com/img/das-khaman-logo.svg), with an ink "SINCE 1922" so it reads on cream
        (the loader keeps the white-text original on its red disc). */
     & .site-header__logo {
         position: relative;

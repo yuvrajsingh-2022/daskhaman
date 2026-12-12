@@ -1,17 +1,14 @@
 /* =================================================================== HERO (dish scroll banner) section css =================================================================== */
-/* A red "stamp" disc with a ring of heritage text rotating INSIDE its edge; the 12 dishes
-   pass across the middle of it. hero.js pins the section and page scroll moves through
-   all dishes. The home page is ONE FOLD: wheel / swipe / drag / keys drive an endless loop
-   (CLAUDE.md §8.2). The active dish name is a fitted "stamp lens" word: outlined on the
-   page, solid cream where the red stamp covers it.
+/* One-fold hero: a level 3D ring of dishes across the full width (hero.js turns it on wheel /
+   swipe / drag / keys, CLAUDE.md §8.2) with the active dish name below it in Gujarati, in logo red.
    .hero--static (no JS / reduced motion) = a plain swipe row with names under each dish. */
 .hero {
-    --disc: min(64vh, 58vw);   /* diameter of the stamp */
-    --disc-y: 53%;             /* vertical centre of the stamp (and of the dish row) */
+    --band: min(64vh, 58vw);   /* size of the dish band (sets the row height and the name position) */
+    --band-y: 53%;             /* vertical centre of the dish row */
     --band-tilt: 0deg;         /* dish ring and name run level (set an angle here to tilt both) */
     --word-size: 10vw;             /* base size of the name; hero.js scales it to fit */
-    --word-drop: .5;               /* name sits this share of the stamp below the dish row… */
-    --word-y: calc(var(--disc-y) + var(--disc) * var(--word-drop));
+    --word-drop: .5;               /* name sits this share of the band below the dish row */
+    --word-y: calc(var(--band-y) + var(--band) * var(--word-drop));
 
     position: relative;
     height: 100vh;
@@ -22,22 +19,16 @@
     background: var(--surface-cream);
     touch-action: none;   /* swipes drive the dish loop, not the page (static fallback resets it) */
 
-    /* ---- "Stamp lens" name: two identical layers. --outline sits under the stamp;
-       --fill sits over it, clipped to the stamp circle, so the word turns solid inside it. ---- */
+    /* ---- Active dish name: one Gujarati word in logo red, under the dish ring ---- */
     & .hero__word {
         position: absolute;
         inset: 0;
         z-index: 0;
         pointer-events: none;
         user-select: none;
-
-        &.hero__word--fill {
-            z-index: 2;
-            clip-path: circle(calc(var(--disc) / 2) at 50% var(--disc-y));
-        }
     }
 
-    /* …and runs parallel to the tilted dish row, so the bowls never cover it */
+    /* runs parallel to the dish row (tilt via --band-tilt), so the bowls never cover it */
     & .hero__word-line {
         position: absolute;
         top: var(--word-y);
@@ -55,72 +46,34 @@
         rotate: var(--band-tilt);
     }
 
-    & .hero__word--outline .hero__word-line {
-        color: transparent;
-        -webkit-text-stroke: .014em var(--ink);
-    }
-
-    & .hero__word--fill .hero__word-line { color: var(--surface-cream); }
+    & .hero__word-line { color: var(--logo-red); }
 
     & .hero__word-char { display: inline-block; }   /* one span per word (keeps Gujarati shaping intact) */
 
-    /* ---- Backdrop: stamp disc + rotating text ---- */
-    & .hero__backdrop {
+    /* ---- Ingredients of the active dish (hero.js places them; slots stay clear of the front dish) ---- */
+    & .hero__ingredients {
         position: absolute;
         inset: 0;
-        z-index: 1;
+        z-index: 2;
         pointer-events: none;
     }
 
-    & .hero__shape {
+    & .hero__ing {
         position: absolute;
-        top: var(--disc-y);
-        left: 50%;
-        width: var(--disc);
-        aspect-ratio: 1;
-        border-radius: var(--r-full);
-        background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--accent-red) 88%, var(--white)), var(--accent-red) 60%);
-        box-shadow: var(--shadow-lg);
-        transform: translate(-50%, -50%);
-
-        /* inner stamp lines, framing the text band */
-        &::before, &::after {
-            position: absolute;
-            border-radius: var(--r-full);
-            content: "";
-        }
-        &::before { inset: 3%; border: 1.5px solid color-mix(in srgb, var(--primary) 55%, transparent); }
-        &::after  { inset: 17%; border: 1.5px dashed color-mix(in srgb, var(--primary) 45%, transparent); }
+        width: clamp(44px, 5.5vw, 96px);
+        height: auto;
+        filter: drop-shadow(0 8px 10px rgba(43, 33, 24, .18));
+        will-change: transform;
     }
 
-    /* Text ring sits exactly inside the band between the two stamp lines */
-    & .hero__ring {
-        position: absolute;
-        top: var(--disc-y);
-        left: 50%;
-        width: var(--disc);
-        aspect-ratio: 1;
-        transform: translate(-50%, -50%);
-    }
-
-    & .hero__ring-svg { width: 100%; height: 100%; }
-
-    & .hero__ring-text {
-        font-family: var(--font-gloock);
-        font-size: 64px; /* SVG user units inside a 1000-unit viewBox, not a CSS type size */
-        font-weight: 600;
-        letter-spacing: .06em;
-        fill: var(--primary);
-    }
-
-    /* ---- Stage: the dish row (centred on the stamp) ---- */
+    /* ---- Stage: the dish row (centred on --band-y) ---- */
     & .hero__stage {
         position: absolute;
-        top: var(--disc-y);
+        top: var(--band-y);
         left: -15%;
         width: 130%;
         z-index: 3;
-        height: calc(var(--disc) * .7);
+        height: calc(var(--band) * .7);
         transform: translateY(-50%) rotate(var(--band-tilt));
     }
 
@@ -140,7 +93,7 @@
         position: absolute;
         top: 0;
         left: 0;
-        width: clamp(150px, 19vw, 340px);
+        width: clamp(155px, 20vw, 355px);
         will-change: transform;
     }
 
@@ -153,69 +106,6 @@
 
     /* Names show under each dish only in the static fallback */
     & .hero__dish-name { display: none; }
-
-    /* ---- Bottom: cue (below the stamp) ---- */
-    & .hero__bottom {
-        position: absolute;
-        inset: auto 0 var(--sp15) 0;
-        z-index: 4;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--sp4);
-        text-align: center;
-        pointer-events: none;
-    }
-
-    & .hero__cue {
-        font-size: var(--f12);
-        font-weight: 600;
-        letter-spacing: .25em;
-        text-transform: uppercase;
-        color: var(--muted);
-    }
-
-    /* ---- Scroll progress bar (left edge) ---- */
-    & .hero__progress {
-        position: absolute;
-        top: 50%;
-        left: var(--gutter);
-        width: 3px;
-        height: 30%;
-        border-radius: var(--r-full);
-        background: var(--line);
-        transform: translateY(-50%);
-        overflow: hidden;
-    }
-
-    & .hero__progress-bar {
-        display: block;
-        width: 100%;
-        height: 100%;
-        background: var(--accent-red);
-        transform: scaleY(0);
-        transform-origin: top;
-    }
-
-    /* ---- Pause / play the rotating text (WCAG 2.2.2) ---- */
-    & .hero__pause {
-        position: absolute;
-        right: var(--gutter);
-        bottom: var(--sp30);
-        z-index: 5;
-        display: grid;
-        place-items: center;
-        width: 40px;
-        height: 40px;
-        border: 1.5px solid currentColor;
-        border-radius: var(--r-full);
-        color: var(--ink);
-
-        &:hover { background: var(--ink); color: var(--white); }
-        & .hero__pause-icon--play { display: none; }
-        &[aria-pressed="true"] .hero__pause-icon--pause { display: none; }
-        &[aria-pressed="true"] .hero__pause-icon--play { display: block; }
-    }
 
     /* ---- Static fallback (no JS / reduced motion) ---- */
     &.hero--static {
@@ -241,29 +131,27 @@
             text-align: center;
         }
 
-        & .hero__word, & .hero__pause, & .hero__progress { display: none; }
+        & .hero__word, & .hero__ingredients { display: none; }
     }
 }
 
 /* ---------------- RESPONSIVE ---------------- */
 @media (max-width: 991.98px) {
     .hero {
-        --disc: min(64vh, 76vw);
-        --disc-y: 50%;
+        --band: min(64vh, 76vw);
+        --band-y: 50%;
 
-        & .hero__dish { width: 30vw; }
-        & .hero__progress { display: none; }
+        & .hero__dish { width: 31vw; }
     }
 }
 
 @media (max-width: 575.98px) {
     .hero {
-        --disc: 90vw;
-        --disc-y: 48%;
+        --band: 90vw;
+        --band-y: 48%;
 
         min-height: 560px;
 
-        & .hero__dish { width: 44vw; }
-        & .hero__pause { bottom: var(--sp20); width: 36px; height: 36px; }
+        & .hero__dish { width: 45vw; }
     }
 }

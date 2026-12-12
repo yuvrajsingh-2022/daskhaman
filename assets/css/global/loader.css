@@ -1,7 +1,7 @@
 /* =================================================================== LOADER (preloader) css =================================================================== */
-/* Logo on a red disc, a gold ring that draws 0–100%, the 12 dishes appearing one by one on a
-   slow orbit. At 100% the dishes pop away and the red disc grows to fill the screen, handing
-   over to the hero's red stamp. Driven by assets/js/hero.js (CLAUDE.md §8.2).
+/* Flip-book: hero.js fills .loader__dish with the hero's 12 dish photos and flashes them through
+   the centre, fast then slowing, each with a small pop; the last (Sada Khaman) settles and glides
+   into the hero ring's front slot, cross-fading into it. Driven by assets/js/hero.js (CLAUDE.md §8.2).
    Failsafe: if JS never runs, the loader hides itself. */
 .loader {
     position: fixed;
@@ -10,64 +10,28 @@
     display: grid;
     place-items: center;
     align-content: center;
-    gap: var(--sp30);
+    gap: var(--sp20);
     overflow: hidden;
     background: var(--surface-cream);
-    animation: loader-failsafe 0s linear 7s forwards;
-
-    & .loader__stage {
-        position: relative;
-        width: min(62vh, 84vw);
-        aspect-ratio: 1;
-    }
-
-    & .loader__orbit { position: absolute; inset: 0; }
+    animation: loader-failsafe 0s linear 9s forwards;
 
     & .loader__dish {
+        position: relative;
+        width: clamp(220px, 34vw, 460px);
+        aspect-ratio: 485 / 380;
+        filter: drop-shadow(0 24px 24px rgba(43, 33, 24, .25));   /* one shadow for the whole dish */
+        will-change: transform;
+    }
+
+    & .loader__frame {
         position: absolute;
-        width: 24%;
-        height: auto;
-        filter: drop-shadow(0 10px 12px rgba(43, 33, 24, .22));
-        transform: translate(-50%, -50%) scale(0);
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
     }
 
-    & .loader__ring {
-        position: absolute;
-        inset: 25%;
-        width: 50%;
-        height: 50%;
-        transform: rotate(-90deg);
-    }
-
-    & .loader__ring-track { fill: none; stroke: var(--line); stroke-width: 3; }
-
-    & .loader__ring-bar {
-        fill: none;
-        stroke: var(--primary);
-        stroke-width: 5;
-        stroke-linecap: round;
-        stroke-dasharray: 100;
-        stroke-dashoffset: 100;
-    }
-
-    & .loader__disc {
-        position: absolute;
-        inset: 29%;
-        display: grid;
-        place-items: center;
-        border-radius: var(--r-full);
-        background: var(--accent-red);
-        box-shadow: var(--shadow-lg);
-    }
-
-    & .loader__logo { width: 64%; height: auto; }
-
-    & .loader__count {
-        font-family: var(--font-gloock);
-        font-size: var(--f40);
-        line-height: 1;
-        color: var(--ink);
-    }
+    & .loader__logo { width: clamp(110px, 12vw, 160px); height: auto; opacity: 0; }
 }
 
 @keyframes loader-failsafe { to { visibility: hidden; } }

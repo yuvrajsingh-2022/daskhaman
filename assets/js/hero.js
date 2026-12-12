@@ -1,12 +1,10 @@
 /* Hero dish scroll banner + preloader — DOCUMENTED EXCEPTION (CLAUDE.md §8.2).
-   - Preloader: logo on a red disc, gold ring drawing 0–100% while the 12 dishes appear on an orbit; the disc then fills the screen (gated on the hero images
-     loading), then the loader lifts away and the hero fades in.
+   - Preloader (flip-book): the 12 hero dish photos flash through the centre, fast then slowing,
+     with the logo; once the hero images load, the last (Sada Khaman) glides into the ring's front slot.
    - One-fold dish loop: the home page is a single screen (no page scroll). Wheel, swipe, drag
      and arrow keys turn a 3D ring of dishes, gliding freely (no snapping). The front dish is large and
      sharp; dishes towards the sides shrink, rise and soften; the back half is hidden. Fast movement adds a motion blur.
-   - "Stamp lens" name [data-hero-word] (×2): the active dish name, fitted to the screen width,
-     outlined behind the stamp and solid cream inside it. Letters rise in on each change.
-   - The text ring rotates slowly; [data-hero-pause] stops it (WCAG 2.2.2).
+   - Active dish name [data-hero-word]: shown in Gujarati, solid logo red, fitted under the ring.
    - No GSAP / ScrollTrigger, or reduced motion: loader removed, hero becomes .hero--static.
    This is the ONLY file outside animations.js allowed to call gsap. */
 document.addEventListener('DOMContentLoaded', () => {
@@ -27,10 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const items = track ? [...track.children] : [];
     const n = items.length;
     const nameEl = hero.querySelector('[data-hero-name]');
-    const progressEl = hero.querySelector('[data-hero-progress]');
-    const pauseBtn = hero.querySelector('[data-hero-pause]');
     const words = [...hero.querySelectorAll('[data-hero-word]')];
-    const shape = hero.querySelector('.hero__shape');
     const nav = document.querySelector('.site-header__nav');
 
     if (!window.gsap || reduce || n < 3) {
@@ -48,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const EASE_RATE = 5;           // smooth follow: higher = snappier, lower = silkier
     const GLIDE = 0.32;            // s of momentum carried after a drag / swipe is released
     const WORD_WIDTH = 0.94;       // fitted name spans this share of the hero width
-    const WORD_HEIGHT = 0.38;      // …but stays this share of the stamp tall (fits under the dish row)
+    const WORD_HEIGHT = 0.38;      // …but stays this share of the band tall (fits under the dish row)
 
     let W = 0, H = 0, S = 0, total = 0, cx = 0, cy = 0, R = 0;
     let target = 0, offset = 0, speed = 0, current = -1;
@@ -70,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const a = ((i * S - offset) / total) * Math.PI * 2;   // angle on the ring, 0 = front
             const sin = Math.sin(a), cos = Math.cos(a);
             const depth = (cos + 1) / 2;                           // 1 front … 0 back
-            const scale = (0.32 + 0.68 * depth * depth) * (1 + 0.55 * Math.pow(depth, 14));   // front dish pops, neighbours step back
+            const scale = (0.32 + 0.68 * depth * depth) * (1 + 0.62 * Math.pow(depth, 14));   // front dish pops (1.62×), neighbours step back
             const x = cx - W / 2 + R * sin;
             const y = cy - H / 2 - RING_RISE * H * (1 - cos);
             const el = items[i];
@@ -88,21 +83,66 @@ document.addEventListener('DOMContentLoaded', () => {
             const name = items[nearest].dataset.name || '';
             if (nameEl) nameEl.textContent = name;
             const nameGu = items[nearest].dataset.nameGu || name;
-            if (progressEl) progressEl.style.transform = `scaleY(${(nearest + 1) / n})`;
             setWord(nameGu, true);
+            setScene(items[nearest]);
         }
     };
 
-    /* ================= STAMP-LENS NAME ================= */
+    /* ================= DISH SCENE: light tone + floating ingredients ================= */
+    const ingLayer = hero.querySelector('[data-hero-ingredients]');
+    // slots (% of the hero) around the front dish, clear of the header and the name
+    // four layouts (% of the hero, rotation) around the front dish; each dish gets its own, so placement changes per slide
+    // Slots live only in the free zones: the top band (between header and dish row, clear of the
+    // logo and menu) and the bottom corners beside the name — never over the bowls or the name.
+    const LAYOUTS = [
+        [[20, 24, -18], [66, 22, 16], [14, 70, 12], [84, 68, -14], [36, 24, 24], [78, 22, -10]],
+        [[12, 30, 20], [80, 22, -12], [23, 72, -24], [89, 64, 18], [61, 24, 10], [28, 22, -16]],
+        [[18, 24, 14], [70, 24, -20], [12, 72, -8], [82, 72, 22], [39, 25, 16], [88, 30, -12]],
+        [[25, 23, -14], [78, 21, 18], [18, 74, 10], [87, 66, -20], [63, 25, 8], [10, 32, -18]],
+    ];
+    let sceneTimer = 0;
+    function setScene(li) {
+        const tone = getComputedStyle(hero).getPropertyValue('--tone-' + (li.dataset.tone || '')).trim();
+        if (tone) gsap.to(hero, { backgroundColor: tone, duration: 0.7, ease: 'power1.inOut', overwrite: 'auto' });
+        if (!ingLayer) return;
+        clearTimeout(sceneTimer);
+        // debounce: while the ring is spinning fast, only the dish it settles on gets ingredients
+        sceneTimer = setTimeout(() => {
+            [...ingLayer.children].forEach((el) => {
+                gsap.killTweensOf(el);
+                gsap.to(el, { opacity: 0, scale: 0.6, duration: 0.3, ease: 'power1.in', onComplete: () => el.remove() });
+            });
+            const list = (li.dataset.ingredients || '').split(' ').filter(Boolean);
+            // repeat the dish's ingredients so every slot around the dish is filled (no blank areas)
+            const fill = list.length ? Array.from({ length: 6 }, (_, i) => list[i % list.length]) : [];
+            fill.forEach((name, i) => {
+                const SLOTS = LAYOUTS[items.indexOf(li) % LAYOUTS.length];
+                const [x, y, r] = SLOTS[i % SLOTS.length];
+                const el = document.createElement('img');
+                el.className = 'hero__ing';
+                el.src = 'assets/images/ing-' + name + '.webp';
+                el.alt = '';
+                el.width = 100; el.height = 100;
+                el.style.left = x + '%';
+                el.style.top = y + '%';
+                ingLayer.append(el);
+                gsap.fromTo(el, { xPercent: -50, yPercent: -50, opacity: 0, scale: 0.4, rotate: r - 40, y: 30 },
+                    { opacity: 1, scale: 1, rotate: r, y: 0, duration: 0.7, delay: 0.08 * i, ease: 'back.out(1.8)' });
+                gsap.to(el, { y: '-=10', rotate: r + 6, duration: 2.4 + i * 0.3, delay: 0.8, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+            });
+        }, 220);
+    }
+
+    /* ================= ACTIVE DISH NAME ================= */
     let wordName = '';
 
-    /* Fit: scale the line (transform only) so the word fills the width without outgrowing the stamp */
+    /* Fit: scale the line (transform only) so the word fills the width without crowding the dish row */
     const fitWord = () => {
         if (!words.length) return;
         const line = words[0];
         const k = Math.min(
             (hero.clientWidth * WORD_WIDTH) / Math.max(line.offsetWidth, 1),
-            ((shape ? shape.offsetWidth : hero.clientHeight * 0.6) * WORD_HEIGHT) / Math.max(line.offsetHeight, 1)
+            ((track.clientHeight / 0.7) * WORD_HEIGHT) / Math.max(line.offsetHeight, 1)
         );
         words.forEach((w) => { w.style.transform = `translate(-50%, -50%) scale(${k.toFixed(4)})`; });
     };
@@ -203,24 +243,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     window.addEventListener('resize', () => { measure(); render(); fitWord(); });
 
-    /* ---- Rotating text ring + pause ---- */
-    const ring = hero.querySelector('[data-hero-ring]');
-    const spin = ring ? gsap.to(ring, { rotation: 360, transformOrigin: '50% 50%', duration: 50, ease: 'none', repeat: -1 }) : null;
-    if (pauseBtn && spin) {
-        pauseBtn.addEventListener('click', () => {
-            const paused = !spin.paused();
-            spin.paused(paused);
-            pauseBtn.setAttribute('aria-pressed', String(paused));
-            pauseBtn.setAttribute('aria-label', paused ? 'Play rotating text' : 'Pause rotating text');
-        });
-    }
-
     /* ================= PRELOADER ================= */
     const stage = hero.querySelector('[data-hero-stage]');
-    const backdrop = hero.querySelector('[data-hero-backdrop]');
     const intro = () => {
         const tl = gsap.timeline();
-        if (backdrop) tl.from(backdrop, { scale: 0.85, opacity: 0, duration: 1.1, ease: 'power3.out', transformOrigin: '50% 55%' }, 0);
         if (stage) tl.from(stage, { opacity: 0, duration: 0.8, ease: 'power2.out' }, 0.15);
         offset = target - S * 2.5;
     };
@@ -228,11 +254,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!loader) { intro(); return; }
 
     html.style.overflow = 'hidden';
-    const countEl = loader.querySelector('[data-loader-count]');
-    const ringEl = loader.querySelector('[data-loader-ring]');
-    const disc = loader.querySelector('[data-loader-disc]');
-    const orbit = loader.querySelector('[data-loader-orbit]');
-    const dishes = [...loader.querySelectorAll('[data-loader-dish]')];
+    const dishBox = loader.querySelector('[data-loader-dish]');
+    const logo = loader.querySelector('[data-loader-logo]');
 
     const imgs = items.map((li) => li.querySelector('img')).filter(Boolean);
     const loaded = Promise.race([
@@ -240,33 +263,55 @@ document.addEventListener('DOMContentLoaded', () => {
         new Promise((r) => setTimeout(r, 4000)),
     ]);
 
-    // Dishes evenly spaced on a circle; the orbit turns slowly while each dish stays upright
-    dishes.forEach((d, i) => {
-        const a = (i / dishes.length) * Math.PI * 2 - Math.PI / 2;
-        gsap.set(d, { left: 50 + Math.cos(a) * 38 + '%', top: 50 + Math.sin(a) * 38 + '%', xPercent: -50, yPercent: -50, scale: 0 });
+    /* Hand-off target: the hero's front dish is Sada Khaman (items[0]) — settle the ring there */
+    const first = items[0];
+    offset = target = 0;
+    render();
+    gsap.set(stage, { opacity: 0 });
+    gsap.set(words, { opacity: 0 });
+
+    /* Flip-book frames = the hero's own dish photos (already loading), Sada Khaman last */
+    const frames = [...imgs.slice(1), imgs[0]].map((src) => {
+        const f = document.createElement('img');
+        f.className = 'loader__frame';
+        f.src = src.currentSrc || src.src;
+        f.alt = '';
+        f.width = 485; f.height = 380;
+        dishBox.append(f);
+        return f;
     });
-    const spinOrbit = gsap.to(orbit, { rotation: 360, duration: 24, ease: 'none', repeat: -1 });
-    const spinDishes = gsap.to(dishes, { rotation: -360, duration: 24, ease: 'none', repeat: -1 });
-    gsap.from(disc, { scale: 0, duration: 0.8, ease: 'back.out(1.6)' });
 
-    const counter = { v: 0 };
-    let shown = 0;
-    const show = () => {
-        const v = Math.round(counter.v);
-        if (countEl) countEl.textContent = v;
-        if (ringEl) ringEl.style.strokeDashoffset = String(100 - counter.v);
-        const due = Math.min(dishes.length, Math.floor((counter.v / 100) * dishes.length + 0.5));
-        while (shown < due) gsap.to(dishes[shown++], { scale: 1, duration: 0.5, ease: 'back.out(2)' });
-    };
-
+    /* Each frame pops in over the last; the gaps start quick and stretch out (ease-out rhythm) */
     const tl = gsap.timeline();
-    tl.to(counter, { v: 86, duration: 2, ease: 'power1.inOut', onUpdate: show });
-    tl.add(() => { tl.pause(); loaded.then(() => tl.resume()); });
-    tl.to(counter, { v: 100, duration: 0.45, ease: 'power1.out', onUpdate: show });
-    tl.to(dishes, { scale: 0, duration: 0.35, ease: 'back.in(2)', stagger: 0.03 }, '+=0.2');
-    tl.to([countEl && countEl.parentElement, loader.querySelector('.loader__ring')], { opacity: 0, duration: 0.3 }, '<');
-    tl.to(disc, { scale: () => (Math.hypot(window.innerWidth, window.innerHeight) / disc.offsetWidth) * 1.1, duration: 0.8, ease: 'power3.in' }, '-=0.1');
-    tl.to(loader, { opacity: 0, duration: 0.5, ease: 'power1.out' });
-    tl.add(intro, '-=0.45');
-    tl.add(() => { spinOrbit.kill(); spinDishes.kill(); removeLoader(); });
+    tl.fromTo(logo, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, 0);
+    let at = 0.15;
+    frames.forEach((f, i) => {
+        const k = i / (frames.length - 1);                       // 0 … 1
+        const last = i === frames.length - 1;
+        tl.set(frames, { opacity: 0 }, at);
+        tl.fromTo(f, { opacity: 1, scale: 0.82, rotate: (i % 2 ? 4 : -4) * (1 - k) },
+            { scale: 1, rotate: 0, duration: last ? 0.7 : 0.22, ease: last ? 'back.out(2.2)' : 'power3.out' }, at);
+        at += 0.09 + 0.22 * k * k;                              // 90 ms … ~310 ms between frames
+    });
+    // wait for the hero images (capped at 4 s)
+    tl.add(() => { tl.pause(); loaded.then(() => tl.resume()); }, at + 0.35);
+    // the Sada Khaman frame glides into the hero's front slot and cross-fades into it
+    tl.add(() => {
+        const to = first.getBoundingClientRect();
+        const from = dishBox.getBoundingClientRect();
+        first.style.visibility = 'hidden';
+        const t2 = gsap.timeline({ onComplete: () => { first.style.visibility = ''; removeLoader(); } });
+        t2.to(logo, { opacity: 0, y: -10, duration: 0.3 }, 0);
+        t2.to(dishBox, {
+            x: to.left + to.width / 2 - (from.left + from.width / 2),
+            y: to.top + to.height / 2 - (from.top + from.height / 2),
+            scale: to.width / from.width,
+            duration: 0.9, ease: 'power3.inOut',
+        }, 0.1);
+        t2.add(() => { first.style.visibility = ''; }, 0.75);
+        t2.to(dishBox, { opacity: 0, duration: 0.3, ease: 'power1.inOut' }, 0.75);
+        t2.to(loader, { backgroundColor: 'rgba(251, 246, 236, 0)', duration: 0.6, ease: 'power1.out' }, 0.45);
+        t2.to(stage, { opacity: 1, duration: 0.6, ease: 'power1.out' }, 0.5);
+        t2.to(words, { opacity: 1, duration: 0.6, ease: 'power1.out' }, 0.7);
+    });
 });

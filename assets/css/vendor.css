@@ -13,6 +13,21 @@
     --primary-yellow-dark: #D9A916;
     --accent-green: #3F7D3A;
     --accent-red: #C8402F;
+    --logo-red: #E40010;
+
+    /* COLORS — HERO DISH TONES (light background per active dish, hero.js) */
+    --tone-sada: #FFF3C9;
+    --tone-mari: #F3E7D6;
+    --tone-dahi: #EAF1F3;
+    --tone-tamtam: #FCE4D8;
+    --tone-green: #E4F2E0;
+    --tone-dahitamtam: #FBE8E1;
+    --tone-sandwich: #E9F1E0;
+    --tone-sev: #FBE6E8;
+    --tone-fulwadi: #F6E9D4;
+    --tone-buff: #F3ECDF;
+    --tone-samosa: #FBEBDB;
+    --tone-toast: #FFF0D8;          /* sampled from logo-das-khaman.webp */
 
     /* COLORS — NEUTRALS */
     --black: #1A140E;

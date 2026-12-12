@@ -2,7 +2,7 @@
    - Preloader: logo on a red disc, gold ring drawing 0–100% while the 12 dishes appear on an orbit; the disc then fills the screen (gated on the hero images
      loading), then the loader lifts away and the hero fades in.
    - One-fold dish loop: the home page is a single screen (no page scroll). Wheel, swipe, drag
-     and arrow keys turn a 3D ring of dishes, snapping to each dish. The front dish is large and
+     and arrow keys turn a 3D ring of dishes, gliding freely (no snapping). The front dish is large and
      sharp; dishes towards the sides shrink, rise and soften; the back half is hidden. Fast movement adds a motion blur.
    - "Stamp lens" name [data-hero-word] (×2): the active dish name, fitted to the screen width,
      outlined behind the stamp and solid cream inside it. Letters rise in on each change.
@@ -44,8 +44,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const RING_RADIUS = 0.5;       // × hero width — the front arc spans the full screen (never under 1.8 dishes)
     const RING_RISE = 0.38;        // × dish height — how far the back of the ring rises
     const RING_YAW = 38;           // deg each dish turns to face outward at the sides
-    const WHEEL_GAIN = 0.9;        // dish-offset px per wheel delta px
-    const SNAP_DELAY = 140;        // ms of quiet input before snapping to the nearest dish
+    const WHEEL_GAIN = 0.75;       // dish-offset px per wheel delta px
+    const EASE_RATE = 5;           // smooth follow: higher = snappier, lower = silkier
+    const GLIDE = 0.32;            // s of momentum carried after a drag / swipe is released
     const WORD_WIDTH = 0.94;       // fitted name spans this share of the hero width
     const WORD_HEIGHT = 0.38;      // …but stays this share of the stamp tall (fits under the dish row)
 
@@ -134,15 +135,10 @@ document.addEventListener('DOMContentLoaded', () => {
     offset = target - S * 2.5;     // dishes sweep in on load
     render();
 
-    /* ---- Input: one source of truth (target, in dish-offset px); the loop never ends ---- */
-    let snapTimer = 0;
-    const snap = () => { target = Math.round(target / S) * S; };
-    const nudge = (px) => {
-        target += px;
-        clearTimeout(snapTimer);
-        snapTimer = setTimeout(snap, SNAP_DELAY);
-    };
-    const step = (d) => { clearTimeout(snapTimer); target = (Math.round(target / S) + d) * S; };
+    /* ---- Input: one source of truth (target, in dish-offset px); the loop never ends.
+       Free scroll: no snapping — the ring rests wherever the visitor leaves it. ---- */
+    const nudge = (px) => { target += px; };
+    const step = (d) => { target = (Math.round(target / S) + d) * S; };   // keys still move one dish
     const menuOpen = () => nav && !nav.hidden;
 
     window.addEventListener('wheel', (e) => {
@@ -156,18 +152,20 @@ document.addEventListener('DOMContentLoaded', () => {
     gsap.ticker.add((time, deltaMs) => {
         const dt = Math.min(deltaMs, 50) / 1000;
         const prev = offset;
-        offset += (target - offset) * Math.min(1, dt * 7);
+        offset += (target - offset) * (1 - Math.exp(-dt * EASE_RATE));   // frame-rate independent ease-out
         speed = (offset - prev) / Math.max(dt, 0.001);
         if (Math.abs(target - offset) > 0.1 || Math.abs(speed) > 1) render();
     });
 
     /* ---- Drag / swipe anywhere on the hero (touch: either axis) ---- */
-    let dragging = false, lastX = 0, lastY = 0;
+    let dragging = false, lastX = 0, lastY = 0, lastT = 0, vel = 0;   // vel: dish-offset px per s
     hero.addEventListener('pointerdown', (e) => {
         if (!e.isPrimary || e.target.closest('button, a')) return;
         dragging = true;
         lastX = e.clientX;
         lastY = e.clientY;
+        lastT = performance.now();
+        vel = 0;
         track.classList.add('is-dragging');
         hero.setPointerCapture(e.pointerId);
     });
@@ -177,12 +175,17 @@ document.addEventListener('DOMContentLoaded', () => {
         lastX = e.clientX;
         lastY = e.clientY;
         const d = e.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx) ? dy : dx;
-        nudge(-d * 1.4);
+        const now = performance.now();
+        const px = -d * 1.4;
+        vel = vel * 0.6 + (px / Math.max((now - lastT) / 1000, 0.008)) * 0.4;   // smoothed release speed
+        lastT = now;
+        nudge(px);
     });
     const release = () => {
         if (!dragging) return;
         dragging = false;
         track.classList.remove('is-dragging');
+        if (performance.now() - lastT < 80) nudge(vel * GLIDE);   // flick → momentum glide
     };
     hero.addEventListener('pointerup', release);
     hero.addEventListener('pointercancel', release);

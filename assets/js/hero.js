@@ -1,6 +1,6 @@
 /* Hero dish scroll banner + preloader — DOCUMENTED EXCEPTION (CLAUDE.md §8.2).
-   - Preloader (flip-book): the 12 hero dish photos flash through the centre, fast then slowing,
-     with the logo; once the hero images load, the last (Sada Khaman) glides into the ring's front slot.
+   - Preloader (bowl drop): an empty wooden bowl pops in, khaman pieces fall into it (gravity, tumble,
+     bounce) and pile up; once the hero images load, the full bowl glides into the ring's front slot.
    - One-fold dish loop: the home page is a single screen (no page scroll). Wheel, swipe, drag
      and arrow keys turn a 3D ring of dishes, gliding freely (no snapping). The front dish is large and
      sharp; dishes towards the sides shrink, rise and soften; the back half is hidden. Fast movement adds a motion blur.
@@ -88,69 +88,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    /* ================= DISH SCENE: light tone + floating ingredients ================= */
-    const ingLayer = hero.querySelector('[data-hero-ingredients]');
-    // Candidate spots (% of the hero) in the free zones only: the top band (between header and dish row,
-    // clear of the logo and menu) and the bottom corners beside the name, never over the bowls or the name.
-    // Each slide picks a random, well-spaced subset, so placement differs on every dish.
-    const SPOTS = [
-        [10, 31], [12, 24], [18, 23], [25, 22], [30, 24], [36, 24], [40, 25],
-        [61, 24], [64, 22], [69, 24], [75, 21], [80, 22], [86, 26], [89, 31],
-        [11, 72], [17, 74], [23, 71], [14, 66],
-        [83, 71], [88, 65], [86, 76], [91, 70],
-    ];
-    const MIN_GAP = 11;                                   // min distance between two ingredients (% units)
-    const rand = (min, max) => min + Math.random() * (max - min);
-    const shuffle = (arr) => {
-        for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
-        return arr;
-    };
-    let lastSpots = [];
-    function pickSpots(count) {
-        // prefer spots the previous slide did not use, then keep picks apart from each other
-        const pool = shuffle(SPOTS.slice()).sort((p, q) => lastSpots.includes(p) - lastSpots.includes(q));
-        const picked = [];
-        for (const s of pool) {
-            if (picked.length === count) break;
-            if (picked.every((p) => Math.hypot(p[0] - s[0], p[1] - s[1]) >= MIN_GAP)) picked.push(s);
-        }
-        lastSpots = picked;
-        return picked;
-    }
-    let sceneTimer = 0;
+    /* ================= DISH SCENE: light tone per dish ================= */
     function setScene(li) {
         const tone = getComputedStyle(hero).getPropertyValue('--tone-' + (li.dataset.tone || '')).trim();
         if (tone) gsap.to(hero, { backgroundColor: tone, duration: 0.7, ease: 'power1.inOut', overwrite: 'auto' });
-        if (!ingLayer) return;
-        clearTimeout(sceneTimer);
-        // debounce: while the ring is spinning fast, only the dish it settles on gets ingredients
-        sceneTimer = setTimeout(() => {
-            [...ingLayer.children].forEach((el) => {
-                gsap.killTweensOf(el);
-                gsap.to(el, { opacity: 0, scale: 0.6, duration: 0.3, ease: 'power1.in', onComplete: () => el.remove() });
-            });
-            const list = (li.dataset.ingredients || '').split(' ').filter(Boolean);
-            // each ingredient appears once per dish, at a random free spot with a random tilt
-            const unique = [...new Set(list)];
-            const spots = pickSpots(unique.length);
-            unique.forEach((name, i) => {
-                if (!spots[i]) return;
-                const x = spots[i][0] + rand(-1.5, 1.5);
-                const y = spots[i][1] + rand(-1.5, 1.5);
-                const r = Math.round(rand(-24, 24));
-                const el = document.createElement('img');
-                el.className = 'hero__ing';
-                el.src = 'assets/images/ing-' + name + '.webp';
-                el.alt = '';
-                el.width = 100; el.height = 100;
-                el.style.left = x + '%';
-                el.style.top = y + '%';
-                ingLayer.append(el);
-                gsap.fromTo(el, { xPercent: -50, yPercent: -50, opacity: 0, scale: 0.4, rotate: r - 40, y: 30 },
-                    { opacity: 1, scale: 1, rotate: r, y: 0, duration: 0.7, delay: 0.08 * i, ease: 'back.out(1.8)' });
-                gsap.to(el, { y: '-=10', rotate: r + 6, duration: 2.4 + i * 0.3, delay: 0.8, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-            });
-        }, 220);
     }
 
     /* ================= ACTIVE DISH NAME ================= */
@@ -290,29 +231,59 @@ document.addEventListener('DOMContentLoaded', () => {
     gsap.set(stage, { opacity: 0 });
     gsap.set(words, { opacity: 0 });
 
-    /* Flip-book frames = the hero's own dish photos (already loading), Sada Khaman last */
-    const frames = [...imgs.slice(1), imgs[0]].map((src) => {
-        const f = document.createElement('img');
-        f.className = 'loader__frame';
-        f.src = src.currentSrc || src.src;
-        f.alt = '';
-        f.width = 485; f.height = 380;
-        dishBox.append(f);
-        return f;
+    /* Bowl drop: an empty wooden bowl pops in, then khaman pieces fall into it one by one and pile up.
+       Pieces sit between the bowl and its front lip, so each one drops inside the bowl. */
+    const pieceBox = loader.querySelector('[data-loader-pieces]');
+    const bowl = loader.querySelectorAll('[data-loader-bowl]');
+    // Landing spots (% of the 485×380 dish box, centre of each piece) + tilt + size, scattered at random
+    // into a mound: wide at the rim, narrower towards the top. Seeded, so every load lands the same way as
+    // the captured first-dish image (dish-sada-khaman-bowl.webp); pieces land bottom first.
+    let seed = 1922;
+    const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const PILE = [];
+    for (let n = 0; PILE.length < 18 && n < 2000; n++) {
+        const y = 37 + rnd() * 27;                                        // 37 (top of mound) … 64 (deep in the bowl)
+        const half = y >= 50 ? 23 - (y - 50) * 0.25 : 7 + (y - 37) / 13 * 12;   // widest at the rim: fills the bowl side to side
+        const x = 50 + (rnd() * 2 - 1) * half;
+        if (PILE.every((p) => Math.hypot((p[0] - x) * 1.25, p[1] - y) > 8.2))
+            PILE.push([x, y, Math.round((rnd() * 2 - 1) * 75), 0.9 + rnd() * 0.2, y + rnd() * 6, rnd() < 0.5 ? -1 : 1]);
+    }
+    PILE.sort((p, q) => q[4] - p[4]);                                      // mostly bottom first, a little shuffled (fixed key)
+    const pieces = PILE.map(([x, y]) => {
+        const p = document.createElement('img');
+        p.className = 'loader__piece';
+        p.src = 'assets/images/khaman-piece.webp';
+        p.alt = '';
+        p.width = 181; p.height = 183;
+        p.style.left = x + '%';
+        p.style.top = y + '%';
+        pieceBox.append(p);
+        return p;
     });
 
-    /* Each frame pops in over the last; the gaps start quick and stretch out (ease-out rhythm) */
     const tl = gsap.timeline();
     tl.fromTo(logo, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, 0);
-    let at = 0.15;
-    frames.forEach((f, i) => {
-        const k = i / (frames.length - 1);                       // 0 … 1
-        const last = i === frames.length - 1;
-        tl.set(frames, { opacity: 0 }, at);
-        tl.fromTo(f, { opacity: 1, scale: 0.82, rotate: (i % 2 ? 4 : -4) * (1 - k) },
-            { scale: 1, rotate: 0, duration: last ? 0.7 : 0.22, ease: last ? 'back.out(2.2)' : 'power3.out' }, at);
-        at += 0.09 + 0.22 * k * k;                              // 90 ms … ~310 ms between frames
+    tl.fromTo(bowl, { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power1.out' }, 0.1);   // the bowl stays still
+    const box = dishBox.getBoundingClientRect();
+    let at = 0.75;
+    pieces.forEach((p, i) => {
+        const [, , r, k, , f] = PILE[i];                                     // tilt, size, mirror
+        const fall = box.top + box.height * (PILE[i][1] / 100) + 120;    // start fully above the screen
+        const drift = gsap.utils.random(-25, 25);                         // a little sideways drift
+        const spin = gsap.utils.random(140, 260) * (i % 2 ? 1 : -1);      // tumbles while falling
+        const T = 0.58;
+        tl.set(p, { xPercent: -50, yPercent: -50, opacity: 1 }, at);
+        // gravity: slow at the top, fast at the bottom
+        tl.fromTo(p, { y: -fall, x: drift, rotate: r + spin, scaleX: f * k * 1.08, scaleY: k * 1.08 },
+            { y: 0, x: 0, rotate: r, scaleX: f * k, scaleY: k, duration: T, ease: 'power2.in' }, at);
+        // impact: squash, a small bounce and settle, with a slight rock
+        tl.to(p, { scaleY: k * 0.86, scaleX: f * k * 1.08, duration: 0.06, ease: 'power1.out' }, at + T);
+        tl.to(p, { scaleY: k, scaleX: f * k, y: -14, rotate: r + (i % 2 ? -6 : 6), duration: 0.13, ease: 'power2.out' }, at + T + 0.06);
+        tl.to(p, { y: 0, rotate: r, duration: 0.16, ease: 'bounce.out' }, at + T + 0.19);
+        at += 0.12 + (i % 3) * 0.03;                                      // uneven rhythm, pieces overlap in the air
     });
+    at += 0.9;
     // wait for the hero images (capped at 4 s)
     tl.add(() => { tl.pause(); loaded.then(() => tl.resume()); }, at + 0.35);
     // the Sada Khaman frame glides into the hero's front slot and cross-fades into it

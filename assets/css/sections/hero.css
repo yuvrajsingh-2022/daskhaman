@@ -50,22 +50,6 @@
 
     & .hero__word-char { display: inline-block; }   /* one span per word (keeps Gujarati shaping intact) */
 
-    /* ---- Ingredients of the active dish (hero.js places them; slots stay clear of the front dish) ---- */
-    & .hero__ingredients {
-        position: absolute;
-        inset: 0;
-        z-index: 2;
-        pointer-events: none;
-    }
-
-    & .hero__ing {
-        position: absolute;
-        width: clamp(44px, 5.5vw, 96px);
-        height: auto;
-        filter: drop-shadow(0 8px 10px rgba(43, 33, 24, .18));
-        will-change: transform;
-    }
-
     /* ---- Stage: the dish row (centred on --band-y) ---- */
     & .hero__stage {
         position: absolute;
@@ -93,7 +77,7 @@
         position: absolute;
         top: 0;
         left: 0;
-        width: clamp(155px, 20vw, 355px);
+        width: clamp(175px, 23vw, 410px);
         will-change: transform;
     }
 
@@ -131,7 +115,7 @@
             text-align: center;
         }
 
-        & .hero__word, & .hero__ingredients { display: none; }
+        & .hero__word { display: none; }
     }
 }
 
@@ -141,7 +125,7 @@
         --band: min(64vh, 76vw);
         --band-y: 50%;
 
-        & .hero__dish { width: 31vw; }
+        & .hero__dish { width: 35vw; }
     }
 }
 
@@ -152,6 +136,6 @@
 
         min-height: 560px;
 
-        & .hero__dish { width: 45vw; }
+        & .hero__dish { width: 50vw; }
     }
 }

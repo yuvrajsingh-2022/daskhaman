@@ -1,8 +1,9 @@
 /* Hero dish scroll banner + preloader — DOCUMENTED EXCEPTION (CLAUDE.md §8.2).
    - Preloader (bowl drop): an empty wooden bowl pops in, khaman pieces fall into it (gravity, tumble,
      bounce) and pile up; once the hero images load, the full bowl glides into the ring's front slot.
-   - One-fold dish loop: the home page is a single screen (no page scroll). Wheel, swipe, drag
-     and arrow keys turn a 3D ring of dishes, gliding freely (no snapping). The front dish is large and
+   - Pinned dish loop (chapter 1 of the journey): the hero is tall and its .hero__sticky stays on screen;
+     scrolling through the hero turns a 3D ring of dishes one full lap, then the page moves on to the
+     story. Sideways drag / swipe and the left/right arrow keys also turn it, gliding freely (no snapping). The front dish is large and
      sharp; dishes towards the sides shrink, rise and soften; the back half is hidden. Fast movement adds a motion blur.
    - Active dish name [data-hero-word]: shown in Gujarati, solid logo red, fitted under the ring.
    - No GSAP / ScrollTrigger, or reduced motion: loader removed, hero becomes .hero--static.
@@ -27,6 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const nameEl = hero.querySelector('[data-hero-name]');
     const words = [...hero.querySelectorAll('[data-hero-word]')];
     const nav = document.querySelector('.site-header__nav');
+    const sticky = hero.querySelector('.hero__sticky');
+    const cue = hero.querySelector('[data-hero-cue]');
 
     if (!window.gsap || reduce || n < 3) {
         hero.classList.add('hero--static');
@@ -39,7 +42,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const RING_RADIUS = 0.5;       // × hero width — the front arc spans the full screen (never under 1.8 dishes)
     const RING_RISE = 0.38;        // × dish height — how far the back of the ring rises
     const RING_YAW = 38;           // deg each dish turns to face outward at the sides
-    const WHEEL_GAIN = 0.75;       // dish-offset px per wheel delta px
     const EASE_RATE = 5;           // smooth follow: higher = snappier, lower = silkier
     const GLIDE = 0.32;            // s of momentum carried after a drag / swipe is released
     const WORD_WIDTH = 0.94;       // fitted name spans this share of the hero width
@@ -161,19 +163,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ---- Input: one source of truth (target, in dish-offset px); the loop never ends.
        Free scroll: no snapping — the ring rests wherever the visitor leaves it. ---- */
-    const nudge = (px) => { target += px; };
-    const step = (d) => { target = (Math.round(target / S) + d) * S; };   // keys still move one dish
+    /* target = base (drag / keys) + pin progress × one lap (page scroll through the hero) */
+    let base = target;
+    const pinProgress = () => {
+        const run = hero.offsetHeight - sticky.offsetHeight;
+        return run > 0 ? Math.min(Math.max(-hero.getBoundingClientRect().top / run, 0), 1) : 0;
+    };
+    const nudge = (px) => { base += px; };
+    const step = (d) => { base = (Math.round(target / S) + d) * S - pinProgress() * total; };   // keys move one dish
     const menuOpen = () => nav && !nav.hidden;
-
-    window.addEventListener('wheel', (e) => {
-        if (menuOpen()) return;
-        e.preventDefault();
-        const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-        nudge(d * (e.deltaMode === 1 ? 40 : 1) * WHEEL_GAIN);
-    }, { passive: false });
+    const heroOnScreen = () => hero.getBoundingClientRect().bottom > window.innerHeight * 0.5;
 
     /* ---- Smooth follow + blur ---- */
     gsap.ticker.add((time, deltaMs) => {
+        const p = pinProgress();
+        target = base + p * total;
+        if (cue) cue.style.opacity = String(Math.max(1 - p * 12, 0));
         const dt = Math.min(deltaMs, 50) / 1000;
         const prev = offset;
         offset += (target - offset) * (1 - Math.exp(-dt * EASE_RATE));   // frame-rate independent ease-out
@@ -198,9 +203,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const dx = e.clientX - lastX, dy = e.clientY - lastY;
         lastX = e.clientX;
         lastY = e.clientY;
-        const d = e.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx) ? dy : dx;
         const now = performance.now();
-        const px = -d * 1.4;
+        const px = -dx * 1.4;   // sideways only: vertical swipes scroll the page (touch-action: pan-y)
         vel = vel * 0.6 + (px / Math.max((now - lastT) / 1000, 0.008)) * 0.4;   // smoothed release speed
         lastT = now;
         nudge(px);
@@ -215,9 +219,10 @@ document.addEventListener('DOMContentLoaded', () => {
     hero.addEventListener('pointercancel', release);
 
     const onKey = (e) => {
-        if (menuOpen() || e.target.closest('input, textarea, select')) return;
-        if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(e.key)) { e.preventDefault(); step(1); }
-        if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key))     { e.preventDefault(); step(-1); }
+        // left / right turn the ring while the hero is on screen; up / down / Page keys scroll the page as usual
+        if (menuOpen() || !heroOnScreen() || e.target.closest('input, textarea, select')) return;
+        if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+        if (e.key === 'ArrowLeft')  { e.preventDefault(); step(-1); }
     };
     document.addEventListener('keydown', onKey);
 
@@ -237,6 +242,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!loader) { intro(); return; }
 
+    // the loader hands the bowl to the hero's front slot, so start at the top of the page (unless a #link was opened)
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (!location.hash) window.scrollTo(0, 0);
     html.style.overflow = 'hidden';
     const dishBox = loader.querySelector('[data-loader-dish]');
     const logo = loader.querySelector('[data-loader-logo]');
@@ -249,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* Hand-off target: the hero's front dish is Sada Khaman (items[0]) — settle the ring there */
     const first = items[0];
-    offset = target = 0;
+    offset = target = base = 0;
     render();
     gsap.set(stage, { opacity: 0 });
     gsap.set(words, { opacity: 0 });

@@ -1,0 +1,51 @@
+/* =================================================================== TICKER (dish-name band) section css =================================================================== */
+/* A red band between chapters: two rows of dish names (English, then Gujarati) that slide in opposite
+   directions only while the page scrolls (data-anim-scrub-x), so nothing moves on its own. Decorative. */
+.ticker {
+    display: grid;
+    gap: var(--sp10);
+    padding-block: var(--sp40);
+    overflow: clip;
+    background: var(--logo-red);
+    color: var(--surface-cream);
+    rotate: -2deg;
+    margin-block: calc(var(--sp40) * -1) var(--sectionGap);
+    position: relative;
+    z-index: 2;
+
+    & .ticker__row {
+        display: flex;
+        gap: var(--sp40);
+        width: max-content;
+        font-family: var(--font-gloock);
+        font-size: var(--f70);
+        line-height: 1.1;
+        white-space: nowrap;
+    }
+
+    & .ticker__row--gu {
+        margin-left: -40vw;   /* starts shifted left, slides right */
+        font-family: var(--font-gujarati);
+        font-weight: 600;
+        color: var(--primary);
+    }
+
+    & .ticker__item {
+        display: flex;
+        align-items: center;
+        gap: var(--sp40);
+
+        &::after {
+            width: .3em;
+            height: .3em;
+            border-radius: var(--r-full);
+            background: currentColor;
+            content: "";
+        }
+    }
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 767.98px) {
+    .ticker { padding-block: var(--sp25); }
+}

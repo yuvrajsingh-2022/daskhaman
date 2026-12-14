@@ -1,0 +1,173 @@
+/* =================================================================== STORY (1922 → today) section css =================================================================== */
+/* Chapter 01 of the journey. Dark ink ground; a giant outlined "1922" slides sideways behind the content
+   (data-anim-scrub-x); the heritage portrait stays in view (sticky) while a red line draws down the
+   timeline (data-anim-draw) and each step rises in. Ingredients drift past at different speeds. */
+.story {
+    position: relative;
+    padding-block: var(--sp100);
+    overflow: clip;
+    background: var(--ink);
+    color: var(--surface-cream);
+
+    /* the eyebrow's default red is too dark to read on ink, so it takes the yellow here */
+    & .title-eyebrow { color: var(--primary); }
+
+    & .story__year {
+        position: absolute;
+        top: var(--sp60);
+        left: 0;
+        font-family: var(--font-gloock);
+        font-size: 32vw;
+        line-height: .8;
+        white-space: nowrap;
+        color: transparent;
+        -webkit-text-stroke: 1px var(--muted);
+        opacity: .5;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    & .story__inner { position: relative; z-index: 1; }
+
+    & .story__grid {
+        display: grid;
+        grid-template-columns: 5fr 7fr;
+        gap: var(--sp80);
+        align-items: start;
+    }
+
+    & .story__portrait {
+        position: sticky;
+        top: var(--sp100);
+        display: grid;
+        place-items: center;
+        aspect-ratio: 760 / 1094;
+        max-width: 420px;
+        border-radius: var(--r-xl) var(--r-xl) var(--r-full) var(--r-full);
+        background: radial-gradient(circle at 50% 40%, var(--muted), transparent 70%);
+    }
+
+    & .story__portrait-img { width: 100%; height: auto; }
+
+    /* ---- Timeline ---- */
+    & .story__timeline {
+        position: relative;
+        padding-left: var(--sp60);
+    }
+
+    & .story__steps {
+        display: grid;
+        gap: var(--sp60);
+    }
+
+    & .story__line {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--sp15);
+        width: 2px;
+        background: var(--accent-red);
+    }
+
+    & .story__line-track {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--sp15);
+        width: 2px;
+        background: var(--muted);
+        opacity: .4;
+    }
+
+    & .story__step {
+        position: relative;
+
+        &::before {
+            position: absolute;
+            top: var(--sp8);
+            left: calc(var(--sp60) * -1 + var(--sp15) - 7px);   /* centred on the 2px line: 16px dot */
+            width: 16px;
+            height: 16px;
+            border: 3px solid var(--ink);
+            border-radius: var(--r-full);
+            background: var(--accent-red);
+            box-shadow: 0 0 0 2px var(--accent-red);
+            content: "";
+        }
+    }
+
+    & .story__step-year {
+        display: block;
+        margin-bottom: var(--sp10);
+        font-family: var(--font-gloock);
+        font-size: var(--f50);
+        line-height: 1;
+        color: var(--primary);
+    }
+
+    & .story__step-title { margin-bottom: var(--sp10); }
+
+    & .story__step-text { color: var(--line); }
+
+    & .story__step-name { color: var(--white); font-weight: 600; }
+
+    /* ---- Numbers ---- */
+    & .story__stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--g30);
+        margin-top: var(--sp100);
+        padding-top: var(--sp50);
+        border-top: 1px solid var(--muted);
+    }
+
+    & .story__stat-num {
+        display: block;
+        font-family: var(--font-gloock);
+        font-size: var(--f70);
+        line-height: 1;
+        color: var(--white);
+    }
+
+    & .story__stat-label {
+        display: block;
+        margin-top: var(--sp10);
+        font-size: var(--f14);
+        font-weight: 600;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+        color: var(--line);
+    }
+
+    /* ---- Drifting ingredients (decorative) ---- */
+    & .story__deco {
+        position: absolute;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    & .story__deco--coriander { top: 12%; right: 4%; width: 150px; }
+    & .story__deco--dal { bottom: 8%; left: 3%; width: 200px; }
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 1199.98px) {
+    .story .story__grid { gap: var(--sp50); }
+}
+
+@media (max-width: 991.98px) {
+    .story {
+        & .story__grid { grid-template-columns: 1fr; }
+        & .story__portrait { position: relative; top: 0; max-width: 280px; margin-inline: auto; }
+        & .story__stats { grid-template-columns: repeat(2, 1fr); row-gap: var(--sp40); }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .story {
+        & .story__timeline { padding-left: var(--sp40); }
+        & .story__step::before { left: calc(var(--sp40) * -1 + var(--sp15) - 7px); }
+        & .story__deco--coriander { width: 90px; }
+        & .story__deco--dal { width: 140px; }
+    }
+}

@@ -1,0 +1,222 @@
+/* =================================================================== OUTLETS (find us) section css =================================================================== */
+/* Chapter 05. A search box filters the 13 outlet cards by area (vendor.js, data-outlet-search).
+   Each card: number, area, address, call + directions. */
+.outlets {
+    padding-block: var(--sp60) var(--sp100);
+
+    /* ---- Stylised Ahmedabad map (not to scale): the Sabarmati + one pin per outlet; pins drop in (journey.js) ---- */
+    & .outlets__map {
+        position: relative;
+        aspect-ratio: 10 / 7;
+        max-width: 900px;
+        margin: 0 auto var(--sp60);
+        border-radius: var(--r-xl);
+        background: var(--surface-sand);
+        overflow: hidden;
+    }
+
+    & .outlets__map-art { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--white); }
+
+    & .outlets__map-note {
+        position: absolute;
+        right: var(--sp20);
+        bottom: var(--sp15);
+        font-size: var(--f12);
+        color: var(--muted);
+    }
+
+    & .outlets__pin {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: var(--sp4);
+        font-size: var(--f12);
+        font-weight: 700;
+        color: var(--ink);
+        white-space: nowrap;
+        transform: translate(-12px, -100%);
+
+        &::before {
+            width: 24px;
+            height: 24px;
+            border: 3px solid var(--white);
+            border-radius: 50% 50% 50% 0;
+            background: var(--logo-red);
+            box-shadow: var(--shadow-sm);
+            rotate: -45deg;
+            content: "";
+            transition: var(--transition);
+        }
+
+        &:hover::before, &:focus-visible::before { background: var(--ink); scale: 1.25; }
+    }
+
+    & .outlets__card:target { border-color: var(--logo-red); box-shadow: 0 0 0 3px var(--logo-red); }
+
+    & .outlets__tools {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sp20);
+        margin-bottom: var(--sp40);
+    }
+
+    & .outlets__search {
+        position: relative;
+        flex: 0 1 460px;
+
+        & svg {
+            position: absolute;
+            top: 50%;
+            left: var(--sp20);
+            width: 20px;
+            height: 20px;
+            color: var(--muted);
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+    }
+
+    & .outlets__input {
+        width: 100%;
+        padding: var(--sp15) var(--sp20) var(--sp15) var(--sp50);
+        border: 1.5px solid var(--line);
+        border-radius: var(--r-full);
+        background: var(--white);
+        font: inherit;
+        font-size: var(--f16);
+        color: var(--ink);
+        transition: var(--transition);
+
+        &:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 3px var(--primary); }
+    }
+
+    & .outlets__count { font-size: var(--f14); font-weight: 600; color: var(--muted); }
+
+    & .outlets__list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--g30);
+    }
+
+    & .outlets__card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: var(--sp30);
+        border: 1px solid var(--line);
+        border-radius: var(--r-lg);
+        background: var(--white);
+        transition: var(--transition);
+
+        &:hover { border-color: var(--accent-red); box-shadow: var(--shadow-lg); transform: translateY(calc(var(--sp4) * -1)); }
+    }
+
+    & .outlets__num {
+        position: absolute;
+        top: var(--sp20);
+        right: var(--sp25);
+        font-family: var(--font-gloock);
+        font-size: var(--f40);
+        line-height: 1;
+        color: var(--surface-sand);
+    }
+
+    & .outlets__area { margin-bottom: var(--sp10); padding-right: var(--sp50); }
+
+    & .outlets__address {
+        flex: 1;
+        margin-bottom: var(--sp25);
+        font-size: var(--f16);
+        font-style: normal;
+        color: var(--muted);
+    }
+
+    & .outlets__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sp20);
+    }
+
+    & .outlets__call {
+        padding: var(--sp10) var(--sp20);
+        font-size: var(--f14);
+    }
+
+    & .outlets__empty {
+        padding: var(--sp40);
+        border-radius: var(--r-lg);
+        background: var(--surface-sand);
+        text-align: center;
+    }
+}
+
+
+/* pin positions on the stylised map (approximate, not to scale) */
+.outlets {
+    .outlets__pin--gol-limda { left: 60%; top: 62%; }
+    .outlets__pin--navrangpura { left: 46%; top: 50%; }
+    .outlets__pin--nehrunagar { left: 40%; top: 58%; }
+    .outlets__pin--chandkheda { left: 62%; top: 19%; }
+    .outlets__pin--south-bopal { left: 14%; top: 62%; }
+    .outlets__pin--paldi { left: 49%; top: 68%; }
+    .outlets__pin--prahladnagar { left: 28%; top: 68%; }
+    .outlets__pin--nikol { left: 82%; top: 52%; }
+    .outlets__pin--shahibaug { left: 59%; top: 40%; }
+    .outlets__pin--sola { left: 38%; top: 33%; }
+    .outlets__pin--gota { left: 34%; top: 22%; }
+    .outlets__pin--gandhinagar { left: 52%; top: 8%; }
+    .outlets__pin--bhuyangdev { left: 42%; top: 41%; }
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 1199.98px) {
+    .outlets .outlets__list { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 767.98px) {
+    .outlets .outlets__list { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 575.98px) {
+    .outlets .outlets__call { width: auto; }
+}
+
+/* ---- Two columns (2026-12-14): search + outlet list on the left (scrolls inside when long), map on the right ---- */
+.outlets {
+    & .outlets__layout {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        grid-template-areas: "tools map" "list map" "empty map";
+        grid-template-rows: auto 1fr auto;
+        column-gap: var(--sp50);
+        align-items: start;
+    }
+
+    & .outlets__map { grid-area: map; position: sticky; top: var(--sp100); width: 100%; max-width: none; margin: 0; }
+    & .outlets__tools { grid-area: tools; margin-bottom: var(--sp20); }
+    & .outlets__search { flex: 1 1 100%; }
+    & .outlets__empty { grid-area: empty; }
+
+    & .outlets__list {
+        grid-area: list;
+        grid-template-columns: 1fr;
+        max-height: 620px;
+        padding-right: var(--sp10);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+    }
+
+    & .outlets__card:hover { transform: none; }
+}
+
+@media (max-width: 991.98px) {
+    .outlets {
+        & .outlets__layout { grid-template-columns: 1fr; grid-template-areas: "map" "tools" "list" "empty"; }
+        & .outlets__map { position: relative; top: 0; margin-bottom: var(--sp30); }
+        & .outlets__list { max-height: 520px; }
+    }
+}

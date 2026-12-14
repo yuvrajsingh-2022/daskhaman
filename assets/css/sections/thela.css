@@ -1,0 +1,105 @@
+/* =================================================================== THELA (the cart's journey, 1922 → today) section css =================================================================== */
+/* Opens chapter 01. journey.js pins this screen: DasKaka's thela (inline SVG) rolls along the road,
+   the year counts 1922 → 2026 and the milestones pop up above the road. Without JS it is a static
+   scene with every milestone shown. */
+.thela {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
+    margin-bottom: 0;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--surface-cream);
+
+    & .thela__intro {
+        position: absolute;
+        top: var(--sp100);
+        left: 50%;
+        width: min(90%, 900px);
+        text-align: center;
+        transform: translateX(-50%);
+    }
+
+    & .thela__kicker {
+        font-size: var(--f14);
+        font-weight: 700;
+        letter-spacing: .25em;
+        text-transform: uppercase;
+        color: var(--primary);
+    }
+
+    & .thela__year {
+        display: block;
+        font-family: var(--font-gloock);
+        font-size: min(22vw, 260px);
+        line-height: .9;
+        color: var(--surface-cream);
+        font-variant-numeric: tabular-nums;
+    }
+
+    & .thela__road {
+        position: absolute;
+        right: 0;
+        bottom: 14%;
+        left: 0;
+        height: 6px;
+        background: repeating-linear-gradient(90deg, var(--muted) 0 40px, transparent 40px 70px);
+    }
+
+    & .thela__cart {
+        position: absolute;
+        bottom: calc(14% + 2px);
+        left: var(--gutter);
+        z-index: 2;
+        width: clamp(150px, 18vw, 260px);
+        color: var(--surface-cream);
+    }
+
+    & .thela__canopy { fill: var(--accent-red); }
+    & .thela__body { fill: var(--muted); stroke: currentColor; stroke-width: 4; }
+    & .thela__khaman { fill: var(--primary); }
+
+    /* milestones sit above the road at their share of the way (data-thela-stop = % along the road) */
+    & .thela__stop {
+        position: absolute;
+        bottom: calc(14% + var(--sp60));
+        width: 200px;
+        padding-left: var(--sp15);
+        border-left: 2px solid var(--accent-red);
+        font-size: var(--f14);
+        color: var(--line);
+
+        & strong {
+            display: block;
+            font-family: var(--font-gloock);
+            font-size: var(--f24);
+            font-weight: 400;
+            color: var(--primary);
+        }
+    }
+
+    & .thela__stop--1 { left: 22%; bottom: calc(14% + var(--sp100) * 1.6); }
+    & .thela__stop--2 { left: 42%; }
+    & .thela__stop--3 { left: 62%; bottom: calc(14% + var(--sp100) * 1.6); }
+    & .thela__stop--4 { left: 80%; }
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 991.98px) {
+    .thela {
+        & .thela__stop { width: 150px; }
+        & .thela__stop--1 { left: 8%; }
+        & .thela__stop--4 { left: 70%; }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .thela {
+        & .thela__stop { width: 120px; font-size: var(--f12); }
+        & .thela__stop strong { font-size: var(--f18); }
+        & .thela__stop--2 { left: 38%; }
+        & .thela__stop--3 { left: 52%; }
+        & .thela__stop--4 { left: 64%; }
+    }
+}

@@ -1,0 +1,101 @@
+/* =================================================================== MAKING (khaman comes together) section css =================================================================== */
+/* Chapter 02. journey.js pins this screen: ingredients fly in from the edges into the centre, then a
+   plate of fresh khaman appears with rising steam. Without JS: ingredients around the plate, all shown. */
+.making {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 600px;
+    overflow: hidden;
+    background: var(--tone-sada);
+
+    & .making__head {
+        position: absolute;
+        top: var(--sp100);
+        left: 50%;
+        z-index: 3;
+        width: min(90%, 760px);
+        transform: translateX(-50%);
+    }
+
+    & .making__bit {
+        position: absolute;
+        z-index: 2;
+        width: clamp(90px, 12vw, 190px);
+        filter: drop-shadow(0 18px 18px rgba(43, 33, 24, .2));
+    }
+
+    & .making__bit--1 { top: 30%; left: 6%; }
+    & .making__bit--2 { top: 62%; left: 14%; }
+    & .making__bit--3 { top: 28%; right: 7%; width: clamp(130px, 16vw, 260px); }
+    & .making__bit--4 { top: 64%; right: 12%; }
+    & .making__bit--5 { bottom: 4%; left: 44%; }
+
+    /* the ingredient name shows while it flies in */
+    & .making__label {
+        position: absolute;
+        bottom: var(--sp60);
+        left: 50%;
+        z-index: 3;
+        font-family: var(--font-gloock);
+        font-size: var(--f40);
+        color: var(--ink);
+        opacity: 0;
+        transform: translateX(-50%);
+        white-space: nowrap;
+    }
+
+    & .making__plate-wrap {
+        position: absolute;
+        top: 56%;
+        left: 50%;
+        z-index: 1;
+        width: clamp(240px, 30vw, 460px);
+        transform: translate(-50%, -50%);
+    }
+
+    & .making__plate { width: 100%; height: auto; filter: drop-shadow(0 30px 30px rgba(43, 33, 24, .25)); }
+
+    & .making__steam {
+        position: absolute;
+        bottom: 70%;
+        width: 40px;
+        height: 120px;
+        color: var(--white);
+        opacity: 0;
+    }
+
+    & .making__steam--1 { left: 30%; }
+    & .making__steam--2 { left: 46%; height: 150px; }
+    & .making__steam--3 { left: 62%; }
+
+    & .making__done {
+        position: absolute;
+        bottom: var(--sp50);
+        left: 50%;
+        z-index: 3;
+        font-family: var(--font-gujarati);
+        font-size: var(--f70);
+        font-weight: 600;
+        line-height: 1.2;
+        color: var(--logo-red);
+        opacity: 0;
+        transform: translateX(-50%);
+        white-space: nowrap;
+    }
+
+    /* no JS: everything visible, labels hidden */
+    &:not(.is-live) {
+        & .making__steam, & .making__done { opacity: 1; }
+    }
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 767.98px) {
+    .making {
+        & .making__head { top: var(--sp80); }
+        & .making__bit--1 { top: 34%; left: 2%; }
+        & .making__bit--3 { top: 34%; right: 2%; }
+        & .making__label { font-size: var(--f30); }
+    }
+}

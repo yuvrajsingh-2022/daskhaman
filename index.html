@@ -10,10 +10,21 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Poppins:wght@400;500;600;700&family=Rasa:wght@600;700&display=swap">
 
-    <link rel="stylesheet" href="assets/css/vendor.css?v=20261212zm">
+    <link rel="stylesheet" href="assets/css/vendor.css?v=20261214k">
     <link rel="stylesheet" href="assets/css/global/loader.css?v=20261212zm">
     <link rel="stylesheet" href="assets/css/global/header.css?v=20261212zm">
-    <link rel="stylesheet" href="assets/css/sections/hero.css?v=20261212sp">
+    <link rel="stylesheet" href="assets/css/global/footer.css?v=20261214r">
+    <link rel="stylesheet" href="assets/css/global/lightbox.css?v=20261214j">
+    <link rel="stylesheet" href="assets/css/sections/hero.css?v=20261214j">
+    <link rel="stylesheet" href="assets/css/global/fun.css?v=20261214n">
+    <link rel="stylesheet" href="assets/css/sections/thela.css?v=20261214q">
+    <link rel="stylesheet" href="assets/css/sections/story.css?v=20261214m">
+    <link rel="stylesheet" href="assets/css/sections/ticker.css?v=20261214j">
+    <link rel="stylesheet" href="assets/css/sections/making.css?v=20261214n">
+    <link rel="stylesheet" href="assets/css/sections/live-counters.css?v=20261214m">
+    <link rel="stylesheet" href="assets/css/sections/press.css?v=20261214j">
+    <link rel="stylesheet" href="assets/css/sections/order.css?v=20261214m">
+    <link rel="stylesheet" href="assets/css/sections/outlets.css?v=20261214t">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -40,6 +51,7 @@
 
     <!-- ============ HEADER ============ -->
     <header class="site-header" id="header">
+        <span class="site-header__progress" data-scroll-progress aria-hidden="true"></span>
         <img class="site-header__badge" src="assets/images/house-of-khaman-1922.svg" alt="The House of Khaman, since 1922" width="81" height="91">
 
         <a class="site-header__logo" href="#hero" aria-label="Das Khaman — back to top">
@@ -59,7 +71,12 @@
 
         <nav class="site-header__nav" id="primary-nav" aria-label="Primary" hidden>
             <ul class="site-header__nav-list">
-                <li><a class="site-header__nav-link" href="#hero">Our Menu</a></li>
+                <li><a class="site-header__nav-link" href="#hero">Our menu</a></li>
+                <li><a class="site-header__nav-link" href="#story">Our story</a></li>
+                <li><a class="site-header__nav-link" href="#live-counters">Live counters</a></li>
+                <li><a class="site-header__nav-link" href="#press">Awards &amp; press</a></li>
+                <li><a class="site-header__nav-link" href="#order">Order online</a></li>
+                <li><a class="site-header__nav-link" href="#outlets">Find us</a></li>
                 <li><a class="site-header__nav-link" href="tel:+918866179900">Call us</a></li>
             </ul>
             <p class="site-header__nav-meta">13 outlets across Ahmedabad &amp; Gandhinagar</p>
@@ -69,7 +86,13 @@
     <main id="main">
         <!-- ============ HERO — DISH LOOP BANNER (GSAP exception, CLAUDE.md §8.2) ============ -->
         <section class="hero" id="hero" aria-label="Our menu" data-hero>
+          <div class="hero__sticky">
             <h1 class="sr-only">Das Khaman — heritage food of Ahmedabad since 1922</h1>
+
+            <p class="hero__cue" data-hero-cue aria-hidden="true">
+                Scroll to begin the journey
+                <svg viewBox="0 0 18 28" fill="none"><rect x="1" y="1" width="16" height="26" rx="8" stroke="currentColor" stroke-width="1.5"/><path d="M9 7v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </p>
 
             <!-- Active dish name in Gujarati, solid logo red, fitted under the dish ring (hero.js) -->
             <div class="hero__word" aria-hidden="true"><span class="hero__word-line" lang="gu" data-hero-word>સાદા ખમણ</span></div>
@@ -130,14 +153,461 @@
                 </ul>
             </div>
 
+          </div>
+        </section>
+
+        <!-- ============ THELA — the cart's journey 1922 → today (journey.js pins it; CLAUDE.md §8.3) ============ -->
+        <section class="thela" id="journey" aria-label="The journey since 1922" data-thela>
+            <div class="thela__intro">
+                <p class="thela__kicker">Chapter 01 · The journey since 1922</p>
+                <span class="thela__year" data-thela-year aria-hidden="true">1922</span>
+                <p class="sr-only">From DasKaka's thela in 1922 to the fourth generation today.</p>
+            </div>
+            <div class="thela__road" aria-hidden="true"></div>
+            <svg class="thela__cart" data-thela-cart viewBox="0 0 260 190" fill="none" aria-hidden="true">
+                <path d="M40 18h170l-14 34H54z" class="thela__canopy"/>
+                <path d="M60 52v52M190 52v52" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                <rect x="34" y="100" width="182" height="46" rx="8" class="thela__body"/>
+                <rect x="50" y="86" width="26" height="16" rx="3" class="thela__khaman"/><rect x="82" y="84" width="26" height="18" rx="3" class="thela__khaman"/><rect x="114" y="86" width="26" height="16" rx="3" class="thela__khaman"/><rect x="146" y="84" width="26" height="18" rx="3" class="thela__khaman"/><rect x="178" y="86" width="22" height="16" rx="3" class="thela__khaman"/>
+                <path d="M216 116h38" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+                <g class="thela__wheel" data-thela-wheel><circle cx="78" cy="160" r="26" stroke="currentColor" stroke-width="6"/><path d="M78 134v52M52 160h52M60 142l36 36M96 142l-36 36" stroke="currentColor" stroke-width="3"/></g>
+                <g class="thela__wheel" data-thela-wheel><circle cx="176" cy="160" r="26" stroke="currentColor" stroke-width="6"/><path d="M176 134v52M150 160h52M158 142l36 36M194 142l-36 36" stroke="currentColor" stroke-width="3"/></g>
+            </svg>
+            <p class="thela__stop thela__stop--1" data-thela-stop="20"><strong>1922</strong>DasKaka's thela in Ahmedabad</p>
+            <p class="thela__stop thela__stop--2" data-thela-stop="42"><strong>Nandubaa</strong>makes the khaman at home</p>
+            <p class="thela__stop thela__stop--3" data-thela-stop="64"><strong>A brand</strong>Ahmedabad knows the name</p>
+            <p class="thela__stop thela__stop--4" data-thela-stop="84"><strong>Today</strong>4th generation · 13 outlets</p>
+        </section>
+
+        <!-- ============ CHAPTER 01 — OUR STORY (1922 → today). Content from daskhaman.com, paraphrased. ============ -->
+        <section class="story" id="story" aria-label="Our story">
+            <div class="story__year" aria-hidden="true" data-anim-scrub-x="-35">1922 · 1922</div>
+            <img class="story__deco story__deco--coriander" src="assets/images/deco-coriander.webp" alt="" width="169" height="157" loading="lazy" data-anim-parallax="-0.6" data-anim-rotate="50">
+            <img class="story__deco story__deco--dal" src="assets/images/deco-chana-dal.webp" alt="" width="238" height="235" loading="lazy" data-anim-parallax="0.5" data-anim-rotate="-20">
+
+            <div class="container story__inner">
+                <div class="section-title-wrap section-title-left">
+                    <span class="title-eyebrow">Chapter 01 · Our story</span>
+                    <h2 data-anim-words>Heritage brand and pride of Gujarat</h2>
+                    <div class="section-title-desc"><p>It began in 1922 with one small cart in Ahmedabad. Four generations later, the same family still makes the khaman.</p></div>
+                </div>
+
+                <div class="story__grid">
+                    <figure class="story__portrait" data-anim="zoom-in">
+                        <img class="story__portrait-img" src="assets/images/story-daskaka.webp" alt="Illustrated portrait from the Das Khaman heritage artwork" width="760" height="1094" loading="lazy">
+                    </figure>
+
+                    <div class="story__timeline">
+                        <span class="story__line-track" aria-hidden="true"></span>
+                        <span class="story__line" aria-hidden="true" data-anim-draw></span>
+                        <ol class="story__steps">
+                        <li class="story__step" data-anim="fade-up">
+                            <span class="story__step-year">1922</span>
+                            <h3 class="story__step-title">DasKaka's thela</h3>
+                            <p class="story__step-text">Before India's independence, <span class="story__step-name">Shri Pitambardas Thakkar</span>, known to everyone as DasKaka, sold homemade khaman from a small cart in Ahmedabad. People simply called it “DasKaka na khaman”.</p>
+                        </li>
+                        <li class="story__step" data-anim="fade-up">
+                            <span class="story__step-year">At home</span>
+                            <h3 class="story__step-title">Nandubaa's kitchen</h3>
+                            <p class="story__step-text">His wife, <span class="story__step-name">Smt. Nandubaa</span>, made the khaman at home while DasKaka sold it. Their effort together, started in 1922, is where Das Khaman comes from.</p>
+                        </li>
+                        <li class="story__step" data-anim="fade-up">
+                            <span class="story__step-year">Over the years</span>
+                            <h3 class="story__step-title">A name becomes a brand</h3>
+                            <p class="story__step-text">The name grew into a brand Ahmedabad knows. New flavours of khaman joined the menu, then other Gujarati farsan, and radio, newspapers and digital media spoke up for its authentic taste.</p>
+                        </li>
+                        <li class="story__step" data-anim="fade-up">
+                            <span class="story__step-year">Today</span>
+                            <h3 class="story__step-title">The fourth generation</h3>
+                            <p class="story__step-text"><span class="story__step-name">Hemal, Kunal and Bhavik Thakkar</span> now carry the House of Khaman forward, with 13 outlets across Ahmedabad and Gandhinagar.</p>
+                        </li>
+                        </ol>
+                    </div>
+                </div>
+
+                <ul class="story__stats" data-anim-stagger="fade-up">
+                    <li><span class="story__stat-num">1922</span><span class="story__stat-label">The year it began</span></li>
+                    <li><span class="story__stat-num"><span data-anim-counter="100">100</span>+</span><span class="story__stat-label">Years of khaman</span></li>
+                    <li><span class="story__stat-num"><span data-anim-counter="4">4</span>th</span><span class="story__stat-label">Generation</span></li>
+                    <li><span class="story__stat-num" data-anim-counter="13">13</span><span class="story__stat-label">Outlets</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============ TICKER — dish names slide while the page scrolls (decorative) ============ -->
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker__row" data-anim-scrub-x="-25">
+                <span class="ticker__item">Sada Khaman</span><span class="ticker__item">Mariwala Khaman</span><span class="ticker__item">Tam Tam Khaman</span><span class="ticker__item">Sandwich Dhokla</span><span class="ticker__item">Sev Khamni</span><span class="ticker__item">Fulwadi</span><span class="ticker__item">Buffwada</span><span class="ticker__item">Chinese Samosa</span><span class="ticker__item">Toast Khaman</span><span class="ticker__item">Greenfry Khaman</span>
+            </div>
+            <div class="ticker__row ticker__row--gu" lang="gu" data-anim-scrub-x="25">
+                <span class="ticker__item">સાદા ખમણ</span><span class="ticker__item">મરીવાળા ખમણ</span><span class="ticker__item">દહીંવાળા ખમણ</span><span class="ticker__item">ટમટમ ખમણ</span><span class="ticker__item">સેન્ડવીચ ઢોકળા</span><span class="ticker__item">સેવ ખમણી</span><span class="ticker__item">ફૂલવડી</span><span class="ticker__item">બફવડા</span><span class="ticker__item">ચાઈનીઝ સમોસા</span><span class="ticker__item">ટોસ્ટ ખમણ</span>
+            </div>
+        </div>
+
+        <!-- ============ CHAPTER 02 — KHAMAN COMES TOGETHER (journey.js pins it; CLAUDE.md §8.3) ============ -->
+        <section class="making" id="making" aria-label="Khaman comes together" data-making>
+            <div class="making__head section-title-wrap">
+                <span class="title-eyebrow">Chapter 02 · Khaman comes together</span>
+                <h2>From simple ingredients to soft khaman</h2>
+            </div>
+            <img class="making__bit making__bit--1" src="assets/images/deco-chana-dal.webp" alt="" width="238" height="235" loading="lazy" data-making-bit>
+            <img class="making__bit making__bit--2" src="assets/images/deco-green-chilli.webp" alt="" width="334" height="150" loading="lazy" data-making-bit>
+            <img class="making__bit making__bit--3" src="assets/images/deco-green-chutney-bowl.webp" alt="" width="265" height="268" loading="lazy" data-making-bit>
+            <img class="making__bit making__bit--4" src="assets/images/deco-coriander-sprig.webp" alt="" width="152" height="178" loading="lazy" data-making-bit>
+            <img class="making__bit making__bit--5" src="assets/images/deco-black-pepper.webp" alt="" width="339" height="352" loading="lazy" data-making-bit>
+            <div class="making__plate-wrap">
+                <svg class="making__steam making__steam--1" data-making-steam viewBox="0 0 40 120" fill="none" aria-hidden="true"><path d="M20 118c-14-18 14-30 0-50s14-32 0-50" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+                <svg class="making__steam making__steam--2" data-making-steam viewBox="0 0 40 120" fill="none" aria-hidden="true"><path d="M20 118c-14-18 14-30 0-50s14-32 0-50" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+                <svg class="making__steam making__steam--3" data-making-steam viewBox="0 0 40 120" fill="none" aria-hidden="true"><path d="M20 118c-14-18 14-30 0-50s14-32 0-50" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+                <img class="making__plate" src="assets/images/making-khaman-plate.webp" alt="Fresh khaman pieces with mustard seeds and coriander" width="592" height="552" loading="lazy" data-making-plate>
+            </div>
+            <p class="making__done" lang="gu" data-making-done>ગરમ ગરમ ખમણ</p>
+        </section>
+
+        <!-- ============ CHAPTER 03 — LIVE COUNTERS ============ -->
+        <section class="live-counters" id="live-counters" aria-label="Live counters">
+            <div class="container live-counters__grid">
+                <div class="live-counters__text">
+                    <div class="section-title-wrap section-title-left">
+                        <span class="title-eyebrow">Chapter 03 · Live counters</span>
+                        <h2 data-anim-words>Fresh farsan, live at your event</h2>
+                        <div class="section-title-desc"><p>We set up live counters of Gujarati farsan at events across Ahmedabad, made fresh in front of your guests.</p></div>
+                    </div>
+                    <ul class="live-counters__list" data-anim-stagger="fade-up" data-anim-stagger-gap="80">
+                        <li class="live-counters__tag">Birthdays</li>
+                        <li class="live-counters__tag">Weddings</li>
+                        <li class="live-counters__tag">Celebrity nights</li>
+                    </ul>
+                    <div class="live-counters__actions">
+                        <a class="btn btn-primary btn-icon" href="tel:+918866179900">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                            Call to book a counter
+                        </a>
+                        <a class="btn-link btn-black" href="#contact">Contact us for more details</a>
+                    </div>
+                </div>
+
+                <div class="live-counters__collage">
+                    <figure class="live-counters__photo live-counters__photo--1" data-anim-parallax="0.25">
+                        <img class="live-counters__photo-img" src="assets/images/live-counter-1.webp" alt="Das Khaman live khaman station at an outdoor evening event, with staff behind the counter" width="538" height="410" loading="lazy">
+                    </figure>
+                    <figure class="live-counters__photo live-counters__photo--2" data-anim-parallax="-0.2">
+                        <img class="live-counters__photo-img" src="assets/images/live-counter-2.webp" alt="Live food counters set up on a lawn at dusk" width="538" height="410" loading="lazy">
+                    </figure>
+                    <figure class="live-counters__photo live-counters__photo--3" data-anim-parallax="0.05">
+                        <img class="live-counters__photo-img" src="assets/images/live-counter-3.webp" alt="Chefs serving at a live farsan counter at an event" width="538" height="410" loading="lazy">
+                    </figure>
+                    <img class="live-counters__deco" src="assets/images/deco-green-chutney.webp" alt="" width="267" height="247" loading="lazy" data-anim-parallax="-0.5" data-anim-rotate="30">
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CHAPTER 04 — AWARDS & PRESS ============ -->
+        <section class="press" id="press" aria-label="Awards and press">
+            <div class="container">
+                <div class="section-title-wrap">
+                    <span class="title-eyebrow">Chapter 04 · Awards &amp; press</span>
+                    <h2 data-anim-words>Awards and recognition</h2>
+                </div>
+
+                <ul class="press__awards" data-anim-stagger="fade-up">
+                    <li class="press__award">
+                        <img class="press__award-img" src="assets/images/award-times-food-2019.webp" alt="Times Food Awards 2019 certificate from The Times of India for Das Khaman, Ahmedabad" width="285" height="360" loading="lazy">
+                        <p class="press__award-by">The Times of India</p>
+                        <h3 class="press__award-title">Times Food Awards 2019</h3>
+                        <p class="press__award-text">Best Farsan Shop, Casual Dining</p>
+                    </li>
+                    <li class="press__award">
+                        <img class="press__award-img" src="assets/images/award-red-fm.webp" alt="Red FM 93.5 seal: Amdavad nu Best Farsan Ka Thappa" width="330" height="338" loading="lazy">
+                        <p class="press__award-by">Red FM 93.5</p>
+                        <h3 class="press__award-title">Amdavad nu Best Farsan</h3>
+                        <p class="press__award-text">Ka Thappa</p>
+                    </li>
+                    <li class="press__award">
+                        <img class="press__award-img" src="assets/images/award-burrp-2009.webp" alt="burrp! Certified plaque: Most Loved Farsan 2009" width="264" height="359" loading="lazy">
+                        <p class="press__award-by">burrp! Certified</p>
+                        <h3 class="press__award-title">Most Loved Farsan</h3>
+                        <p class="press__award-text">2009</p>
+                    </li>
+                </ul>
+
+                <h3 class="press__news-title" data-anim="fade-up">In the news</h3>
+            </div>
+
+            <div class="press__rows">
+                <ul class="press__row" data-anim-scrub-x="-30">
+                    <li><a class="press__clip" href="assets/images/news-1-large.webp" data-lightbox><img class="press__clip-img" src="assets/images/news-1.webp" alt="Gujarati magazine feature with photos of Das Khaman farsan" width="456" height="290" loading="lazy"></a></li>
+                    <li><a class="press__clip" href="assets/images/news-2-large.webp" data-lightbox><img class="press__clip-img" src="assets/images/news-2.webp" alt="Ahmedabad Mirror food page: Mish-Mash Masti" width="456" height="290" loading="lazy"></a></li>
+                    <li><a class="press__clip" href="assets/images/news-3-large.webp" data-lightbox><img class="press__clip-img" src="assets/images/news-3.webp" alt="Times City feature: Khaman Khandvi Kings" width="456" height="290" loading="lazy"></a></li>
+                    <li><a class="press__clip" href="assets/images/news-4-large.webp" data-lightbox><img class="press__clip-img" src="assets/images/news-4.webp" alt="Gujarati newspaper article about Das Khaman" width="456" height="290" loading="lazy"></a></li>
+                    <li><a class="press__clip" href="assets/images/news-5-large.webp" data-lightbox><img class="press__clip-img" src="assets/images/news-5.webp" alt="Gujarati cover story with portrait photos" width="456" height="290" loading="lazy"></a></li>
+                    <li><a class="press__clip" href="assets/images/news-6-large.webp" data-lightbox><img class="press__clip-img" src="assets/images/news-6.webp" alt="Gujarati newspaper column with a photo of the shop" width="456" height="290" loading="lazy"></a></li>
+                    <li><a class="press__clip" href="assets/images/news-7-large.webp" data-lightbox><img class="press__clip-img" src="assets/images/news-7.webp" alt="Navgujarat Times, 15 February 2014: દાસના ખમણ: એ જ સ્વાદ અને એ જ રોમાંચ" width="456" height="290" loading="lazy"></a></li>
+                    <li><a class="press__clip" href="assets/images/news-8-large.webp" data-lightbox><img class="press__clip-img" src="assets/images/news-8.webp" alt="Newspaper food feature with a photo of a food stall" width="456" height="290" loading="lazy"></a></li>
+                </ul>
+                <ul class="press__row press__row--b" data-anim-scrub-x="30">
+                    <li><a class="press__clip" href="assets/images/news-9-large.webp" data-lightbox><img class="press__clip-img" src="assets/images/news-9.webp" alt="Newspaper awards feature: Oscars go to" width="456" height="290" loading="lazy"></a></li>
+                    <li><a class="press__clip" href="assets/images/news-10-large.webp" data-lightbox><img class="press__clip-img" src="assets/images/news-10.webp" alt="Gujarati newspaper article with an illustration" width="456" height="290" loading="lazy"></a></li>
+                    <li><a class="press__clip" href="assets/images/news-11-large.webp" data-lightbox><img class="press__clip-img" src="assets/images/news-11.webp" alt="Gujarati newspaper article with portrait photos" width="456" height="290" loading="lazy"></a></li>
+                    <li><a class="press__clip" href="assets/images/news-12-large.webp" data-lightbox><img class="press__clip-img" src="assets/images/news-12.webp" alt="Newspaper feature: They park horses, ride their dreams" width="456" height="290" loading="lazy"></a></li>
+                    <li><a class="press__clip" href="assets/images/news-13-large.webp" data-lightbox><img class="press__clip-img" src="assets/images/news-13.webp" alt="Times City feature: When necessity became a delicacy" width="456" height="290" loading="lazy"></a></li>
+                    <li><a class="press__clip" href="assets/images/news-14-large.webp" data-lightbox><img class="press__clip-img" src="assets/images/news-14.webp" alt="Gujarati newspaper feature with shop photos" width="456" height="290" loading="lazy"></a></li>
+                    <li><a class="press__clip" href="assets/images/news-15-large.webp" data-lightbox><img class="press__clip-img" src="assets/images/news-15.webp" alt="Newspaper feature: Generations change, success tastes the same" width="456" height="290" loading="lazy"></a></li>
+                </ul>
+            </div>
+            <p class="press__hint">Tap a clipping to read it</p>
+        </section>
+
+        <!-- ============ CHAPTER 05 — ORDER ONLINE ============ -->
+        <section class="order" id="order" aria-label="Order online">
+            <img class="order__deco order__deco--chutney" src="assets/images/deco-chutney-bowl.webp" alt="" width="261" height="253" loading="lazy" data-anim-parallax="0.4" data-anim-rotate="-30">
+            <img class="order__deco order__deco--pepper" src="assets/images/deco-black-pepper.webp" alt="" width="339" height="352" loading="lazy" data-anim-parallax="-0.3" data-anim-rotate="40">
+            <img class="order__deco order__deco--khaman-a" src="assets/images/deco-khaman.webp" alt="" width="196" height="200" loading="lazy" data-anim-parallax="-0.7" data-anim-rotate="120">
+            <img class="order__deco order__deco--khaman-b" src="assets/images/deco-khaman.webp" alt="" width="196" height="200" loading="lazy" data-anim-parallax="0.6" data-anim-rotate="-90">
+
+            <div class="container order__inner">
+                <div class="section-title-wrap">
+                    <span class="title-eyebrow">Chapter 05 · Order online</span>
+                    <h2 data-anim-words>Craving khaman? Order online</h2>
+                    <div class="section-title-desc"><p>Get Das Khaman delivered through Zomato or Swiggy, or download the full menu.</p></div>
+                </div>
+                <div class="order__actions" data-anim-stagger="zoom-in" data-anim-stagger-gap="100">
+                    <a class="order__app" href="https://www.zomato.com/ahmedabad/restaurants/das-khaman" target="_blank" rel="noopener">
+                        <img class="order__app-logo" src="assets/images/logo-zomato.webp" alt="" width="120" height="120" loading="lazy">
+                        Order on Zomato<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    <a class="order__app" href="https://www.swiggy.com/ahmedabad/das-khaman-ambawadi-vastrapur" target="_blank" rel="noopener">
+                        <img class="order__app-logo" src="assets/images/logo-swiggy.webp" alt="" width="120" height="121" loading="lazy">
+                        Order on Swiggy<span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                    <a class="btn btn-secondary btn-icon order__menu" href="assets/files/das-khaman-menu.pdf" download>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        Download full menu (PDF)
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CHAPTER 06 — FIND US (13 outlets, as listed on daskhaman.com) ============ -->
+        <section class="outlets" id="outlets" aria-label="Find us">
+            <div class="container">
+                <div class="section-title-wrap">
+                    <span class="title-eyebrow">Chapter 06 · Find us</span>
+                    <h2 data-anim-words>There's a Das Khaman near you</h2>
+                    <div class="section-title-desc"><p>13 outlets across Ahmedabad and Gandhinagar.</p></div>
+                </div>
+
+                <div class="outlets__layout">
+                <div class="outlets__map" data-map>
+                    <svg class="outlets__map-art" viewBox="0 0 1000 700" fill="none" aria-hidden="true"><path data-map-river d="M560 -10 C 520 120, 600 200, 540 300 S 470 470, 520 560 S 560 660, 530 720" stroke="currentColor" stroke-width="22" stroke-linecap="round" stroke-dasharray="1600" class="outlets__map-river"/></svg>
+                    <a class="outlets__pin outlets__pin--gol-limda" href="#outlet-01" data-map-pin>Gol Limda</a>
+                    <a class="outlets__pin outlets__pin--navrangpura" href="#outlet-02" data-map-pin>Navrangpura</a>
+                    <a class="outlets__pin outlets__pin--nehrunagar" href="#outlet-03" data-map-pin>Nehrunagar</a>
+                    <a class="outlets__pin outlets__pin--chandkheda" href="#outlet-04" data-map-pin>Chandkheda</a>
+                    <a class="outlets__pin outlets__pin--south-bopal" href="#outlet-05" data-map-pin>South Bopal</a>
+                    <a class="outlets__pin outlets__pin--paldi" href="#outlet-06" data-map-pin>Paldi</a>
+                    <a class="outlets__pin outlets__pin--prahladnagar" href="#outlet-07" data-map-pin>Prahladnagar</a>
+                    <a class="outlets__pin outlets__pin--nikol" href="#outlet-08" data-map-pin>Nikol</a>
+                    <a class="outlets__pin outlets__pin--shahibaug" href="#outlet-09" data-map-pin>Shahibaug</a>
+                    <a class="outlets__pin outlets__pin--sola" href="#outlet-10" data-map-pin>Sola</a>
+                    <a class="outlets__pin outlets__pin--gota" href="#outlet-11" data-map-pin>Gota</a>
+                    <a class="outlets__pin outlets__pin--gandhinagar" href="#outlet-12" data-map-pin>Gandhinagar</a>
+                    <a class="outlets__pin outlets__pin--bhuyangdev" href="#outlet-13" data-map-pin>Bhuyangdev</a>
+                    <p class="outlets__map-note">Map not to scale</p>
+                </div>
+                <div class="outlets__tools">
+                    <label class="outlets__search">
+                        <span class="sr-only">Search outlets by area</span>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        <input class="outlets__input" type="search" placeholder="Search your area, e.g. Paldi, Bopal, Gandhinagar" data-outlet-search autocomplete="off">
+                    </label>
+                    <p class="outlets__count" data-outlet-count aria-live="polite">Showing 13 of 13 outlets</p>
+                </div>
+
+                <ol class="outlets__list" data-anim-stagger="fade-up" data-anim-stagger-gap="60">
+                    <li class="outlets__card" id="outlet-01" data-outlet>
+                        <span class="outlets__num" aria-hidden="true">01</span>
+                        <h3 class="outlets__area">Gol Limda</h3>
+                        <address class="outlets__address">Navovas, Opp. Municipal Corporation, Danapith, Ahmedabad 380001</address>
+                        <div class="outlets__actions">
+                            <a class="btn btn-outline outlets__call" href="tel:+919428046105">Call 94280 46105</a>
+                            <a class="btn-link btn-accent" href="https://www.google.com/maps/search/?api=1&amp;query=Das+Khaman+Gol+Limda+Ahmedabad" target="_blank" rel="noopener">Directions<span class="sr-only"> to Gol Limda (opens Google Maps)</span></a>
+                        </div>
+                    </li>
+                    <li class="outlets__card" id="outlet-02" data-outlet>
+                        <span class="outlets__num" aria-hidden="true">02</span>
+                        <h3 class="outlets__area">Navrangpura</h3>
+                        <address class="outlets__address">Shop No. 2, Trade Centre, Stadium Cross Road, Navrangpura, Ahmedabad 380009</address>
+                        <div class="outlets__actions">
+                            <a class="btn btn-outline outlets__call" href="tel:+918866079988">Call 88660 79988</a>
+                            <a class="btn-link btn-accent" href="https://www.google.com/maps/search/?api=1&amp;query=Das+Khaman+Navrangpura+Ahmedabad" target="_blank" rel="noopener">Directions<span class="sr-only"> to Navrangpura (opens Google Maps)</span></a>
+                        </div>
+                    </li>
+                    <li class="outlets__card" id="outlet-03" data-outlet>
+                        <span class="outlets__num" aria-hidden="true">03</span>
+                        <h3 class="outlets__area">Nehrunagar</h3>
+                        <address class="outlets__address">1, Shalibhadra Complex, Opp. Derasar Road, Nr. Nehru Nagar Circle, Patel Colony, Ambawadi, Ahmedabad 380015</address>
+                        <div class="outlets__actions">
+                            <a class="btn btn-outline outlets__call" href="tel:+918866079900">Call 88660 79900</a>
+                            <a class="btn-link btn-accent" href="https://www.google.com/maps/search/?api=1&amp;query=Das+Khaman+Nehrunagar+Ahmedabad" target="_blank" rel="noopener">Directions<span class="sr-only"> to Nehrunagar (opens Google Maps)</span></a>
+                        </div>
+                    </li>
+                    <li class="outlets__card" id="outlet-04" data-outlet>
+                        <span class="outlets__num" aria-hidden="true">04</span>
+                        <h3 class="outlets__area">Chandkheda</h3>
+                        <address class="outlets__address">Shop No. 37, Sarjan Bunglows 2, Near State Bank of India, Full Stop Society, Nigam Nagar, Chandkheda, Ahmedabad 382424</address>
+                        <div class="outlets__actions">
+                            <a class="btn btn-outline outlets__call" href="tel:+918866041100">Call 88660 41100</a>
+                            <a class="btn-link btn-accent" href="https://www.google.com/maps/search/?api=1&amp;query=Das+Khaman+Chandkheda+Ahmedabad" target="_blank" rel="noopener">Directions<span class="sr-only"> to Chandkheda (opens Google Maps)</span></a>
+                        </div>
+                    </li>
+                    <li class="outlets__card" id="outlet-05" data-outlet>
+                        <span class="outlets__num" aria-hidden="true">05</span>
+                        <h3 class="outlets__area">South Bopal</h3>
+                        <address class="outlets__address">Praharsh Highland, 001, Safal Parisar Rd, Beside Bhagwat Bungalow, Nr. Marigold Circle, South Bopal, Ahmedabad 380058</address>
+                        <div class="outlets__actions">
+                            <a class="btn btn-outline outlets__call" href="tel:+918866099939">Call 88660 99939</a>
+                            <a class="btn-link btn-accent" href="https://www.google.com/maps/search/?api=1&amp;query=Das+Khaman+South+Bopal+Ahmedabad" target="_blank" rel="noopener">Directions<span class="sr-only"> to South Bopal (opens Google Maps)</span></a>
+                        </div>
+                    </li>
+                    <li class="outlets__card" id="outlet-06" data-outlet>
+                        <span class="outlets__num" aria-hidden="true">06</span>
+                        <h3 class="outlets__area">Paldi</h3>
+                        <address class="outlets__address">GF-1 &amp; 2, Mahaveer Tower, Opp. HP Petrol Pump, Nr. Mahalaxmi Cross Road, Paldi, Ahmedabad 380007</address>
+                        <div class="outlets__actions">
+                            <a class="btn btn-outline outlets__call" href="tel:+917623099994">Call 76230 99994</a>
+                            <a class="btn-link btn-accent" href="https://www.google.com/maps/search/?api=1&amp;query=Das+Khaman+Paldi+Ahmedabad" target="_blank" rel="noopener">Directions<span class="sr-only"> to Paldi (opens Google Maps)</span></a>
+                        </div>
+                    </li>
+                    <li class="outlets__card" id="outlet-07" data-outlet>
+                        <span class="outlets__num" aria-hidden="true">07</span>
+                        <h3 class="outlets__area">Prahladnagar</h3>
+                        <address class="outlets__address">Shop No. 18, Camps Corner, Near Paras Bunglows, 100 Feet Rd, Prahlad Nagar, Ahmedabad 380015</address>
+                        <div class="outlets__actions">
+                            <a class="btn btn-outline outlets__call" href="tel:+917623099993">Call 76230 99993</a>
+                            <a class="btn-link btn-accent" href="https://www.google.com/maps/search/?api=1&amp;query=Das+Khaman+Prahladnagar+Ahmedabad" target="_blank" rel="noopener">Directions<span class="sr-only"> to Prahladnagar (opens Google Maps)</span></a>
+                        </div>
+                    </li>
+                    <li class="outlets__card" id="outlet-08" data-outlet>
+                        <span class="outlets__num" aria-hidden="true">08</span>
+                        <h3 class="outlets__area">Nikol</h3>
+                        <address class="outlets__address">Shop No. 18, Nr. Uma School, Opp. Mysore House, Nilkanth Tenament, Nikol–Naroda Rd, Varniraj Society, Nikol, Ahmedabad 380038</address>
+                        <div class="outlets__actions">
+                            <a class="btn btn-outline outlets__call" href="tel:+917623033332">Call 76230 33332</a>
+                            <a class="btn-link btn-accent" href="https://www.google.com/maps/search/?api=1&amp;query=Das+Khaman+Nikol+Ahmedabad" target="_blank" rel="noopener">Directions<span class="sr-only"> to Nikol (opens Google Maps)</span></a>
+                        </div>
+                    </li>
+                    <li class="outlets__card" id="outlet-09" data-outlet>
+                        <span class="outlets__num" aria-hidden="true">09</span>
+                        <h3 class="outlets__area">Shahibaug</h3>
+                        <address class="outlets__address">Opp. Rajasthan Hospital, Dhabharnagar Society, Arihant Nagar, Shahibag, Ahmedabad 380016</address>
+                        <div class="outlets__actions">
+                            <a class="btn btn-outline outlets__call" href="tel:+917623033334">Call 76230 33334</a>
+                            <a class="btn-link btn-accent" href="https://www.google.com/maps/search/?api=1&amp;query=Das+Khaman+Shahibaug+Ahmedabad" target="_blank" rel="noopener">Directions<span class="sr-only"> to Shahibaug (opens Google Maps)</span></a>
+                        </div>
+                    </li>
+                    <li class="outlets__card" id="outlet-10" data-outlet>
+                        <span class="outlets__num" aria-hidden="true">10</span>
+                        <h3 class="outlets__area">Sola</h3>
+                        <address class="outlets__address">Vishwas City 1, Chanakyapuri, Ahmedabad 380081</address>
+                        <div class="outlets__actions">
+                            <a class="btn btn-outline outlets__call" href="tel:+919067498393">Call 90674 98393</a>
+                            <a class="btn-link btn-accent" href="https://www.google.com/maps/search/?api=1&amp;query=Das+Khaman+Sola+Ahmedabad" target="_blank" rel="noopener">Directions<span class="sr-only"> to Sola (opens Google Maps)</span></a>
+                        </div>
+                    </li>
+                    <li class="outlets__card" id="outlet-11" data-outlet>
+                        <span class="outlets__num" aria-hidden="true">11</span>
+                        <h3 class="outlets__area">Gota</h3>
+                        <address class="outlets__address">GF-19, Western Prime, Gota–Jagatpur Rd, Nr. Jaguar Showroom, Gota, Ahmedabad 382481</address>
+                        <div class="outlets__actions">
+                            <a class="btn btn-outline outlets__call" href="tel:+919978681922">Call 99786 81922</a>
+                            <a class="btn-link btn-accent" href="https://www.google.com/maps/search/?api=1&amp;query=Das+Khaman+Gota+Ahmedabad" target="_blank" rel="noopener">Directions<span class="sr-only"> to Gota (opens Google Maps)</span></a>
+                        </div>
+                    </li>
+                    <li class="outlets__card" id="outlet-12" data-outlet>
+                        <span class="outlets__num" aria-hidden="true">12</span>
+                        <h3 class="outlets__area">Gandhinagar</h3>
+                        <address class="outlets__address">Block A-2, Vrundavan Trade Center, Gandhinagar–Kudasan Rd, Kudasan, Gandhinagar 382421</address>
+                        <div class="outlets__actions">
+                            <a class="btn btn-outline outlets__call" href="tel:+919978681922">Call 99786 81922</a>
+                            <a class="btn-link btn-accent" href="https://www.google.com/maps/search/?api=1&amp;query=Das+Khaman+Gandhinagar+Gandhinagar" target="_blank" rel="noopener">Directions<span class="sr-only"> to Gandhinagar (opens Google Maps)</span></a>
+                        </div>
+                    </li>
+                    <li class="outlets__card" id="outlet-13" data-outlet>
+                        <span class="outlets__num" aria-hidden="true">13</span>
+                        <h3 class="outlets__area">Bhuyangdev</h3>
+                        <address class="outlets__address">1, Noble Trade Center, Near Bhuyangdev Cross Rd, Opp. B.D. Rao Brahmbhatt Hall, Bhuyangdev Society, Memnagar, Ahmedabad 380052</address>
+                        <div class="outlets__actions">
+                            <a class="btn btn-outline outlets__call" href="tel:+917202053235">Call 72020 53235</a>
+                            <a class="btn-link btn-accent" href="https://www.google.com/maps/search/?api=1&amp;query=Das+Khaman+Bhuyangdev+Ahmedabad" target="_blank" rel="noopener">Directions<span class="sr-only"> to Bhuyangdev (opens Google Maps)</span></a>
+                        </div>
+                    </li>
+                </ol>
+                <p class="outlets__empty" data-outlet-empty hidden>No outlet matches that area. Try another name, or call us on <a class="btn-link btn-accent" href="tel:+918866179900">88661 79900</a></p>
+                </div>
+            </div>
         </section>
     </main>
 
+    <!-- ============ FOOTER / CONTACT ============ -->
+    <footer class="site-footer" id="contact">
+        <div class="container">
+            <canvas class="site-footer__pile" data-pile aria-hidden="true"></canvas>
+
+            <!-- call-to-action band -->
+            <div class="site-footer__cta" data-anim="fade-up">
+                <div>
+                    <p class="site-footer__cta-kicker">Hungry yet?</p>
+                    <p class="site-footer__cta-title">Fresh khaman is closer than you think.</p>
+                </div>
+                <div class="site-footer__ctas">
+                    <a class="btn btn-primary btn-icon" href="tel:+918866179900">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                        Call us
+                    </a>
+                    <a class="btn site-footer__btn-ghost" href="#order">Order online</a>
+                    <a class="btn site-footer__btn-ghost" href="#outlets">Find an outlet</a>
+                </div>
+            </div>
+
+            <div class="site-footer__grid">
+                <div>
+                    <img class="site-footer__logo" src="assets/images/logo-das-khaman.webp" alt="Das Khaman, since 1922" width="193" height="139" loading="lazy">
+                    <p class="site-footer__text">The House of Khaman. Heritage food of Ahmedabad, made by the same family for four generations.</p>
+                    <a class="site-footer__social" href="https://www.facebook.com/daskhamansince1922/" target="_blank" rel="noopener" aria-label="Das Khaman on Facebook (opens in a new tab)">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8Z"/></svg>
+                    </a>
+                </div>
+                <div>
+                    <h2 class="site-footer__heading">Head office</h2>
+                    <address class="site-footer__address">Khamanwala Food Products Pvt. Ltd.<br>Plot no. 58/1, Sharon Silver Estate, B/H Silver Oak College,<br>Prasang Party Plot Road, Off S.G. Highway, Gota,<br>Ahmedabad 382481, Gujarat, India</address>
+                </div>
+                <div>
+                    <h2 class="site-footer__heading">Contact</h2>
+                    <ul class="site-footer__contact">
+                        <li><a class="site-footer__link" href="tel:+918866179900"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>+91 88661 79900</a></li>
+                        <li><a class="site-footer__link" href="mailto:daskhaman1922@gmail.com"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="m3 7 9 6 9-6" stroke="currentColor" stroke-width="2"/></svg>daskhaman1922@gmail.com</a></li>
+                        <li><a class="site-footer__link" href="#outlets"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>13 outlets in Ahmedabad &amp; Gandhinagar</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="site-footer__bottom">
+                <p class="site-footer__copy">© Khamanwala Food Products Pvt. Ltd. All rights reserved.</p>
+                <a class="site-footer__top" href="#hero">Back to top
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </div>
+        </div>
+        <p class="site-footer__mark" lang="gu" aria-hidden="true"><span data-anim-scrub-x="-12">દાસ ખમણ · દાસ ખમણ</span></p>
+    </footer>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-    <script src="assets/js/vendor.js?v=20261212zm" defer></script>
-    <script src="assets/js/sliders.js?v=20261212zm" defer></script>
-    <script src="assets/js/hero.js?v=20261212sp" defer></script>
-    <script src="assets/js/animations.js?v=20261212zm" defer></script>
+    <script src="assets/js/vendor.js?v=20261214j" defer></script>
+    <script src="assets/js/sliders.js?v=20261214j" defer></script>
+    <script src="assets/js/hero.js?v=20261214j" defer></script>
+    <script src="assets/js/journey.js?v=20261214s" defer></script>
+    <script src="assets/js/animations.js?v=20261214j" defer></script>
 </body>
 </html>

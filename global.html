@@ -7,7 +7,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Poppins:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Poppins:wght@400;500;600;700&family=Rasa:wght@600;700&display=swap">
 
     <link rel="stylesheet" href="assets/css/vendor.css">
     <link rel="stylesheet" href="assets/css/global/pages-nav.css">
@@ -133,6 +133,93 @@
 
         <!-- 8. SLIDERS: no Slick slider in the design yet. The hero dish loop is the
              documented GSAP exception (CLAUDE.md §8.2) — see index.html. -->
+        <section class="container" aria-label="Journey components" style="padding-block: var(--sp40);">
+            <div class="section-title-wrap section-title-left"><h2>Journey components (home, 2026-12-14)</h2></div>
+            <p>Each chapter is its own section file: <code>story.css</code>, <code>ticker.css</code>, <code>live-counters.css</code>, <code>press.css</code>, <code>order.css</code>, <code>outlets.css</code>; plus <code>global/footer.css</code> and <code>global/lightbox.css</code>. Copy the markup from <code>index.html</code>.</p>
+            <pre style="padding:var(--sp20); border-radius:var(--r-md); background:var(--ink); color:var(--white); font-size:var(--f14); overflow:auto;"><code>&lt;!-- chapter title: eyebrow numbers the chapter, heading reveals word by word --&gt;
+&lt;span class="title-eyebrow"&gt;Chapter 02 · Live counters&lt;/span&gt;
+&lt;h2 data-anim-words&gt;Fresh farsan, live at your event&lt;/h2&gt;
+
+&lt;!-- scroll-linked motion --&gt;
+&lt;img ... data-anim-parallax="-0.5" data-anim-rotate="30"&gt;   drifting ingredient (alt="")
+&lt;ul ... data-anim-scrub-x="-30"&gt;                           row that slides while scrolling
+&lt;span class="story__line" data-anim-draw&gt;&lt;/span&gt;            timeline line that draws down
+
+&lt;!-- image lightbox (vendor.js) --&gt;
+&lt;a class="press__clip" href="assets/images/news-1-large.webp" data-lightbox&gt;&lt;img ...&gt;&lt;/a&gt;
+
+&lt;!-- outlet filter (vendor.js) --&gt;
+&lt;input type="search" data-outlet-search&gt; &lt;p data-outlet-count aria-live="polite"&gt;&lt;/p&gt;
+&lt;li class="outlets__card" data-outlet&gt;...&lt;/li&gt; &lt;p data-outlet-empty hidden&gt;...&lt;/p&gt;</code></pre>
+        </section>
+        <!-- =================== SITE STYLE GUIDE (2026-12-14) — brand, tones, type, components, motion =================== -->
+        <section class="container" aria-label="Brand at a glance" style="padding-block: var(--sp60);">
+            <div class="section-title-wrap section-title-left">
+                <span class="title-eyebrow">Site style guide</span>
+                <h2>Das Khaman · brand at a glance</h2>
+                <div class="section-title-desc"><p>Heritage, warm and playful. The home page is one scrolling journey: dish ring → the thela since 1922 → our story → khaman comes together → live counters → awards &amp; press → order → find us → footer.</p></div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:var(--g30);">
+                <div style="padding:var(--sp30); border-radius:var(--r-lg); background:var(--white);"><img src="assets/images/logo-das-khaman.svg" alt="Das Khaman logo" width="193" height="139"><p style="font-size:var(--f14); margin-top:var(--sp10);"><code>logo-das-khaman.svg</code> on light grounds (header, loader)</p></div>
+                <div style="padding:var(--sp30); border-radius:var(--r-lg); background:var(--ink);"><img src="assets/images/logo-das-khaman.webp" alt="Das Khaman logo, white text" width="193" height="139"><p style="font-size:var(--f14); margin-top:var(--sp10); color:var(--line);"><code>logo-das-khaman.webp</code> on ink / red (footer)</p></div>
+                <div style="padding:var(--sp30); border-radius:var(--r-lg); background:var(--surface-sand);"><img src="assets/images/house-of-khaman-1922.svg" alt="The House of Khaman 1922 badge" width="81" height="91"><p style="font-size:var(--f14); margin-top:var(--sp10);">Badge: header left only</p></div>
+            </div>
+            <h3 style="margin-top:var(--sp40);">Voice</h3>
+            <ul style="margin-top:var(--sp10); list-style:disc; padding-left:var(--sp20); font-size:var(--f16);">
+                <li>Warm, proud, simple English; dish names in Gujarati script for the big moments (<span lang="gu" style="font-family:var(--font-gujarati); color:var(--logo-red);">ગરમ ગરમ ખમણ</span>).</li>
+                <li>Every fact comes from daskhaman.com (story, awards, outlets, phone numbers). Never invent numbers or quotes.</li>
+                <li>Chapters are numbered in the eyebrow: <em>Chapter 03 · Live counters</em>.</li>
+            </ul>
+        </section>
+
+        <section class="container" aria-label="Section grounds and dish tones" style="padding-block: var(--sp40);">
+            <div class="section-title-wrap section-title-left"><h2>Section grounds &amp; dish tones</h2></div>
+            <p style="font-size:var(--f16); margin-bottom:var(--sp20);">The journey alternates grounds so each chapter feels like a new stop.</p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--sp10); font-size:var(--f14);">
+                <div style="padding:var(--sp20); border-radius:var(--r-md); background:var(--surface-cream); border:1px solid var(--line);">Hero / outlets<br><code>--surface-cream</code></div>
+                <div style="padding:var(--sp20); border-radius:var(--r-md); background:var(--ink); color:var(--white);">Thela / story / footer<br><code>--ink</code></div>
+                <div style="padding:var(--sp20); border-radius:var(--r-md); background:var(--tone-sada);">Khaman comes together<br><code>--tone-sada</code></div>
+                <div style="padding:var(--sp20); border-radius:var(--r-md); background:var(--logo-red); color:var(--white);">Ticker / footer CTA<br><code>--logo-red</code></div>
+                <div style="padding:var(--sp20); border-radius:var(--r-md); background:var(--surface-sand);">Awards &amp; press / map<br><code>--surface-sand</code></div>
+                <div style="padding:var(--sp20); border-radius:var(--r-md); background:var(--primary);">Order online<br><code>--primary</code></div>
+            </div>
+            <p style="font-size:var(--f14); margin-block:var(--sp20) var(--sp10);">Hero background fades to the active dish's tone (<code>data-tone</code> → <code>--tone-*</code>):</p>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--sp8); font-size:var(--f12);">
+                <span style="padding:var(--sp10); border-radius:var(--r-sm); background:var(--tone-sada);">sada</span><span style="padding:var(--sp10); border-radius:var(--r-sm); background:var(--tone-mari);">mari</span><span style="padding:var(--sp10); border-radius:var(--r-sm); background:var(--tone-dahi);">dahi</span><span style="padding:var(--sp10); border-radius:var(--r-sm); background:var(--tone-tamtam);">tamtam</span><span style="padding:var(--sp10); border-radius:var(--r-sm); background:var(--tone-green);">green</span><span style="padding:var(--sp10); border-radius:var(--r-sm); background:var(--tone-dahitamtam);">dahitamtam</span><span style="padding:var(--sp10); border-radius:var(--r-sm); background:var(--tone-sandwich);">sandwich</span><span style="padding:var(--sp10); border-radius:var(--r-sm); background:var(--tone-sev);">sev</span><span style="padding:var(--sp10); border-radius:var(--r-sm); background:var(--tone-fulwadi);">fulwadi</span><span style="padding:var(--sp10); border-radius:var(--r-sm); background:var(--tone-buff);">buff</span><span style="padding:var(--sp10); border-radius:var(--r-sm); background:var(--tone-samosa);">samosa</span><span style="padding:var(--sp10); border-radius:var(--r-sm); background:var(--tone-toast);">toast</span>
+            </div>
+        </section>
+
+        <section class="container" aria-label="Gujarati type" style="padding-block: var(--sp40);">
+            <div class="section-title-wrap section-title-left"><h2>Gujarati type</h2></div>
+            <p lang="gu" style="font-family:var(--font-gujarati); font-weight:600; font-size:var(--f90); line-height:1.15; color:var(--logo-red);">સાદા ખમણ</p>
+            <p style="font-size:var(--f14);"><code>--font-gujarati</code> (Rasa 600), <code>--logo-red</code>. Used for the hero dish name, the ticker's second row, "ગરમ ગરમ ખમણ" and the footer wordmark. Always animate whole words, never single Gujarati letters.</p>
+        </section>
+
+        <section class="container" aria-label="Imagery" style="padding-block: var(--sp40);">
+            <div class="section-title-wrap section-title-left"><h2>Imagery</h2></div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:var(--g30); align-items:end;">
+                <figure><img src="assets/images/dish-sada-khaman-bowl.webp" alt="Sada Khaman in the wooden bowl" width="728" height="570"><figcaption style="font-size:var(--f12);">Dishes: one wooden bowl, cut out, clean edges (<code>tools/rebowl.js</code>)</figcaption></figure>
+                <figure><img src="assets/images/deco-chana-dal.webp" alt="Chana dal in a bowl" width="238" height="235"><figcaption style="font-size:var(--f12);">Ingredients: whole cut-outs from daskhaman.com, never cropped</figcaption></figure>
+                <figure><img src="assets/images/live-counter-1.webp" alt="Live khaman station at an event" width="538" height="410" style="border:6px solid var(--white); border-radius:var(--r-lg); rotate:-3deg;"><figcaption style="font-size:var(--f12);">Photos: white frame, slight tilt, collage</figcaption></figure>
+                <figure><img src="assets/images/news-3.webp" alt="Times City clipping" width="456" height="290" style="border-radius:var(--r-md);"><figcaption style="font-size:var(--f12);">Press: clippings open large (<code>data-lightbox</code>)</figcaption></figure>
+            </div>
+            <p style="font-size:var(--f14); margin-top:var(--sp20);">All raster images are WebP in <code>assets/images/</code>; decorative ones get <code>alt=""</code>.</p>
+        </section>
+
+        <section class="container" aria-label="Motion" style="padding-block: var(--sp40);">
+            <div class="section-title-wrap section-title-left"><h2>Motion</h2></div>
+            <table style="width:100%; border-collapse:collapse; font-size:var(--f14);">
+                <tr style="border-bottom:1px solid var(--line);"><th style="text-align:left; padding:var(--sp10);">Where</th><th style="text-align:left; padding:var(--sp10);">What it does</th><th style="text-align:left; padding:var(--sp10);">How</th></tr>
+                <tr style="border-bottom:1px solid var(--line);"><td style="padding:var(--sp10);">Loader</td><td style="padding:var(--sp10);">Khaman pieces fall into the bowl, which glides into the hero</td><td style="padding:var(--sp10);"><code>hero.js</code></td></tr>
+                <tr style="border-bottom:1px solid var(--line);"><td style="padding:var(--sp10);">Hero</td><td style="padding:var(--sp10);">Pinned dish ring, one lap per scroll run; name in split halves</td><td style="padding:var(--sp10);"><code>hero.js</code></td></tr>
+                <tr style="border-bottom:1px solid var(--line);"><td style="padding:var(--sp10);">Thela · Making · Map · Fun</td><td style="padding:var(--sp10);">Cart rolls 1922 → 2026; ingredients fly into the plate; pins drop; cursor khaman, seed bursts, footer pile</td><td style="padding:var(--sp10);"><code>journey.js</code></td></tr>
+                <tr style="border-bottom:1px solid var(--line);"><td style="padding:var(--sp10);">Headings</td><td style="padding:var(--sp10);">Rise in word by word</td><td style="padding:var(--sp10);"><code>data-anim-words</code></td></tr>
+                <tr style="border-bottom:1px solid var(--line);"><td style="padding:var(--sp10);">Ingredients, photos</td><td style="padding:var(--sp10);">Drift / turn with the scroll</td><td style="padding:var(--sp10);"><code>data-anim-parallax</code> + <code>data-anim-rotate</code></td></tr>
+                <tr style="border-bottom:1px solid var(--line);"><td style="padding:var(--sp10);">Ticker, press rows, wordmarks</td><td style="padding:var(--sp10);">Slide sideways with the scroll</td><td style="padding:var(--sp10);"><code>data-anim-scrub-x</code></td></tr>
+                <tr><td style="padding:var(--sp10);">Cards, lists</td><td style="padding:var(--sp10);">Fade / zoom in, in turn</td><td style="padding:var(--sp10);"><code>data-anim</code>, <code>data-anim-stagger</code></td></tr>
+            </table>
+            <p style="font-size:var(--f14); margin-top:var(--sp20);">Rule: motion follows the scroll or the visitor's hand. Nothing loops on its own. With reduced motion everything is static.</p>
+        </section>
     </main>
 
     <footer id="footer" class="container" style="padding-block: var(--sp40); color: var(--muted);">

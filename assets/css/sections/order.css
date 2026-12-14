@@ -1,0 +1,70 @@
+/* =================================================================== ORDER ONLINE section css =================================================================== */
+/* Chapter 04. A yellow band: Zomato / Swiggy buttons and the full-menu download, with khaman pieces
+   and chutney tumbling past as the page scrolls (data-anim-parallax + data-anim-rotate). */
+.order {
+    position: relative;
+    padding-block: var(--sp100);
+    overflow: clip;
+    background: var(--primary);
+
+    & .order__inner { position: relative; z-index: 1; }
+
+    & .order__actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--sp20);
+    }
+
+    & .order__app {
+        display: flex;
+        align-items: center;
+        gap: var(--sp15);
+        padding: var(--sp10) var(--sp30) var(--sp10) var(--sp10);
+        border-radius: var(--r-full);
+        background: var(--white);
+        font-weight: 700;
+        font-size: var(--f18);
+        color: var(--ink);
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+
+        &:hover, &:focus-visible { transform: translateY(calc(var(--sp4) * -1)); box-shadow: var(--shadow-lg); }
+    }
+
+    & .order__app-logo {
+        width: 52px;
+        height: 52px;
+        border-radius: var(--r-full);
+    }
+
+    & .order__menu { align-self: center; }
+
+    & .order__deco {
+        position: absolute;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    & .order__deco--khaman-a { top: 12%; left: 6%; width: 150px; }
+    & .order__deco--khaman-b { bottom: 8%; right: 9%; width: 120px; }
+    & .order__deco--chutney { top: 10%; right: 4%; width: 220px; }
+    & .order__deco--pepper { bottom: -60px; left: -40px; width: 260px; }
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 767.98px) {
+    .order {
+        & .order__deco--chutney { width: 180px; }
+        & .order__deco--pepper { width: 160px; }
+        & .order__deco--khaman-a { width: 90px; left: 2%; }
+        & .order__deco--khaman-b { width: 80px; }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .order {
+        & .order__app { width: 100%; justify-content: center; }
+        & .order__deco--chutney, & .order__deco--pepper { display: none; }
+    }
+}

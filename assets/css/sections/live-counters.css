@@ -1,0 +1,84 @@
+/* =================================================================== LIVE COUNTERS section css =================================================================== */
+/* Chapter 02. Text on the left, a collage of three event photos on the right; each photo drifts at its
+   own speed (data-anim-parallax), so the collage opens up as the page scrolls. */
+.live-counters {
+    position: relative;
+    padding-block: var(--sp60);
+
+    & .live-counters__grid {
+        display: grid;
+        grid-template-columns: 5fr 7fr;
+        gap: var(--sp80);
+        align-items: center;
+    }
+
+    & .live-counters__text { position: relative; z-index: 1; }
+
+    & .live-counters__list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--sp10);
+        margin-block: var(--sp30);
+    }
+
+    & .live-counters__tag {
+        padding: var(--sp8) var(--sp20);
+        border: 1.5px solid var(--ink);
+        border-radius: var(--r-full);
+        font-size: var(--f14);
+        font-weight: 600;
+    }
+
+    & .live-counters__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--sp25);
+    }
+
+    /* ---- Collage ---- */
+    & .live-counters__collage {
+        position: relative;
+        aspect-ratio: 7 / 6;
+    }
+
+    & .live-counters__photo {
+        position: absolute;
+        width: 62%;
+        overflow: hidden;
+        border: 8px solid var(--white);
+        border-radius: var(--r-lg);
+        background: var(--white);
+        box-shadow: var(--shadow-lg);
+    }
+
+    & .live-counters__photo-img { width: 100%; height: auto; }
+
+    & .live-counters__photo--1 { top: 0; left: 0; rotate: -4deg; z-index: 1; }
+    & .live-counters__photo--2 { top: 18%; right: 0; rotate: 3deg; z-index: 2; }
+    & .live-counters__photo--3 { bottom: 0; left: 16%; rotate: -1deg; z-index: 3; }
+
+    & .live-counters__deco {
+        position: absolute;
+        top: -6%;
+        right: 0;
+        z-index: 4;
+        width: 190px;
+        pointer-events: none;
+    }
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 991.98px) {
+    .live-counters {
+        & .live-counters__grid { grid-template-columns: 1fr; gap: var(--sp60); }
+        & .live-counters__collage { max-width: 640px; width: 100%; margin-inline: auto; }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .live-counters {
+        & .live-counters__photo { width: 70%; border-width: 5px; }
+        & .live-counters__deco { width: 110px; right: 0; }
+    }
+}

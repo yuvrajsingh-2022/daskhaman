@@ -58,6 +58,109 @@
         font-size: var(--f14);
         color: var(--line);
     }
+
+    /* ---- Journey finale (2026-12-14): CTA band, logo, icon links, big Gujarati wordmark ---- */
+    position: relative;
+    overflow: clip;
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+    padding-bottom: 0;
+
+    & .site-footer__cta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sp30);
+        margin-bottom: var(--sp60);
+        padding: var(--sp40) var(--sp50);
+        border-radius: var(--r-lg);
+        background: var(--logo-red);
+    }
+
+    & .site-footer__cta-kicker {
+        font-size: var(--f14);
+        font-weight: 700;
+        letter-spacing: .25em;
+        text-transform: uppercase;
+        color: var(--primary);
+    }
+
+    & .site-footer__cta-title {
+        font-family: var(--font-gloock);
+        font-size: var(--f40);
+        line-height: var(--lhTight);
+    }
+
+    & .site-footer__btn-ghost {
+        border-color: var(--white);
+        color: var(--white);
+
+        &:hover, &:focus-visible { background: var(--white); color: var(--logo-red); }
+    }
+
+    & .site-footer__logo { width: 150px; height: auto; margin-bottom: var(--sp10); }
+
+    & .site-footer__social {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        margin-top: var(--sp20);
+        border: 1.5px solid var(--muted);
+        border-radius: var(--r-full);
+        color: var(--white);
+        transition: var(--transition);
+
+        & svg { width: 20px; height: 20px; }
+        &:hover, &:focus-visible { border-color: var(--primary); background: var(--primary); color: var(--ink); transform: rotate(-10deg); }
+    }
+
+    & .site-footer__contact { display: grid; gap: var(--sp15); }
+
+    & .site-footer__contact .site-footer__link {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--sp10);
+        font-size: var(--f16);
+
+        & svg { flex: 0 0 auto; width: 20px; height: 20px; color: var(--primary); }
+    }
+
+    & .site-footer__bottom {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sp15);
+    }
+
+    & .site-footer__top {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--sp8);
+        padding-top: var(--sp25);
+        font-size: var(--f14);
+        font-weight: 700;
+        color: var(--white);
+
+        & svg { width: 18px; height: 18px; transition: var(--transition); }
+        &:hover { color: var(--primary); & svg { transform: translateY(calc(var(--sp4) * -1)); } }
+    }
+
+    /* giant Gujarati wordmark peeking out at the very bottom; slides as the page scrolls */
+    & .site-footer__mark {
+        margin-top: var(--sp40);
+        font-family: var(--font-gujarati);
+        font-size: 19vw;
+        font-weight: 700;
+        line-height: .78;
+        white-space: nowrap;
+        color: transparent;
+        -webkit-text-stroke: 1.5px var(--muted);
+        user-select: none;
+
+        & span { display: inline-block; }
+    }
 }
 
 /* ---------------- RESPONSIVE ---------------- */
@@ -67,4 +170,11 @@
 
 @media (max-width: 575.98px) {
     .site-footer .site-footer__grid { grid-template-columns: 1fr; gap: var(--sp40); }
+}
+
+@media (max-width: 767.98px) {
+    .site-footer {
+        & .site-footer__cta { padding: var(--sp30); }
+        & .site-footer__cta-title { font-size: var(--f30); }
+    }
 }

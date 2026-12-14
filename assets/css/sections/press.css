@@ -1,0 +1,101 @@
+/* =================================================================== PRESS (awards + in the news) section css =================================================================== */
+/* Chapter 03. Three award cards that tilt up on hover, then two full-width rows of newspaper clippings
+   that slide in opposite directions while the page scrolls (data-anim-scrub-x). Each clipping opens
+   large in the lightbox (vendor.js, data-lightbox). */
+.press {
+    padding-block: var(--sp100);
+    overflow: clip;
+    background: var(--surface-sand);
+
+    & .press__awards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--g30);
+    }
+
+    & .press__award {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: var(--sp40) var(--sp30);
+        border-radius: var(--r-lg);
+        background: var(--surface-cream);
+        text-align: center;
+        transition: var(--transition);
+
+        &:hover { transform: translateY(calc(var(--sp10) * -1)) rotate(-1deg); box-shadow: var(--shadow-lg); }
+    }
+
+    & .press__award-img {
+        width: auto;
+        height: 200px;
+        margin-bottom: var(--sp25);
+        filter: drop-shadow(0 14px 18px rgba(43, 33, 24, .2));
+    }
+
+    & .press__award-by {
+        margin-bottom: var(--sp8);
+        font-size: var(--f14);
+        font-weight: 700;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+        color: var(--accent-red);
+    }
+
+    & .press__award-title { margin-bottom: var(--sp8); }
+
+    & .press__award-text { font-size: var(--f16); color: var(--muted); }
+
+    /* ---- In the news ---- */
+    & .press__news-title {
+        margin-block: var(--sp100) var(--sp40);
+        text-align: center;
+    }
+
+    & .press__rows {
+        display: grid;
+        gap: var(--g30);
+        rotate: -2deg;
+    }
+
+    & .press__row {
+        display: flex;
+        gap: var(--g30);
+        width: max-content;
+    }
+
+    & .press__row--b { margin-left: -50vw; }   /* starts shifted left, slides right */
+
+    & .press__clip {
+        display: block;
+        width: 340px;
+        overflow: hidden;
+        border-radius: var(--r-md);
+        background: var(--white);
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+
+        &:hover, &:focus-visible { transform: scale(1.04) rotate(1deg); box-shadow: var(--shadow-lg); }
+    }
+
+    & .press__clip-img { width: 100%; height: auto; }
+
+    & .press__hint {
+        margin-top: var(--sp40);
+        font-size: var(--f14);
+        text-align: center;
+        color: var(--muted);
+    }
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 991.98px) {
+    .press .press__awards { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto; }
+}
+
+@media (max-width: 575.98px) {
+    .press {
+        & .press__clip { width: 240px; }
+        & .press__award-img { height: 160px; }
+    }
+}

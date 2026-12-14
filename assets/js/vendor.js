@@ -48,12 +48,13 @@ document.addEventListener('DOMContentLoaded', () => {
         let ticking = false;
         const update = () => {
             const max = document.documentElement.scrollHeight - window.innerHeight;
-            if (progress) progress.textContent = max > 0 ? Math.round((window.scrollY / max) * 100) : 0;
+            // thin bar along the header: how far along the journey the visitor is
+            if (progress) progress.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
             if (header) {
-                // While the hero is pinned its top stays at 0, so the header stays transparent;
-                // once the hero (or the page) starts moving up under the header, go solid.
+                // While the hero is pinned (its bottom still below the screen) the header stays transparent;
+                // once the hero starts moving up under the header, go solid.
                 const scrolledAway = hero
-                    ? hero.getBoundingClientRect().top < -2
+                    ? hero.getBoundingClientRect().bottom < window.innerHeight - 2
                     : window.scrollY > header.offsetHeight;
                 header.classList.toggle('is-solid', scrolledAway);
             }
@@ -63,5 +64,49 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!ticking) { requestAnimationFrame(update); ticking = true; }
         }, { passive: true });
         update();
+    }
+
+    /* ---- Lightbox: <a data-lightbox href="large.webp"> opens the large image in a <dialog> ---- */
+    const lightboxLinks = document.querySelectorAll('[data-lightbox]');
+    if (lightboxLinks.length && window.HTMLDialogElement) {
+        const dialog = document.createElement('dialog');
+        dialog.className = 'lightbox';
+        dialog.setAttribute('aria-label', 'Enlarged image');
+        dialog.innerHTML = '<button class="lightbox__close" type="button" aria-label="Close">'
+            + '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+            + '</button><img class="lightbox__img" alt="">';
+        document.body.append(dialog);
+        const img = dialog.querySelector('.lightbox__img');
+        lightboxLinks.forEach((a) => a.addEventListener('click', (e) => {
+            e.preventDefault();
+            img.src = a.href;
+            img.alt = a.querySelector('img')?.alt || '';
+            dialog.showModal();
+            document.documentElement.style.overflow = 'hidden';
+        }));
+        dialog.querySelector('.lightbox__close').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });   // click the backdrop
+        dialog.addEventListener('close', () => { document.documentElement.style.overflow = ''; img.removeAttribute('src'); });
+    }
+
+    /* ---- Outlet search: [data-outlet-search] filters [data-outlet] items by their text ---- */
+    const search = document.querySelector('[data-outlet-search]');
+    if (search) {
+        const outlets = [...document.querySelectorAll('[data-outlet]')];
+        const count = document.querySelector('[data-outlet-count]');
+        const empty = document.querySelector('[data-outlet-empty]');
+        const filter = () => {
+            const q = search.value.trim().toLowerCase();
+            let shown = 0;
+            outlets.forEach((li) => {
+                const hit = !q || li.textContent.toLowerCase().includes(q);
+                li.hidden = !hit;
+                if (hit) shown++;
+            });
+            if (count) count.textContent = `Showing ${shown} of ${outlets.length} outlets`;
+            if (empty) empty.hidden = shown > 0;
+        };
+        search.addEventListener('input', filter);
+        filter();
     }
 });

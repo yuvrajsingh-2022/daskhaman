@@ -1,0 +1,38 @@
+/* =================================================================== LIGHTBOX css =================================================================== */
+/* <dialog class="lightbox"> built by vendor.js for any <a data-lightbox href="large.webp"> (press clippings) */
+.lightbox {
+    max-width: min(92vw, 1100px);
+    max-height: 92vh;
+    margin: auto;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: var(--r-md);
+    background: transparent;
+
+    &::backdrop { background: rgba(26, 20, 14, .85); }   /* --black at 85% (backdrop can't read custom properties in every browser) */
+
+    & .lightbox__img {
+        width: auto;
+        max-width: 100%;
+        max-height: 92vh;
+        border-radius: var(--r-md);
+        box-shadow: var(--shadow-lg);
+    }
+
+    & .lightbox__close {
+        position: absolute;
+        top: calc(var(--sp15) * -1);
+        right: calc(var(--sp15) * -1);
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: var(--r-full);
+        background: var(--primary);
+        color: var(--ink);
+        box-shadow: var(--shadow-sm);
+
+        &:hover { background: var(--primary-yellow-dark); }
+    }
+}

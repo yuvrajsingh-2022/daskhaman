@@ -1,7 +1,10 @@
 /* =================================================================== HERO (dish scroll banner) section css =================================================================== */
-/* One-fold hero: a level 3D ring of dishes across the full width (hero.js turns it on wheel /
-   swipe / drag / keys, CLAUDE.md §8.2) with the active dish name below it in Gujarati, in logo red.
-   .hero--static (no JS / reduced motion) = a plain swipe row with names under each dish. */
+/* Pinned hero, the first chapter of the journey: a level 3D ring of dishes across the full width with
+   the active dish name below it in Gujarati, in logo red (hero.js, CLAUDE.md §8.2).
+   The section is tall (100svh + --hero-run); .hero__sticky stays on screen while the page scrolls through
+   that run, and the scroll turns the ring one full lap. Then the page moves on to the story.
+   Drag / swipe sideways and the left/right arrow keys still turn the ring at any time.
+   .hero--static (no JS / reduced motion) = a plain one-screen swipe row with names under each dish. */
 .hero {
     --band: min(64vh, 58vw);   /* size of the dish band (sets the row height and the name position) */
     --band-y: 53%;             /* vertical centre of the dish row */
@@ -9,15 +12,44 @@
     --word-size: 10vw;             /* base size of the name; hero.js scales it to fit */
     --word-drop: .5;               /* name sits this share of the band below the dish row */
     --word-y: calc(var(--band-y) + var(--band) * var(--word-drop));
+    --hero-run: 300vh;             /* scroll distance for one full lap of the ring */
 
     position: relative;
-    height: 100vh;
-    height: 100svh;
-    min-height: 640px;
+    height: calc(100svh + var(--hero-run));
     margin-bottom: 0;
-    overflow: hidden;
     background: var(--surface-cream);
-    touch-action: none;   /* swipes drive the dish loop, not the page (static fallback resets it) */
+
+    /* stays on screen while the page scrolls through --hero-run (no overflow on .hero itself: it would break sticky) */
+    & .hero__sticky {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100svh;
+        min-height: 640px;
+        overflow: hidden;
+        touch-action: pan-y;   /* vertical swipes scroll the page (and so turn the ring); sideways drags turn it directly */
+    }
+
+    /* "Scroll to discover" cue at the bottom; hero.js fades it out as the journey starts */
+    & .hero__cue {
+        position: absolute;
+        bottom: var(--sp30);
+        left: 50%;
+        z-index: 4;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--sp8);
+        font-size: var(--f12);
+        font-weight: 700;
+        letter-spacing: .25em;
+        text-transform: uppercase;
+        color: var(--ink);
+        transform: translateX(-50%);
+        pointer-events: none;
+
+        & svg { width: 18px; height: 28px; }
+    }
 
     /* ---- Active dish name: one Gujarati word in logo red, under the dish ring ---- */
     & .hero__word {
@@ -95,7 +127,10 @@
 
     /* ---- Static fallback (no JS / reduced motion) ---- */
     &.hero--static {
-        touch-action: auto;
+        height: auto;
+
+        & .hero__sticky { position: relative; touch-action: auto; }
+        & .hero__cue { display: none; }
 
         & .hero__track {
             display: flex;
@@ -136,7 +171,7 @@
         --band: 90vw;
         --band-y: 48%;
 
-        min-height: 560px;
+        & .hero__sticky { min-height: 560px; }
 
         & .hero__dish { width: 50vw; }
     }

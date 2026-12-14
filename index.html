@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Poppins:wght@400;500;600;700&family=Rasa:wght@600;700&display=swap">
 
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css">
     <link rel="stylesheet" href="assets/css/vendor.css?v=20261214k">
     <link rel="stylesheet" href="assets/css/global/loader.css?v=20261212zm">
     <link rel="stylesheet" href="assets/css/global/header.css?v=20261212zm">
@@ -424,7 +425,7 @@
                     <p class="outlets__count" data-outlet-count aria-live="polite">Showing 13 of 13 outlets</p>
                 </div>
 
-                <ol class="outlets__list" data-anim-stagger="fade-up" data-anim-stagger-gap="60">
+                <ol class="outlets__list" data-lenis-prevent data-anim-stagger="fade-up" data-anim-stagger-gap="60">
                     <li class="outlets__card" id="outlet-01" data-outlet>
                         <span class="outlets__num" aria-hidden="true">01</span>
                         <h3 class="outlets__area">Gol Limda</h3>
@@ -604,7 +605,8 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-    <script src="assets/js/vendor.js?v=20261214j" defer></script>
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+    <script src="assets/js/vendor.js?v=20261214u" defer></script>
     <script src="assets/js/sliders.js?v=20261214j" defer></script>
     <script src="assets/js/hero.js?v=20261214j" defer></script>
     <script src="assets/js/journey.js?v=20261214s" defer></script>

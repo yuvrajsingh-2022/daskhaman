@@ -1,4 +1,21 @@
 /* Global UI — nav overlay + header scroll progress. Every init is guarded. */
+    /* ---- Lenis smooth scroll (lenis 1.1.13, CDN). Off with reduced motion or if the script fails to load.
+       ScrollTrigger hears the native scroll events Lenis produces; it is paused while the loader,
+       the nav overlay or the lightbox is open (window.lenis.stop / start). ---- */
+    if (window.Lenis && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const lenis = new Lenis({ lerp: 0.09, anchors: { offset: -80 } });
+        window.lenis = lenis;
+        const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+        requestAnimationFrame(raf);
+        if (window.ScrollTrigger) lenis.on('scroll', () => ScrollTrigger.update());
+        // the preloader holds the page still: pause until hero.js removes it
+        if (document.querySelector('[data-loader]')) {
+            lenis.stop();
+            const mo = new MutationObserver(() => { if (!document.querySelector('[data-loader]')) { lenis.start(); mo.disconnect(); } });
+            mo.observe(document.body, { childList: true });
+        }
+    }
+
 document.addEventListener('DOMContentLoaded', () => {
     /* ---- Full-screen nav overlay ---- */
     const nav = document.getElementById('primary-nav');
@@ -12,6 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
             requestAnimationFrame(() => nav.classList.add('is-open'));
             toggle.setAttribute('aria-expanded', 'true');
             document.documentElement.style.overflow = 'hidden';
+            if (window.lenis) window.lenis.stop();
             const first = nav.querySelector('a[href]');
             if (first) first.focus();
         };
@@ -20,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
             nav.classList.remove('is-open');
             toggle.setAttribute('aria-expanded', 'false');
             document.documentElement.style.overflow = '';
+            if (window.lenis) window.lenis.start();
             const hide = () => { if (!nav.classList.contains('is-open')) nav.hidden = true; };
             if (reduceMotion) hide(); else nav.addEventListener('transitionend', hide, { once: true });
             if (returnFocus) toggle.focus();
@@ -82,11 +101,13 @@ document.addEventListener('DOMContentLoaded', () => {
             img.src = a.href;
             img.alt = a.querySelector('img')?.alt || '';
             dialog.showModal();
+            if (window.lenis) window.lenis.stop();
             document.documentElement.style.overflow = 'hidden';
+            if (window.lenis) window.lenis.stop();
         }));
         dialog.querySelector('.lightbox__close').addEventListener('click', () => dialog.close());
         dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });   // click the backdrop
-        dialog.addEventListener('close', () => { document.documentElement.style.overflow = ''; img.removeAttribute('src'); });
+        dialog.addEventListener('close', () => { document.documentElement.style.overflow = ''; img.removeAttribute('src'); if (window.lenis) window.lenis.start(); });
     }
 
     /* ---- Outlet search: [data-outlet-search] filters [data-outlet] items by their text ---- */

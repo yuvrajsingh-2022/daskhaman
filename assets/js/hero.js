@@ -95,7 +95,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ================= ACTIVE DISH NAME ================= */
-    let wordName = '';
+    /* Split halves: the name is drawn twice, one copy clipped to its top half, one to its bottom half.
+       On each change the old name's halves slide apart (top → left, bottom → right) and the new
+       name's halves slide in from opposite sides and join. The whole name moves as one piece, so
+       Gujarati shaping (conjuncts, vowel signs) is never broken. Clip insets reach past the box (-40%)
+       so vowel signs above and below are never cut. */
+    const HALF_TOP = 'inset(-40% 0% 50% 0%)';
+    const HALF_BOT = 'inset(50% 0% -40% 0%)';
 
     /* Fit: scale the line (transform only) so the word fills the width without crowding the dish row */
     const fitWord = () => {
@@ -110,25 +116,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function setWord(name, animate) {
         if (!words.length) return;
-        wordName = name;
-        /* Split by WORD, not by letter: Gujarati letters join (conjuncts, vowel signs),
-           and wrapping single code points in separate boxes would break that shaping. */
-        const parts = name.split(' ');
+
+        /* Exit: a copy of the old line splits apart and fades (one copy at a time during fast scrolling) */
+        if (animate) {
+            hero.querySelectorAll('.hero__word-line--out').forEach((o) => { gsap.killTweensOf(o.querySelectorAll('.hero__word-half')); o.remove(); });
+            words.forEach((w) => {
+                const [top, bot] = w.querySelectorAll('.hero__word-half');
+                if (!top || !bot) return;
+                const out = w.cloneNode(true);
+                out.removeAttribute('data-hero-word');
+                out.classList.add('hero__word-line--out');
+                w.after(out);
+                const [oTop, oBot] = out.querySelectorAll('.hero__word-half');
+                gsap.to(oTop, { xPercent: -45, opacity: 0, duration: 0.3, ease: 'power3.in' });
+                gsap.to(oBot, { xPercent: 45, opacity: 0, duration: 0.3, ease: 'power3.in', onComplete: () => out.remove() });
+            });
+        }
+
         words.forEach((w) => {
             w.textContent = '';
-            parts.forEach((part, i) => {
-                const c = document.createElement('span');
-                c.className = 'hero__word-char';
-                c.textContent = part;
-                w.append(c);
-                if (i < parts.length - 1) w.append(' ');
-            });
+            const top = document.createElement('span');
+            top.className = 'hero__word-half hero__word-half--top';
+            top.textContent = name;
+            const bot = document.createElement('span');
+            bot.className = 'hero__word-half hero__word-half--bottom';
+            bot.textContent = name;
+            w.append(top, bot);
         });
         fitWord();
+
+        const tops = hero.querySelectorAll('[data-hero-word] .hero__word-half--top');
+        const bots = hero.querySelectorAll('[data-hero-word] .hero__word-half--bottom');
+        gsap.set(tops, { clipPath: HALF_TOP });
+        gsap.set(bots, { clipPath: HALF_BOT });
         if (animate) {
-            gsap.fromTo(words.map((w) => [...w.querySelectorAll('.hero__word-char')]).flat(),
-                { yPercent: 110, rotate: 4 },
-                { yPercent: 0, rotate: 0, duration: 0.8, ease: 'expo.out', stagger: { each: 0.09, grid: [words.length, parts.length] }, overwrite: true });
+            gsap.fromTo(tops, { xPercent: -70, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.7, ease: 'expo.out', delay: 0.08 });
+            gsap.fromTo(bots, { xPercent: 70, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.7, ease: 'expo.out', delay: 0.08 });
         }
     }
 

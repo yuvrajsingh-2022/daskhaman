@@ -34,7 +34,6 @@
         top: var(--word-y);
         left: 50%;
         display: block;
-        overflow: hidden;   /* masks the words as they rise in */
         padding-block: .18em .12em;   /* room for Gujarati vowel signs above and below */
         font-family: var(--font-gujarati);
         font-size: var(--word-size);
@@ -48,7 +47,10 @@
 
     & .hero__word-line { color: var(--logo-red); }
 
-    & .hero__word-char { display: inline-block; }   /* one span per word (keeps Gujarati shaping intact) */
+    /* Split-halves name: the same text twice; hero.js clips one to the top half, one to the bottom,
+       and slides them in from opposite sides. The bottom copy sits exactly on top of the first. */
+    & .hero__word-half { display: block; }
+    & .hero__word-half--bottom { position: absolute; inset: 0; padding-block: inherit; }   /* same padding → same text position */
 
     /* ---- Stage: the dish row (centred on --band-y) ---- */
     & .hero__stage {

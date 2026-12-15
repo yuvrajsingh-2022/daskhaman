@@ -175,9 +175,20 @@ function syncPlace() {
     const btn = $d('[data-cart-place]');
     const name = $d('[data-cart-name]');
     const mobile = $d('[data-cart-mobile]');
-    const addrOk = st.ful !== 'delivery' || (readAddress().address.length >= 10 && !belowMin() && !tooFar());
-    if (btn) btn.disabled = st.busy || !st.user || !st.slot || !name || name.value.trim().length < 2 || (ASK_MOBILE && !cleanMobile(mobile?.value)) || !addrOk;
+    // the first thing still missing is shown on the button itself
+    const delivery = st.ful === 'delivery';
+    const why = !name || name.value.trim().length < 2 ? 'Enter your name'
+        : ASK_MOBILE && !cleanMobile(mobile?.value) ? 'Enter your 10-digit mobile number'
+        : !st.user ? (OTP_CHANNEL === 'email' ? 'Verify your email (or use Google) to continue' : 'Verify your mobile number to continue')
+        : delivery && readAddress().address.length < 10 ? 'Enter your full delivery address'
+        : delivery && belowMin() ? `Minimum order for delivery is ${rupees(st.shop.delivery_min_order)}`
+        : delivery && tooFar() ? 'This address is too far for delivery'
+        : st.slots === null ? 'Loading times…'
+        : !st.slot ? (st.slots.length ? 'Choose a time' : 'No times left today')
+        : '';
+    if (btn) btn.disabled = st.busy || !!why;
     paintSummary();
+    if (btn && !st.busy && why) btn.textContent = why;
 }
 
 const tooFar = () => !!(st.pin && st.shop?.lat !== null && st.shop?.lat !== undefined && kmTo(st.pin, st.shop) > Number(st.shop.delivery_radius_km));

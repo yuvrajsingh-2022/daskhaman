@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Das Khaman — Admin sign in</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Poppins:wght@400;500;600;700&family=Rasa:wght@600;700&display=swap">
+
+    <link rel="stylesheet" href="../assets/css/vendor.css">
+    <link rel="stylesheet" href="../assets/css/admin/admin.css">
+</head>
+<body class="admin-body">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <main class="admin-login" id="main">
+        <section class="admin-login__card" aria-label="Sign in">
+            <img class="admin-login__logo" src="../assets/images/logo-das-khaman.svg" alt="Das Khaman" width="180" height="72">
+            <div class="section-title-wrap">
+                <span class="title-eyebrow">Shop admin</span>
+                <h1 class="admin-login__title">Sign in</h1>
+            </div>
+
+            <form class="admin-form" data-login-form novalidate>
+                <label class="admin-field">
+                    <span class="admin-field__label">Email</span>
+                    <input class="admin-field__input" type="email" name="email" autocomplete="username" required>
+                </label>
+                <label class="admin-field">
+                    <span class="admin-field__label">Password</span>
+                    <input class="admin-field__input" type="password" name="password" autocomplete="current-password" required minlength="8">
+                </label>
+                <p class="admin-form__error" data-login-error role="alert" hidden></p>
+                <button class="btn btn-primary admin-form__submit" type="submit">Sign in</button>
+            </form>
+            <p class="admin-login__note">Logins are created by head office. Forgot your password? Ask head office to reset it.</p>
+        </section>
+    </main>
+
+    <script type="module" src="../assets/js/admin/login.js"></script>
+</body>
+</html>

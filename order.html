@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order for pickup or delivery | Das Khaman</title>
+    <meta name="description" content="Order Das Khaman for pickup or home delivery: pick your nearest shop, see its live menu and today's prices.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Poppins:wght@400;500;600;700&family=Rasa:wght@600;700&display=swap">
+
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css">
+    <link rel="stylesheet" href="assets/css/vendor.css?v=20261214k">
+    <link rel="stylesheet" href="assets/css/global/header.css?v=20261214o">
+    <link rel="stylesheet" href="assets/css/global/footer.css?v=20261214r">
+    <link rel="stylesheet" href="assets/css/sections/menu.css?v=20261215a">
+    <link rel="stylesheet" href="assets/css/sections/cart.css?v=20261215a">
+    <link rel="stylesheet" href="assets/css/global/fun.css?v=20261214n">
+</head>
+<body class="page-order">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="header">
+        <span class="site-header__progress" data-scroll-progress aria-hidden="true"></span>
+        <img class="site-header__badge" src="assets/images/house-of-khaman-1922.svg" alt="The House of Khaman, since 1922" width="81" height="91">
+
+        <a class="site-header__logo" href="index.html" aria-label="Das Khaman — home">
+            <img class="site-header__logo-img" src="assets/images/logo-das-khaman.svg" alt="Das Khaman" width="193" height="139">
+        </a>
+
+        <a class="btn btn-primary btn-icon site-header__order" href="#cart" data-cart-open aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 7a3 3 0 0 1 6 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Cart</span>
+            <span class="site-header__order-count" data-cart-count hidden>0</span>
+        </a>
+    </header>
+
+    <main id="main" class="page-order__main">
+        <section class="menu" id="menu" aria-label="Our menu" data-menu>
+            <div class="container">
+                <div class="section-title-wrap">
+                    <span class="title-eyebrow">Pickup or delivery</span>
+                    <h1 class="menu__title">Our <span>menu</span></h1>
+                    <div class="section-title-desc"><p>Choose your nearest Das Khaman. You see that shop's live menu, today's prices and what is in stock right now.</p></div>
+                </div>
+
+                <div class="menu__shop">
+                    <label class="menu__shop-field">
+                        <span class="menu__shop-label">Order from</span>
+                        <select class="menu__shop-select" data-menu-shop><option value="">Loading shops…</option></select>
+                    </label>
+                    <button class="btn btn-outline btn-icon menu__locate" type="button" data-menu-locate>
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        <span>Nearest to me</span>
+                    </button>
+                    <p class="menu__shop-status" data-menu-status aria-live="polite"></p>
+                    <a class="btn-link btn-accent menu__my-orders" href="account.html">My account &amp; orders</a>
+                </div>
+
+                <div class="menu__cats" role="tablist" aria-label="Menu categories" data-menu-cats></div>
+                <ul class="menu__grid" data-menu-grid aria-live="polite"></ul>
+                <noscript><p class="menu__fallback">Turn on JavaScript to see the live menu, or <a class="btn-link btn-accent" href="assets/files/das-khaman-menu.pdf">download the menu (PDF)</a>.</p></noscript>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ CART DRAWER + CHECKOUT (order/cart.js) ============ -->
+    <dialog class="cart" aria-labelledby="cart-title" data-cart>
+        <div class="cart__panel">
+            <div class="cart__head">
+                <h2 class="cart__title" id="cart-title" data-cart-title>Your order</h2>
+                <button class="cart__close" type="button" aria-label="Close cart" data-cart-close>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+            </div>
+            <div class="cart__body" data-cart-body></div>
+            <div class="cart__foot" data-cart-foot></div>
+        </div>
+    </dialog>
+
+    <footer class="site-footer" id="contact">
+        <div class="container">
+            <canvas class="site-footer__pile" data-pile aria-hidden="true"></canvas>
+
+            <!-- call-to-action band -->
+            <div class="site-footer__cta" data-anim="fade-up">
+                <div>
+                    <p class="site-footer__cta-kicker">Hungry yet?</p>
+                    <p class="site-footer__cta-title">Fresh khaman is closer than you think.</p>
+                </div>
+                <div class="site-footer__ctas">
+                    <a class="btn btn-primary btn-icon" href="tel:+918866179900">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                        Call us
+                    </a>
+                    <a class="btn site-footer__btn-ghost" href="index.html#order">Order online</a>
+                    <a class="btn site-footer__btn-ghost" href="index.html#outlets">Find an outlet</a>
+                </div>
+            </div>
+
+            <div class="site-footer__grid">
+                <div>
+                    <img class="site-footer__logo" src="assets/images/logo-das-khaman.webp" alt="Das Khaman, since 1922" width="193" height="139" loading="lazy">
+                    <p class="site-footer__text">The House of Khaman. Heritage food of Ahmedabad, made by the same family for four generations.</p>
+                    <a class="site-footer__social" href="https://www.facebook.com/daskhamansince1922/" target="_blank" rel="noopener" aria-label="Das Khaman on Facebook (opens in a new tab)">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8Z"/></svg>
+                    </a>
+                </div>
+                <div>
+                    <h2 class="site-footer__heading">Head office</h2>
+                    <address class="site-footer__address">Khamanwala Food Products Pvt. Ltd.<br>Plot no. 58/1, Sharon Silver Estate, B/H Silver Oak College,<br>Prasang Party Plot Road, Off S.G. Highway, Gota,<br>Ahmedabad 382481, Gujarat, India</address>
+                </div>
+                <div>
+                    <h2 class="site-footer__heading">Contact</h2>
+                    <ul class="site-footer__contact">
+                        <li><a class="site-footer__link" href="tel:+918866179900"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>+91 88661 79900</a></li>
+                        <li><a class="site-footer__link" href="mailto:daskhaman1922@gmail.com"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="m3 7 9 6 9-6" stroke="currentColor" stroke-width="2"/></svg>daskhaman1922@gmail.com</a></li>
+                        <li><a class="site-footer__link" href="index.html#outlets"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2"/></svg>13 outlets in Ahmedabad &amp; Gandhinagar</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="site-footer__bottom">
+                <p class="site-footer__copy">© Khamanwala Food Products Pvt. Ltd. All rights reserved.</p>
+                <a class="site-footer__top" href="index.html#hero">Back to top
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </div>
+        </div>
+        <p class="site-footer__mark" lang="gu" aria-hidden="true"><span data-anim-scrub-x="-12">દાસ ખમણ · દાસ ખમણ</span></p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="assets/js/vendor.js?v=20261214u" defer></script>
+    <script src="assets/js/animations.js" defer></script>
+    <script type="module" src="assets/js/order/menu.js"></script>
+    <script type="module" src="assets/js/order/cart.js"></script>
+</body>
+</html>

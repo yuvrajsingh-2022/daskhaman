@@ -113,10 +113,10 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ---- Outlet search: [data-outlet-search] filters [data-outlet] items by their text ---- */
     const search = document.querySelector('[data-outlet-search]');
     if (search) {
-        const outlets = [...document.querySelectorAll('[data-outlet]')];
         const count = document.querySelector('[data-outlet-count]');
         const empty = document.querySelector('[data-outlet-empty]');
         const filter = () => {
+            const outlets = [...document.querySelectorAll('[data-outlet]')];   // live: order/menu.js adds shops from the database
             const q = search.value.trim().toLowerCase();
             let shown = 0;
             outlets.forEach((li) => {
@@ -128,6 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (empty) empty.hidden = shown > 0;
         };
         search.addEventListener('input', filter);
+        document.addEventListener('outlets:changed', filter);
         filter();
     }
 });

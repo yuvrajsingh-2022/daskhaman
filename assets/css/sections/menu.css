@@ -1,0 +1,105 @@
+/* ===================================================================
+   MENU — live menu per shop (#menu, right after the hero)
+   Data: Supabase shop_menu_live via assets/js/order/menu.js
+   =================================================================== */
+.menu {
+    padding-block: var(--sectionGap);
+    background: var(--surface-cream);
+
+    .page-order & { padding-top: calc(var(--sectionGap) + var(--sp100)); }   /* clear the fixed header */
+
+    & .menu__shop {
+        display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: var(--sp15);
+        margin-bottom: var(--sp30);
+    }
+    & .menu__shop-field { display: flex; flex-direction: column; gap: var(--sp4); min-width: 280px; }
+    & .menu__shop-label { font-size: var(--f12); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    & .menu__shop-select, & .menu__size {
+        width: 100%;
+        padding: var(--sp10) var(--sp15);
+        border: 1px solid var(--line);
+        border-radius: var(--r-sm);
+        background: var(--white);
+        font: inherit; font-size: var(--f16); color: var(--ink);
+    }
+    & .menu__locate { padding: var(--sp10) var(--sp20); }
+    & .menu__shop-status { flex-basis: 100%; font-size: var(--f14); text-align: center; color: var(--muted); }
+
+    & .menu__cats {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp8);
+        margin-bottom: var(--sp40);
+    }
+    & .menu__cat {
+        padding: var(--sp8) var(--sp20);
+        border: 1px solid var(--line);
+        border-radius: var(--r-full);
+        background: var(--white);
+        font-size: var(--f14); font-weight: 600;
+        transition: var(--transition);
+
+        &:hover { border-color: var(--ink); }
+        &[aria-selected="true"] { border-color: var(--ink); background: var(--ink); color: var(--white); }
+    }
+
+    & .menu__title { font-size: var(--f50); }   /* h1 on order.html, sized like a section title */
+    & .menu__title span { color: var(--accent-green); }
+    & .menu__more { margin: var(--sp40) auto 0; }
+
+    & .menu__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--g30); }
+    & .menu__card {
+        display: flex; flex-direction: column;
+        overflow: hidden;
+        border-radius: var(--r-lg);
+        background: var(--white);
+        box-shadow: var(--shadow-sm);
+
+        &.menu__card--off .menu__photo { filter: grayscale(1); opacity: .6; }
+    }
+    & .menu__photo { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--surface-sand); }
+    & .menu__body { display: flex; flex: 1; flex-direction: column; gap: var(--sp4); padding: var(--sp20); }
+    & .menu__name { font-size: var(--f20); }
+    & .menu__gu { font-family: var(--font-gujarati); font-size: var(--f16); font-weight: 600; color: var(--logo-red); }
+    & .menu__price { font-size: var(--f14); font-weight: 600; color: var(--muted); }
+    & .menu__buy { display: flex; flex-direction: column; gap: var(--sp10); margin-top: auto; padding-top: var(--sp15); }
+    & .menu__add {
+        width: 100%;
+        padding: var(--sp10) var(--sp20);
+
+        &:disabled { background: var(--surface-sand); color: var(--muted); cursor: not-allowed; }
+    }
+    & .menu__empty, & .menu__fallback { grid-column: 1 / -1; padding: var(--sp40); text-align: center; color: var(--muted); }
+
+    @media (max-width: 1199.98px) {
+        & .menu__grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 767.98px) {
+        & .menu__grid { grid-template-columns: repeat(2, 1fr); gap: var(--sp15); }
+        & .menu__body { padding: var(--sp15); }
+        & .menu__name { font-size: var(--f18); }
+    }
+    @media (max-width: 575.98px) {
+        & .menu__shop-field { min-width: 0; width: 100%; }
+        & .menu__locate { width: 100%; }
+    }
+}
+
+/* Phase 3: favourite heart on each dish card (order/menu.js) */
+.menu {
+    & .menu__card { position: relative; }
+    & .menu__fav {
+        position: absolute; top: var(--sp10); right: var(--sp10);
+        display: grid; place-items: center;
+        width: var(--sp40); height: var(--sp40);
+        border-radius: var(--r-full);
+        background: var(--white);
+        box-shadow: var(--shadow-sm);
+        color: var(--ink);
+        transition: var(--transition);
+
+        & svg { width: var(--sp20); height: var(--sp20); }
+        &:hover, &:focus-visible { color: var(--logo-red); }
+        &[aria-pressed="true"] { color: var(--logo-red); }
+        &[aria-pressed="true"] svg { fill: currentColor; }
+        &:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    }
+}

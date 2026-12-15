@@ -1,2 +1,5 @@
 # Docs stay local; the repo holds only the site (HTML + assets)
 *.md
+
+# Supabase keys: written by scripts/write-config.js on Vercel, copied from config.example.js locally
+assets/js/config.js

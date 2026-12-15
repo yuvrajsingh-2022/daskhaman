@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Das Khaman — Shop admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Poppins:wght@400;500;600;700&family=Rasa:wght@600;700&display=swap">
+
+    <link rel="stylesheet" href="../assets/css/vendor.css">
+    <link rel="stylesheet" href="../assets/css/admin/admin.css">
+</head>
+<body class="admin-body">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="admin-bar">
+        <a class="admin-bar__brand" href="index.html">
+            <img class="admin-bar__logo" src="../assets/images/logo-das-khaman.svg" alt="Das Khaman" width="120" height="48">
+            <span class="admin-bar__badge" data-role-badge>Admin</span>
+        </a>
+        <label class="admin-bar__shop" data-shop-picker hidden>
+            <span class="sr-only">Shop</span>
+            <select class="admin-field__input admin-bar__select" data-shop-select></select>
+        </label>
+        <div class="admin-bar__user">
+            <span class="admin-bar__name" data-user-name></span>
+            <button class="btn btn-outline admin-bar__out" type="button" data-sign-out>Sign out</button>
+        </div>
+    </header>
+
+    <main class="admin" id="main" aria-busy="true">
+        <div class="admin__head">
+            <h1 class="admin__title" data-shop-title>Loading…</h1>
+            <p class="admin__status" data-shop-status></p>
+        </div>
+
+        <nav class="admin-tabs" aria-label="Admin sections">
+            <div class="admin-tabs__list" role="tablist" data-tabs>
+                <button class="admin-tabs__tab" role="tab" type="button" data-tab="orders" aria-selected="true">Orders <span class="admin-tabs__count" data-orders-badge hidden>0</span></button>
+                <button class="admin-tabs__tab" role="tab" type="button" data-tab="dashboard" aria-selected="false" data-super-only hidden>Sales dashboard</button>
+                <button class="admin-tabs__tab" role="tab" type="button" data-tab="menu" aria-selected="false">Menu &amp; prices</button>
+                <button class="admin-tabs__tab" role="tab" type="button" data-tab="settings" aria-selected="false">Shop settings</button>
+                <button class="admin-tabs__tab" role="tab" type="button" data-tab="log" aria-selected="false">Price log</button>
+                <button class="admin-tabs__tab" role="tab" type="button" data-tab="shops" aria-selected="false" data-super-only hidden>All shops</button>
+                <button class="admin-tabs__tab" role="tab" type="button" data-tab="items" aria-selected="false" data-super-only hidden>Master menu</button>
+                <button class="admin-tabs__tab" role="tab" type="button" data-tab="admins" aria-selected="false" data-super-only hidden>Admins</button>
+            </div>
+        </nav>
+
+        <!-- ORDERS (§4.2, Phase 2) -->
+        <section class="admin-panel" id="panel-orders" role="tabpanel" aria-label="Orders" data-panel="orders">
+            <div class="admin-panel__tools">
+                <label class="admin-field admin-field--inline">
+                    <span class="admin-field__label">Show</span>
+                    <select class="admin-field__input" data-orders-filter>
+                        <option value="active">Open orders</option>
+                        <option value="today">All of today</option>
+                        <option value="done">Finished today</option>
+                    </select>
+                </label>
+                <label class="admin-field admin-field--inline" data-super-only hidden>
+                    <span class="admin-field__label">Shops</span>
+                    <select class="admin-field__input" data-orders-scope>
+                        <option value="shop">This shop</option>
+                        <option value="all">All shops together</option>
+                    </select>
+                </label>
+                <label class="admin-field admin-field--inline">
+                    <span class="admin-field__label">Type</span>
+                    <select class="admin-field__input" data-orders-type>
+                        <option value="">Pickup + delivery</option>
+                        <option value="pickup">Pickup only</option>
+                        <option value="delivery">Delivery only</option>
+                    </select>
+                </label>
+                <button class="btn btn-outline admin-orders__alerts" type="button" data-orders-alerts aria-pressed="false">Turn on order alerts</button>
+                <p class="admin-panel__count" data-orders-count aria-live="polite"></p>
+            </div>
+            <p class="admin-panel__hint">Check each UTR in this shop's UPI app before you mark it received. Keep this tab open: new orders and UTRs appear by themselves, with a sound once alerts are on.</p>
+            <ul class="admin-orders" data-orders-list></ul>
+        </section>
+
+        <!-- SALES DASHBOARD (head office, Phase 3: admin/dashboard.js) -->
+        <section class="admin-panel admin-dash" id="panel-dashboard" role="tabpanel" aria-label="Sales dashboard" data-panel="dashboard" hidden>
+            <form class="admin-panel__tools" data-dash-form>
+                <label class="admin-field admin-field--inline">
+                    <span class="admin-field__label">Period</span>
+                    <select class="admin-field__input" name="range">
+                        <option value="0">Today</option>
+                        <option value="1">Yesterday</option>
+                        <option value="7" selected>Last 7 days</option>
+                        <option value="30">Last 30 days</option>
+                        <option value="month">This month</option>
+                        <option value="custom">Choose dates</option>
+                    </select>
+                </label>
+                <label class="admin-field admin-field--inline" data-dash-custom hidden><span class="admin-field__label">From</span><input class="admin-field__input" type="date" name="from"></label>
+                <label class="admin-field admin-field--inline" data-dash-custom hidden><span class="admin-field__label">To</span><input class="admin-field__input" type="date" name="to"></label>
+                <label class="admin-field admin-field--inline">
+                    <span class="admin-field__label">Shop</span>
+                    <select class="admin-field__input" name="shop" data-dash-shop><option value="">All shops</option></select>
+                </label>
+                <p class="admin-panel__count" data-dash-count aria-live="polite"></p>
+            </form>
+            <p class="admin-panel__hint">Sales are paid orders that were not rejected or cancelled, delivery charges included, counted on the day the order was placed (Ahmedabad time).</p>
+            <div class="admin-dash__tiles" data-dash-tiles></div>
+            <div class="admin-dash__grid">
+                <div class="admin-dash__card admin-dash__card--wide">
+                    <h2 class="admin-dash__title">Daily sales</h2>
+                    <div class="admin-dash__chart" data-dash-chart></div>
+                    <details class="admin-dash__table">
+                        <summary class="admin-link">Show as a table</summary>
+                        <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th scope="col">Day</th><th scope="col">Orders</th><th scope="col">Sales</th></tr></thead><tbody data-dash-daily></tbody></table></div>
+                    </details>
+                </div>
+                <div class="admin-dash__card">
+                    <h2 class="admin-dash__title">Top items</h2>
+                    <ol class="admin-dash__bars" data-dash-items></ol>
+                </div>
+                <div class="admin-dash__card">
+                    <h2 class="admin-dash__title">Sales by shop</h2>
+                    <ol class="admin-dash__bars" data-dash-shops></ol>
+                </div>
+                <div class="admin-dash__card admin-dash__card--wide">
+                    <h2 class="admin-dash__title">Orders in this period, all shops</h2>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead><tr><th scope="col">Order</th><th scope="col">Placed</th><th scope="col">Shop</th><th scope="col">Type</th><th scope="col">Customer</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead>
+                            <tbody data-dash-orders></tbody>
+                        </table>
+                    </div>
+                    <p class="admin-panel__hint" data-dash-orders-note></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MENU & PRICES (§4.3) -->
+        <section class="admin-panel" id="panel-menu" role="tabpanel" aria-label="Menu and prices" data-panel="menu" hidden>
+            <div class="admin-panel__tools">
+                <label class="admin-field admin-field--inline">
+                    <span class="admin-field__label">Search</span>
+                    <input class="admin-field__input" type="search" data-menu-search placeholder="Item name">
+                </label>
+                <label class="admin-field admin-field--inline">
+                    <span class="admin-field__label">Category</span>
+                    <select class="admin-field__input" data-menu-category><option value="">All</option></select>
+                </label>
+                <label class="admin-field admin-field--inline">
+                    <span class="admin-field__label">Show</span>
+                    <select class="admin-field__input" data-menu-filter>
+                        <option value="">All items</option>
+                        <option value="out">Out of stock</option>
+                        <option value="timed">With time window</option>
+                        <option value="changed">Price changed from default</option>
+                        <option value="hidden">Not sold here</option>
+                    </select>
+                </label>
+                <p class="admin-panel__count" data-menu-count aria-live="polite"></p>
+            </div>
+            <p class="admin-panel__hint">Prices save when you leave the box or press Enter. Weight items are priced per kg; the 250 g / 500 g / 750 g prices follow from it. Orders already placed keep their old price. Tap an item's photo to upload this shop's own photo of it.</p>
+            <div class="admin-table-wrap">
+                <table class="admin-table admin-table--menu">
+                    <thead>
+                        <tr>
+                            <th scope="col">Item</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">In stock</th>
+                            <th scope="col">Sold between</th>
+                            <th scope="col">Sold here</th>
+                            <th scope="col">Now</th>
+                        </tr>
+                    </thead>
+                    <tbody data-menu-rows></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SHOP SETTINGS (§4.3 status + §4.4) -->
+        <section class="admin-panel" id="panel-settings" role="tabpanel" aria-label="Shop settings" data-panel="settings" hidden>
+            <form class="admin-form admin-form--settings" data-settings-form novalidate>
+                <fieldset class="admin-form__group">
+                    <legend class="admin-form__legend">Status today</legend>
+                    <label class="admin-switch"><input class="admin-switch__input" type="checkbox" name="is_open"><span class="admin-switch__label">Shop is open</span></label>
+                    <label class="admin-switch"><input class="admin-switch__input" type="checkbox" name="accepting_orders"><span class="admin-switch__label">Taking pickup orders</span></label>
+                    <label class="admin-switch"><input class="admin-switch__input" type="checkbox" name="accepting_delivery"><span class="admin-switch__label">Taking delivery orders</span></label>
+                </fieldset>
+
+                <fieldset class="admin-form__group">
+                    <legend class="admin-form__legend">Opening hours</legend>
+                    <div class="admin-hours" data-hours></div>
+                </fieldset>
+
+                <fieldset class="admin-form__group admin-form__group--grid">
+                    <legend class="admin-form__legend">Pickup</legend>
+                    <label class="admin-field"><span class="admin-field__label">Preparation time (minutes)</span><input class="admin-field__input" type="number" name="prep_minutes" min="0" max="240" required></label>
+                    <label class="admin-field"><span class="admin-field__label">Slot length (minutes)</span><input class="admin-field__input" type="number" name="slot_minutes" min="5" max="120" required></label>
+                    <label class="admin-field"><span class="admin-field__label">Orders per slot</span><input class="admin-field__input" type="number" name="orders_per_slot" min="1" max="500" required></label>
+                </fieldset>
+
+                <fieldset class="admin-form__group admin-form__group--grid">
+                    <legend class="admin-form__legend">Delivery</legend>
+                    <label class="admin-field"><span class="admin-field__label">Delivery charge (₹)</span><input class="admin-field__input" type="number" name="delivery_fee" min="0" step="1" required></label>
+                    <label class="admin-field"><span class="admin-field__label">Free delivery above (₹, blank = never)</span><input class="admin-field__input" type="number" name="free_delivery_above" min="0" step="1"></label>
+                    <label class="admin-field"><span class="admin-field__label">Minimum order for delivery (₹)</span><input class="admin-field__input" type="number" name="delivery_min_order" min="0" step="1" required></label>
+                    <label class="admin-field"><span class="admin-field__label">Delivers up to (km)</span><input class="admin-field__input" type="number" name="delivery_radius_km" min="0.5" max="50" step="0.5" required></label>
+                    <label class="admin-field"><span class="admin-field__label">Travel time added (minutes)</span><input class="admin-field__input" type="number" name="delivery_minutes" min="0" max="180" required></label>
+                    <p class="admin-panel__hint admin-field--wide">Delivery customers pay by the same UPI QR before you start cooking. The distance check needs the shop's location (set by head office) and the customer's map pin. Without a pin the order still comes in, so check the address.</p>
+                </fieldset>
+
+                <fieldset class="admin-form__group admin-form__group--grid">
+                    <legend class="admin-form__legend">UPI payment</legend>
+                    <label class="admin-field"><span class="admin-field__label">UPI ID</span><input class="admin-field__input" type="text" name="upi_id" placeholder="name@bank" autocomplete="off"></label>
+                    <label class="admin-field"><span class="admin-field__label">Name shown on the QR</span><input class="admin-field__input" type="text" name="upi_name"></label>
+                </fieldset>
+
+                <fieldset class="admin-form__group admin-form__group--grid" data-super-only hidden>
+                    <legend class="admin-form__legend">Shop details (head office)</legend>
+                    <label class="admin-field"><span class="admin-field__label">Name</span><input class="admin-field__input" type="text" name="name" required></label>
+                    <label class="admin-field"><span class="admin-field__label">Area</span><input class="admin-field__input" type="text" name="area" required></label>
+                    <label class="admin-field"><span class="admin-field__label">Code (order IDs)</span><input class="admin-field__input" type="text" name="code" pattern="[A-Z0-9]{2,12}" required></label>
+                    <label class="admin-field"><span class="admin-field__label">Phone</span><input class="admin-field__input" type="tel" name="phone"></label>
+                    <label class="admin-field admin-field--wide"><span class="admin-field__label">Address</span><input class="admin-field__input" type="text" name="address" required></label>
+                    <label class="admin-field"><span class="admin-field__label">Latitude</span><input class="admin-field__input" type="number" name="lat" step="any" min="-90" max="90"></label>
+                    <label class="admin-field"><span class="admin-field__label">Longitude</span><input class="admin-field__input" type="number" name="lng" step="any" min="-180" max="180"></label>
+                </fieldset>
+
+                <button class="btn btn-primary admin-form__submit" type="submit">Save settings</button>
+            </form>
+        </section>
+
+        <!-- PRICE LOG (§4.3 / §4.5) -->
+        <section class="admin-panel" id="panel-log" role="tabpanel" aria-label="Price change log" data-panel="log" hidden>
+            <div class="admin-panel__tools">
+                <label class="admin-field admin-field--inline" data-super-only hidden>
+                    <span class="admin-field__label">Shops</span>
+                    <select class="admin-field__input" data-log-scope>
+                        <option value="shop">This shop</option>
+                        <option value="all">All shops</option>
+                    </select>
+                </label>
+                <p class="admin-panel__count" data-log-count aria-live="polite"></p>
+            </div>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead><tr><th scope="col">When</th><th scope="col">Shop</th><th scope="col">Item</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Changed by</th><th scope="col" data-super-only hidden><span class="sr-only">Actions</span></th></tr></thead>
+                    <tbody data-log-rows></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ALL SHOPS (super, §4.5) -->
+        <section class="admin-panel" id="panel-shops" role="tabpanel" aria-label="All shops" data-panel="shops" hidden>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead><tr><th scope="col">Shop</th><th scope="col">Code</th><th scope="col">Location</th><th scope="col">UPI</th><th scope="col">Now</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+                    <tbody data-shops-rows></tbody>
+                </table>
+            </div>
+            <form class="admin-form admin-form--card" data-shop-add novalidate>
+                <h2 class="admin-form__title">Add a shop</h2>
+                <div class="admin-form__group admin-form__group--grid">
+                    <label class="admin-field"><span class="admin-field__label">Area</span><input class="admin-field__input" type="text" name="area" required></label>
+                    <label class="admin-field"><span class="admin-field__label">Code</span><input class="admin-field__input" type="text" name="code" pattern="[A-Z0-9]{2,12}" placeholder="GOTA" required></label>
+                    <label class="admin-field"><span class="admin-field__label">Phone</span><input class="admin-field__input" type="tel" name="phone"></label>
+                    <label class="admin-field admin-field--wide"><span class="admin-field__label">Address</span><input class="admin-field__input" type="text" name="address" required></label>
+                    <label class="admin-field"><span class="admin-field__label">Latitude</span><input class="admin-field__input" type="number" name="lat" step="any"></label>
+                    <label class="admin-field"><span class="admin-field__label">Longitude</span><input class="admin-field__input" type="number" name="lng" step="any"></label>
+                </div>
+                <button class="btn btn-secondary admin-form__submit" type="submit">Add shop</button>
+            </form>
+        </section>
+
+        <!-- MASTER MENU (super, §4.5) -->
+        <section class="admin-panel" id="panel-items" role="tabpanel" aria-label="Master menu" data-panel="items" hidden>
+            <p class="admin-panel__hint">The default price is what a new shop starts with and what "Reset" goes back to. When you change it, you can also set it at every shop at once. Shops can still change their own price in Menu &amp; prices. A photo uploaded here shows at every shop that has not uploaded its own.</p>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead><tr><th scope="col">Item</th><th scope="col">Gujarati</th><th scope="col">Category</th><th scope="col">Unit</th><th scope="col">Sizes</th><th scope="col">Default price</th><th scope="col">Photo</th><th scope="col">Active</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+                    <tbody data-items-rows></tbody>
+                </table>
+            </div>
+            <form class="admin-form admin-form--card" data-item-add novalidate>
+                <h2 class="admin-form__title">Add an item</h2>
+                <div class="admin-form__group admin-form__group--grid">
+                    <label class="admin-field"><span class="admin-field__label">Name (English)</span><input class="admin-field__input" type="text" name="name_en" required></label>
+                    <label class="admin-field"><span class="admin-field__label">Name (Gujarati)</span><input class="admin-field__input admin-field__input--gu" type="text" name="name_gu" lang="gu"></label>
+                    <label class="admin-field"><span class="admin-field__label">Category</span><input class="admin-field__input" type="text" name="category" list="admin-categories" required></label>
+                    <label class="admin-field"><span class="admin-field__label">Unit</span>
+                        <select class="admin-field__input" name="unit">
+                            <option value="kg">Per kg</option>
+                            <option value="piece">Per piece</option>
+                            <option value="plate">Per plate</option>
+                            <option value="item">Per item</option>
+                        </select>
+                    </label>
+                    <label class="admin-field"><span class="admin-field__label">Sizes (g or pcs, comma separated)</span><input class="admin-field__input" type="text" name="pack_sizes" placeholder="250, 500, 750, 1000"></label>
+                    <label class="admin-field"><span class="admin-field__label">Serving (plate / item)</span><input class="admin-field__input" type="text" name="serving" placeholder="123 g"></label>
+                    <label class="admin-field"><span class="admin-field__label">Default price (₹)</span><input class="admin-field__input" type="number" name="default_price" min="0" step="0.01" required></label>
+                    <label class="admin-field"><span class="admin-field__label">Photo (JPG, PNG or WebP)</span><input class="admin-field__input" type="file" name="photo_file" accept="image/jpeg,image/png,image/webp"></label>
+                </div>
+                <datalist id="admin-categories" data-category-list></datalist>
+                <button class="btn btn-secondary admin-form__submit" type="submit">Add item to every shop</button>
+            </form>
+        </section>
+
+        <!-- ADMINS (super, §4.1 / §4.5) -->
+        <section class="admin-panel" id="panel-admins" role="tabpanel" aria-label="Admins" data-panel="admins" hidden>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Shop</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+                    <tbody data-admins-rows></tbody>
+                </table>
+            </div>
+            <form class="admin-form admin-form--card" data-admin-add novalidate>
+                <h2 class="admin-form__title">Add an admin login</h2>
+                <div class="admin-form__group admin-form__group--grid">
+                    <label class="admin-field"><span class="admin-field__label">Name</span><input class="admin-field__input" type="text" name="name" required></label>
+                    <label class="admin-field"><span class="admin-field__label">Email</span><input class="admin-field__input" type="email" name="email" autocomplete="off" required></label>
+                    <label class="admin-field"><span class="admin-field__label">First password (8+ characters)</span><input class="admin-field__input" type="password" name="password" minlength="8" autocomplete="new-password" required></label>
+                    <label class="admin-field"><span class="admin-field__label">Role</span>
+                        <select class="admin-field__input" name="role">
+                            <option value="shop">Shop admin</option>
+                            <option value="super">Head office</option>
+                        </select>
+                    </label>
+                    <label class="admin-field"><span class="admin-field__label">Shop</span><select class="admin-field__input" name="shop_id" data-admin-shop></select></label>
+                </div>
+                <button class="btn btn-secondary admin-form__submit" type="submit">Create login</button>
+            </form>
+        </section>
+    </main>
+
+    <dialog class="admin-dialog" aria-labelledby="reject-title" data-reject-dialog>
+        <form class="admin-form" method="dialog" data-reject-form>
+            <h2 class="admin-form__title" id="reject-title">Reject <span data-reject-code></span></h2>
+            <p class="admin-panel__hint">The customer sees this reason on their order page.</p>
+            <p class="admin-form__error" data-reject-paid hidden>This order is paid. Refund the customer from the shop's UPI app.</p>
+            <label class="admin-field"><span class="admin-field__label">Reason</span>
+                <select class="admin-field__input" name="preset">
+                    <option value="Sold out">Sold out</option>
+                    <option value="The shop is closing early">The shop is closing early</option>
+                    <option value="Too busy to make it on time">Too busy to make it on time</option>
+                    <option value="Payment not received">Payment not received</option>
+                    <option value="">Other (write below)</option>
+                </select>
+            </label>
+            <label class="admin-field"><span class="admin-field__label">More detail (optional)</span><input class="admin-field__input" type="text" name="reason" maxlength="200"></label>
+            <div class="admin-dialog__actions">
+                <button class="btn btn-outline" type="submit" value="cancel" formnovalidate>Back</button>
+                <button class="btn btn-secondary" type="submit" value="ok">Reject order</button>
+            </div>
+        </form>
+    </dialog>
+
+    <p class="admin-toast" data-admin-toast role="status" aria-live="polite" hidden></p>
+
+    <script type="module" src="../assets/js/admin/panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+/* ===================================================================
+   CART — drawer + checkout (<dialog class="cart">, order.html)
+   JS: assets/js/order/cart.js. Also holds .otp (mobile OTP block),
+   which order-status.html reuses.
+   =================================================================== */
+.cart {
+    position: fixed; inset: 0 0 0 auto;
+    width: min(480px, 100vw); max-width: none; height: 100dvh; max-height: none;
+    margin: 0; padding: 0;
+    border: 0;
+    background: var(--surface-cream);
+    color: var(--ink);
+    box-shadow: var(--shadow-lg);
+
+    &::backdrop { background: rgba(26, 20, 14, .55); }   /* --black at 55% (backdrop can't read custom properties in every browser) */
+
+    & .cart__panel { display: flex; flex-direction: column; height: 100%; }
+    & .cart__head {
+        display: flex; align-items: center; justify-content: space-between; gap: var(--sp15);
+        padding: var(--sp20) var(--sp25);
+        border-bottom: 1px solid var(--line);
+    }
+    & .cart__title { font-size: var(--f30); }
+    & .cart__close {
+        display: grid; place-items: center;
+        width: var(--sp40); height: var(--sp40);
+        border-radius: var(--r-full);
+        transition: var(--transition);
+
+        & svg { width: var(--sp20); height: var(--sp20); }
+        &:hover, &:focus-visible { background: var(--surface-sand); }
+    }
+    & .cart__body { flex: 1; overflow-y: auto; padding: var(--sp20) var(--sp25); }
+    & .cart__foot {
+        display: flex; flex-direction: column; gap: var(--sp10);
+        padding: var(--sp20) var(--sp25);
+        border-top: 1px solid var(--line);
+        background: var(--white);
+
+        &:empty { display: none; }
+    }
+
+    /* cart lines */
+    & .cart__shop { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp4) var(--sp10); margin-bottom: var(--sp15); }
+    & .cart__shop-label { font-size: var(--f12); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    & .cart__shop-name { font-family: var(--font-gloock); font-size: var(--f20); }
+    & .cart__shop-off, & .cart__line-problem { flex-basis: 100%; font-size: var(--f14); font-weight: 600; color: var(--accent-red); }
+    & .cart__note {
+        margin-bottom: var(--sp15); padding: var(--sp10) var(--sp15);
+        border-radius: var(--r-sm);
+        background: color-mix(in srgb, var(--primary-yellow) 30%, var(--white));
+        font-size: var(--f14);
+    }
+    & .cart__lines { display: flex; flex-direction: column; }
+    & .cart__line {
+        display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--sp8) var(--sp15);
+        padding-block: var(--sp15);
+        border-bottom: 1px solid var(--line);
+
+        &.cart__line--off .cart__line-name { color: var(--muted); }
+    }
+    & .cart__line-name { font-size: var(--f16); font-weight: 600; line-height: 1.3; }
+    & .cart__line-meta { font-size: var(--f14); color: var(--muted); }
+    & .cart__line-total { grid-column: 2; font-weight: 700; text-align: right; }
+    & .cart__qty {
+        display: flex; align-items: center; gap: var(--sp4);
+        grid-column: 2; grid-row: 1;
+        border: 1px solid var(--line); border-radius: var(--r-full);
+        background: var(--white);
+    }
+    & .cart__step {
+        display: grid; place-items: center;
+        width: var(--sp40); height: var(--sp40);
+        border-radius: var(--r-full);
+        transition: var(--transition);
+
+        & svg { width: var(--sp20); height: var(--sp20); }
+        &:hover, &:focus-visible { background: var(--surface-sand); }
+    }
+    & .cart__qty-num { min-width: var(--sp20); font-weight: 700; text-align: center; }
+
+    & .cart__empty { padding-block: var(--sp60); text-align: center; color: var(--muted); }
+    & .cart__empty-title { font-family: var(--font-gloock); font-size: var(--f24); color: var(--ink); }
+    & .cart__total { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--f16); }
+    & .cart__total strong { font-family: var(--font-gloock); font-size: var(--f24); }
+    & .cart__cta { width: 100%; }
+    & .cart__cta:disabled { background: var(--surface-sand); color: var(--muted); cursor: not-allowed; }
+    & .cart__msg { font-size: var(--f14); font-weight: 600; color: var(--accent-red); }
+    & .cart__msg:empty { display: none; }
+
+    /* checkout */
+    & .cart__back { margin-bottom: var(--sp15); font-size: var(--f14); }
+    & .cart__group {
+        display: flex; flex-direction: column; gap: var(--sp8);
+        margin-bottom: var(--sp20); padding: var(--sp20);
+        border: 1px solid var(--line); border-radius: var(--r-md);
+        background: var(--white);
+    }
+    & .cart__legend { padding-inline: var(--sp8); font-family: var(--font-gloock); font-size: var(--f20); }
+    & .cart__label { font-size: var(--f12); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    & .cart__input {
+        width: 100%;
+        margin-bottom: var(--sp10); padding: var(--sp10) var(--sp15);
+        border: 1px solid var(--line); border-radius: var(--r-sm);
+        background: var(--white);
+        font: inherit; font-size: var(--f16);
+
+        &:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+    }
+    & .cart__slots { display: flex; flex-wrap: wrap; gap: var(--sp8); }
+    & .cart__slot {
+        position: relative;
+        display: flex; flex-direction: column; align-items: center;
+        min-width: 92px; padding: var(--sp8) var(--sp15);
+        border: 1px solid var(--line); border-radius: var(--r-sm);
+        background: var(--white);
+        cursor: pointer;
+        transition: var(--transition);
+
+        &:hover { border-color: var(--ink); }
+        &:has(:checked) { border-color: var(--ink); background: var(--ink); color: var(--white); }
+        &:has(:focus-visible) { outline: 2px solid var(--primary-yellow-dark); outline-offset: 2px; }
+    }
+    & .cart__slot-input { position: absolute; opacity: 0; pointer-events: none; }
+    & .cart__slot-time { font-weight: 700; }
+    & .cart__slot-note { font-size: var(--f12); opacity: .75; }
+    & .cart__summary { padding: var(--sp15) var(--sp20); border-radius: var(--r-md); background: var(--surface-sand); }
+    & .cart__summary-row { display: flex; justify-content: space-between; font-size: var(--f16); }
+    & .cart__hint { font-size: var(--f14); color: var(--muted); }
+    & .cart__hint--field { margin-top: calc(var(--sp8) * -1); margin-bottom: var(--sp10); font-size: var(--f12); }
+
+    @media (max-width: 575.98px) {
+        & .cart__head, & .cart__body, & .cart__foot { padding-inline: var(--sp15); }
+        & .cart__group { padding: var(--sp15); }
+    }
+}
+
+/* -------------------------------------------------------------------
+   OTP — mobile number → code → verified (order/customer.js)
+   ------------------------------------------------------------------- */
+.otp {
+    display: flex; flex-direction: column; gap: var(--sp8);
+
+    & .otp__label { font-size: var(--f12); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    & .otp__label strong { color: var(--ink); letter-spacing: 0; text-transform: none; }
+    & .otp__row { display: flex; align-items: stretch; gap: var(--sp8); }
+    & .otp__cc {
+        display: grid; place-items: center;
+        padding-inline: var(--sp10);
+        border: 1px solid var(--line); border-radius: var(--r-sm);
+        background: var(--surface-sand);
+        font-weight: 600;
+    }
+    & .otp__input {
+        flex: 1; min-width: 0;
+        padding: var(--sp10) var(--sp15);
+        border: 1px solid var(--line); border-radius: var(--r-sm);
+        background: var(--white);
+        font: inherit; font-size: var(--f16); letter-spacing: .04em;
+
+        &:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+        &.otp__input--code { letter-spacing: .3em; }
+    }
+    & .otp__btn { flex-shrink: 0; width: auto; padding: var(--sp10) var(--sp20); }
+    & .otp__hint { font-size: var(--f12); color: var(--muted); }
+    & .otp__links { display: flex; flex-wrap: wrap; gap: var(--sp15); }
+    & .otp__resend { font-size: var(--f14); }
+    & .otp__resend:disabled { color: var(--muted); cursor: default; }
+    & .otp__msg { font-size: var(--f14); font-weight: 600; color: var(--accent-red); }
+    & .otp__msg[data-kind="ok"] { color: var(--accent-green); }
+    & .otp__msg:empty { display: none; }
+    & .otp__done { display: flex; align-items: center; gap: var(--sp8); font-size: var(--f16); }
+    & .otp__tick { width: var(--sp25); height: var(--sp25); padding: var(--sp4); border-radius: var(--r-full); background: var(--accent-green); color: var(--white); }
+    & .otp__change { align-self: flex-start; font-size: var(--f14); }
+
+    @media (max-width: 575.98px) {
+        & .otp__row { flex-wrap: wrap; }
+        & .otp__btn { width: 100%; }
+    }
+}
+
+/* -------------------------------------------------------------------
+   Phase 3: pickup / delivery choice, address, Google sign-in
+   ------------------------------------------------------------------- */
+.cart {
+    & .cart__shop-ways { font-size: var(--f14); color: var(--muted); }
+    & .cart__way { flex: 1; min-width: 140px; padding-block: var(--sp10); }
+    & .cart__way--off { opacity: .5; cursor: not-allowed; }
+    & .cart__input--area { resize: vertical; }
+    & .cart__delivery { display: flex; flex-direction: column; gap: var(--sp8); }
+    & .cart__locate { align-self: flex-start; width: auto; padding: var(--sp8) var(--sp20); font-size: var(--f14); }
+    & .cart__hint--field[data-kind="error"] { font-weight: 600; color: var(--accent-red); }
+    & .cart__hint--field[data-kind="ok"] { color: var(--accent-green); }
+    & .cart__check { display: flex; align-items: center; gap: var(--sp8); font-size: var(--f14); cursor: pointer; }
+    & .cart__summary-row--total { margin-top: var(--sp4); padding-top: var(--sp8); border-top: 1px solid var(--line); }
+    & .cart__summary .cart__line-problem { font-size: var(--f14); font-weight: 600; color: var(--accent-red); }
+}
+.otp {
+    & .otp__google { width: 100%; justify-content: center; }
+    & .otp__google-icon { width: var(--sp20); height: var(--sp20); }
+    & .otp__or { font-size: var(--f12); text-align: center; color: var(--muted); }
+}

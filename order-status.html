@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Your order | Das Khaman</title>
+    <meta name="description" content="Pay for your Das Khaman pickup order by UPI and follow it live.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Poppins:wght@400;500;600;700&family=Rasa:wght@600;700&display=swap">
+
+    <link rel="stylesheet" href="assets/css/vendor.css?v=20261214k">
+    <link rel="stylesheet" href="assets/css/global/header.css?v=20261214o">
+    <link rel="stylesheet" href="assets/css/global/footer.css?v=20261214r">
+    <link rel="stylesheet" href="assets/css/sections/cart.css?v=20261215a">
+    <link rel="stylesheet" href="assets/css/sections/order-status.css">
+</head>
+<body class="page-order page-status">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="header">
+        <span class="site-header__progress" data-scroll-progress aria-hidden="true"></span>
+        <img class="site-header__badge" src="assets/images/house-of-khaman-1922.svg" alt="The House of Khaman, since 1922" width="81" height="91">
+
+        <a class="site-header__logo" href="index.html" aria-label="Das Khaman — home">
+            <img class="site-header__logo-img" src="assets/images/logo-das-khaman.svg" alt="Das Khaman" width="193" height="139">
+        </a>
+
+        <a class="btn btn-primary btn-icon site-header__order" href="order.html" data-order-open>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 7a3 3 0 0 1 6 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Order now</span>
+            <span class="site-header__order-count" data-cart-count hidden>0</span>
+        </a>
+    </header>
+
+    <main id="main">
+        <section class="order-status" id="order-status" aria-label="Order status">
+            <div class="container order-status__inner" data-status aria-live="polite">
+                <p class="order-status__loading">Loading your order…</p>
+                <noscript><p class="order-status__loading">Turn on JavaScript to see your order, or call the shop on <a class="btn-link btn-accent" href="tel:+918866179900">+91 88661 79900</a>.</p></noscript>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <div class="container">
+            <div class="site-footer__bottom">
+                <p class="site-footer__copy">© Khamanwala Food Products Pvt. Ltd. All rights reserved.</p>
+                <a class="site-footer__top" href="index.html">Back to home
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/vendor.js?v=20261214u" defer></script>
+    <script type="module" src="assets/js/order/cart-store.js"></script>
+    <script type="module" src="assets/js/order/status.js"></script>
+</body>
+</html>

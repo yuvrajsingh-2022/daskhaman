@@ -17,6 +17,45 @@
     <a class="skip-link" href="#footer">Skip to footer</a>
 
     <main id="main">
+        <section class="container" aria-label="Fonts and colour codes" style="padding-block: var(--sp40);">
+            <div class="section-title-wrap section-title-left"><span class="title-eyebrow">Reference</span><h2>Fonts &amp; colour codes</h2></div>
+            <h3 style="margin-bottom:var(--sp15);">Fonts (Google Fonts)</h3>
+            <table style="width:100%; border-collapse:collapse; font-size:var(--f14); margin-bottom:var(--sp40);"><tr style="border-bottom:2px solid var(--ink); text-align:left;"><th style="padding:var(--sp10);">Font</th><th style="padding:var(--sp10);">Sample</th><th style="padding:var(--sp10);">Weights</th><th style="padding:var(--sp10);">Used for</th><th style="padding:var(--sp10);">Token</th></tr>
+<tr style="border-bottom:1px solid var(--line);"><td style="padding:var(--sp10);"><strong style="font-size:var(--f18);">Gloock</strong><br>font-family: "Gloock", Georgia, serif</td><td style="padding:var(--sp10); font-family:var(--font-gloock); font-size:var(--f30);">Das Khaman 1922</td><td style="padding:var(--sp10);">Regular (600 in CSS)</td><td style="padding:var(--sp10);">h1–h4, big numbers, years, card titles</td><td style="padding:var(--sp10);"><code>--font-gloock</code></td></tr>
+<tr style="border-bottom:1px solid var(--line);"><td style="padding:var(--sp10);"><strong style="font-size:var(--f18);">Poppins</strong><br>font-family: "Poppins", system-ui, sans-serif</td><td style="padding:var(--sp10); font-family:var(--font-poppins); font-size:var(--f20);">Heritage food of Ahmedabad</td><td style="padding:var(--sp10);">400, 500, 600, 700</td><td style="padding:var(--sp10);">Body text, buttons, labels, eyebrows (700, uppercase), h5–h6</td><td style="padding:var(--sp10);"><code>--font-poppins</code></td></tr>
+<tr style="border-bottom:1px solid var(--line);"><td style="padding:var(--sp10);"><strong style="font-size:var(--f18);">Rasa</strong><br>font-family: "Rasa", "Noto Serif Gujarati", serif</td><td lang="gu" style="padding:var(--sp10); font-family:var(--font-gujarati); font-weight:600; font-size:var(--f30); color:var(--logo-red);">સાદા ખમણ</td><td style="padding:var(--sp10);">600, 700</td><td style="padding:var(--sp10);">All Gujarati text: hero dish name, ticker, footer wordmark</td><td style="padding:var(--sp10);"><code>--font-gujarati</code></td></tr></table>
+            <p style="font-size:var(--f14); margin-bottom:var(--sp40);">Type sizes: 12 · 14 · 16 · 18 · 20 · 24 · 30 · 40 px, fluid 50→40 and 70→55, display 90 px (tokens <code>--f12</code> … <code>--f90</code>). Body line-height 1.6, headings 1.05.</p>
+            <h3 style="margin-bottom:var(--sp15);">Brand colours</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:var(--sp15); margin-bottom:var(--sp40);">
+<div style="border-radius:var(--r-md); overflow:hidden; border:1px solid var(--line); background:var(--white);"><div style="height:70px; background:var(--logo-red);"></div><div style="padding:var(--sp10); font-size:var(--f12);"><strong style="font-size:var(--f14);">#E40010</strong><br><code>--logo-red</code><br>Logo red · dish names, ticker, CTA</div></div>
+<div style="border-radius:var(--r-md); overflow:hidden; border:1px solid var(--line); background:var(--white);"><div style="height:70px; background:var(--accent-red);"></div><div style="padding:var(--sp10); font-size:var(--f12);"><strong style="font-size:var(--f14);">#C8402F</strong><br><code>--accent-red</code><br>Eyebrows, progress bar, lines</div></div>
+<div style="border-radius:var(--r-md); overflow:hidden; border:1px solid var(--line); background:var(--white);"><div style="height:70px; background:var(--primary-yellow);"></div><div style="padding:var(--sp10); font-size:var(--f12);"><strong style="font-size:var(--f14);">#F2C230</strong><br><code>--primary-yellow</code><br>Primary buttons, order band</div></div>
+<div style="border-radius:var(--r-md); overflow:hidden; border:1px solid var(--line); background:var(--white);"><div style="height:70px; background:var(--primary-yellow-dark);"></div><div style="padding:var(--sp10); font-size:var(--f12);"><strong style="font-size:var(--f14);">#D9A916</strong><br><code>--primary-yellow-dark</code><br>Yellow hover</div></div>
+<div style="border-radius:var(--r-md); overflow:hidden; border:1px solid var(--line); background:var(--white);"><div style="height:70px; background:var(--accent-green);"></div><div style="padding:var(--sp10); font-size:var(--f12);"><strong style="font-size:var(--f14);">#3F7D3A</strong><br><code>--accent-green</code><br>Accent spans</div></div>
+<div style="border-radius:var(--r-md); overflow:hidden; border:1px solid var(--line); background:var(--white);"><div style="height:70px; background:var(--ink);"></div><div style="padding:var(--sp10); font-size:var(--f12);"><strong style="font-size:var(--f14);">#2B2118</strong><br><code>--ink</code><br>Text, dark sections, footer</div></div>
+<div style="border-radius:var(--r-md); overflow:hidden; border:1px solid var(--line); background:var(--white);"><div style="height:70px; background:var(--black);"></div><div style="padding:var(--sp10); font-size:var(--f12);"><strong style="font-size:var(--f14);">#1A140E</strong><br><code>--black</code><br>Deepest text</div></div>
+<div style="border-radius:var(--r-md); overflow:hidden; border:1px solid var(--line); background:var(--white);"><div style="height:70px; background:var(--muted);"></div><div style="padding:var(--sp10); font-size:var(--f12);"><strong style="font-size:var(--f14);">#6B5E50</strong><br><code>--muted</code><br>Secondary text</div></div>
+<div style="border-radius:var(--r-md); overflow:hidden; border:1px solid var(--line); background:var(--white);"><div style="height:70px; background:var(--line);"></div><div style="padding:var(--sp10); font-size:var(--f12);"><strong style="font-size:var(--f14);">#D8CBB3</strong><br><code>--line</code><br>Borders, dividers</div></div>
+<div style="border-radius:var(--r-md); overflow:hidden; border:1px solid var(--line); background:var(--white);"><div style="height:70px; background:var(--surface-cream);"></div><div style="padding:var(--sp10); font-size:var(--f12);"><strong style="font-size:var(--f14);">#FBF6EC</strong><br><code>--surface-cream</code><br>Page background</div></div>
+<div style="border-radius:var(--r-md); overflow:hidden; border:1px solid var(--line); background:var(--white);"><div style="height:70px; background:var(--surface-sand);"></div><div style="padding:var(--sp10); font-size:var(--f12);"><strong style="font-size:var(--f14);">#EADFC8</strong><br><code>--surface-sand</code><br>Alternate sections</div></div>
+<div style="border-radius:var(--r-md); overflow:hidden; border:1px solid var(--line); background:var(--white);"><div style="height:70px; background:var(--white);"></div><div style="padding:var(--sp10); font-size:var(--f12);"><strong style="font-size:var(--f14);">#FFFFFF</strong><br><code>--white</code><br>Cards, text on dark</div></div>
+            </div>
+            <h3 style="margin-bottom:var(--sp15);">Dish tones (hero background per dish)</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:var(--sp10);">
+<div style="padding:var(--sp15); border-radius:var(--r-md); background:var(--tone-sada); border:1px solid var(--line); font-size:var(--f12);"><strong>#FFF3C9</strong><br>Sada Khaman<br><code>--tone-sada</code></div>
+<div style="padding:var(--sp15); border-radius:var(--r-md); background:var(--tone-mari); border:1px solid var(--line); font-size:var(--f12);"><strong>#F3E7D6</strong><br>Mariwala Khaman<br><code>--tone-mari</code></div>
+<div style="padding:var(--sp15); border-radius:var(--r-md); background:var(--tone-dahi); border:1px solid var(--line); font-size:var(--f12);"><strong>#EAF1F3</strong><br>Dahiwala Khaman<br><code>--tone-dahi</code></div>
+<div style="padding:var(--sp15); border-radius:var(--r-md); background:var(--tone-tamtam); border:1px solid var(--line); font-size:var(--f12);"><strong>#FCE4D8</strong><br>Tam Tam Khaman<br><code>--tone-tamtam</code></div>
+<div style="padding:var(--sp15); border-radius:var(--r-md); background:var(--tone-green); border:1px solid var(--line); font-size:var(--f12);"><strong>#E4F2E0</strong><br>Greenfry Khaman<br><code>--tone-green</code></div>
+<div style="padding:var(--sp15); border-radius:var(--r-md); background:var(--tone-dahitamtam); border:1px solid var(--line); font-size:var(--f12);"><strong>#FBE8E1</strong><br>Dahi Tam Tam<br><code>--tone-dahitamtam</code></div>
+<div style="padding:var(--sp15); border-radius:var(--r-md); background:var(--tone-sandwich); border:1px solid var(--line); font-size:var(--f12);"><strong>#E9F1E0</strong><br>Sandwich Dhokla<br><code>--tone-sandwich</code></div>
+<div style="padding:var(--sp15); border-radius:var(--r-md); background:var(--tone-sev); border:1px solid var(--line); font-size:var(--f12);"><strong>#FBE6E8</strong><br>Sev Khamni<br><code>--tone-sev</code></div>
+<div style="padding:var(--sp15); border-radius:var(--r-md); background:var(--tone-fulwadi); border:1px solid var(--line); font-size:var(--f12);"><strong>#F6E9D4</strong><br>Fulwadi<br><code>--tone-fulwadi</code></div>
+<div style="padding:var(--sp15); border-radius:var(--r-md); background:var(--tone-buff); border:1px solid var(--line); font-size:var(--f12);"><strong>#F3ECDF</strong><br>Buffwada<br><code>--tone-buff</code></div>
+<div style="padding:var(--sp15); border-radius:var(--r-md); background:var(--tone-samosa); border:1px solid var(--line); font-size:var(--f12);"><strong>#FBEBDB</strong><br>Chinese Samosa<br><code>--tone-samosa</code></div>
+<div style="padding:var(--sp15); border-radius:var(--r-md); background:var(--tone-toast); border:1px solid var(--line); font-size:var(--f12);"><strong>#FFF0D8</strong><br>Toast Khaman<br><code>--tone-toast</code></div>
+            </div>
+        </section>
 
         <!-- 1. PAGE INDEX -->
         <section class="container" aria-label="Page index" style="padding-block: var(--sp60);">
@@ -31,6 +70,31 @@
                         <td class="pages-nav__num">01</td>
                         <td>Home landing page</td>
                         <td><a class="pages-nav__link" href="index.html">index.html</a></td>
+                    </tr>
+                    <tr>
+                        <td class="pages-nav__num">02</td>
+                        <td>Order for pickup: full live menu, shop picker, nearest shop, cart drawer, checkout (name, mobile OTP, pickup slot)</td>
+                        <td><a class="pages-nav__link" href="order.html">order.html</a></td>
+                    </tr>
+                    <tr>
+                        <td class="pages-nav__num">03</td>
+                        <td>Order status: UPI QR, UTR entry, live progress, pickup code (?code=DK-XXXX-0001); without a code, the customer's orders</td>
+                        <td><a class="pages-nav__link" href="order-status.html">order-status.html</a></td>
+                    </tr>
+                    <tr>
+                        <td class="pages-nav__num">03b</td>
+                        <td>Customer account: Google / email sign-in, profile, saved addresses, favourites, past orders with Reorder (Phase 3)</td>
+                        <td><a class="pages-nav__link" href="account.html">account.html</a></td>
+                    </tr>
+                    <tr>
+                        <td class="pages-nav__num">04</td>
+                        <td>Admin sign in (shop admin / head office)</td>
+                        <td><a class="pages-nav__link" href="admin/login.html">admin/login.html</a></td>
+                    </tr>
+                    <tr>
+                        <td class="pages-nav__num">05</td>
+                        <td>Admin panel: orders (live, alerts, payment check, accept / reject, preparing → ready → picked up, no-show), menu &amp; prices, stock, time windows, shop settings, price log, shops, master menu, admins</td>
+                        <td><a class="pages-nav__link" href="admin/index.html">admin/index.html</a></td>
                     </tr>
                 </tbody>
             </table>

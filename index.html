@@ -13,10 +13,11 @@
     <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css">
     <link rel="stylesheet" href="assets/css/vendor.css?v=20261214k">
     <link rel="stylesheet" href="assets/css/global/loader.css?v=20261212zm">
-    <link rel="stylesheet" href="assets/css/global/header.css?v=20261212zm">
+    <link rel="stylesheet" href="assets/css/global/header.css?v=20261214o">
     <link rel="stylesheet" href="assets/css/global/footer.css?v=20261214r">
     <link rel="stylesheet" href="assets/css/global/lightbox.css?v=20261214j">
     <link rel="stylesheet" href="assets/css/sections/hero.css?v=20261214j">
+    <link rel="stylesheet" href="assets/css/sections/menu.css">
     <link rel="stylesheet" href="assets/css/global/fun.css?v=20261214n">
     <link rel="stylesheet" href="assets/css/sections/thela.css?v=20261214q">
     <link rel="stylesheet" href="assets/css/sections/story.css?v=20261214m">
@@ -59,29 +60,11 @@
             <img class="site-header__logo-img" src="assets/images/logo-das-khaman.svg" alt="Das Khaman" width="193" height="139">
         </a>
 
-        <button class="site-header__toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="primary-nav">
-            <span class="site-header__toggle-label">Menu</span>
-            <span class="site-header__toggle-dot" aria-hidden="true">
-                <svg class="site-header__burger" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path class="site-header__burger-line site-header__burger-line--top" d="M2 4.5h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                    <path class="site-header__burger-line site-header__burger-line--mid" d="M2 8h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                    <path class="site-header__burger-line site-header__burger-line--bot" d="M2 11.5h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                </svg>
-            </span>
-        </button>
-
-        <nav class="site-header__nav" id="primary-nav" aria-label="Primary" hidden>
-            <ul class="site-header__nav-list">
-                <li><a class="site-header__nav-link" href="#hero">Our menu</a></li>
-                <li><a class="site-header__nav-link" href="#story">Our story</a></li>
-                <li><a class="site-header__nav-link" href="#live-counters">Live counters</a></li>
-                <li><a class="site-header__nav-link" href="#press">Awards &amp; press</a></li>
-                <li><a class="site-header__nav-link" href="#order">Order online</a></li>
-                <li><a class="site-header__nav-link" href="#outlets">Find us</a></li>
-                <li><a class="site-header__nav-link" href="tel:+918866179900">Call us</a></li>
-            </ul>
-            <p class="site-header__nav-meta">13 outlets across Ahmedabad &amp; Gandhinagar</p>
-        </nav>
+        <a class="btn btn-primary btn-icon site-header__order" href="order.html" data-order-open>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 7a3 3 0 0 1 6 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span>Order now</span>
+            <span class="site-header__order-count" data-cart-count hidden>0</span>
+        </a>
     </header>
 
     <main id="main">
@@ -155,6 +138,19 @@
             </div>
 
           </div>
+        </section>
+
+        <!-- ============ MENU — live menu per shop from Supabase (order/menu.js) ============ -->
+        <section class="menu menu--home" id="menu" aria-label="Our menu" data-menu data-menu-limit="4">
+            <div class="container">
+                <div class="section-title-wrap">
+                    <span class="title-eyebrow">Order for pickup</span>
+                    <h2>Our <span>menu</span></h2>
+                    <div class="section-title-desc"><p>A few favourites from the counter. See the full menu, today's prices and what is in stock at your nearest shop.</p></div>
+                </div>
+                <ul class="menu__grid" data-menu-grid aria-live="polite"></ul>
+                <a class="btn btn-primary menu__more" href="order.html">See the full menu &amp; order</a>
+            </div>
         </section>
 
         <!-- ============ THELA — the cart's journey 1922 → today (journey.js pins it; CLAUDE.md §8.3) ============ -->
@@ -608,6 +604,7 @@
     <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
     <script src="assets/js/vendor.js?v=20261214u" defer></script>
     <script src="assets/js/sliders.js?v=20261214j" defer></script>
+    <script type="module" src="assets/js/order/menu.js"></script>
     <script src="assets/js/hero.js?v=20261214j" defer></script>
     <script src="assets/js/journey.js?v=20261214s" defer></script>
     <script src="assets/js/animations.js?v=20261214j" defer></script>

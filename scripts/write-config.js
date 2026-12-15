@@ -5,10 +5,17 @@
    Locally, copy assets/js/config.example.js to assets/js/config.js instead. */
 const fs = require('fs');
 const path = require('path');
-const url = (process.env.SUPABASE_URL || '').trim();
-const key = (process.env.SUPABASE_ANON_KEY || '').trim();
-if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url) || !key) {
-    console.error('Set SUPABASE_URL and SUPABASE_ANON_KEY in Vercel → Settings → Environment Variables.');
+const clean = v => (v || '').trim().replace(/^["']|["']$/g, '');
+const url = clean(process.env.SUPABASE_URL).replace(/\/+$/, '');
+const key = clean(process.env.SUPABASE_ANON_KEY);
+const env = process.env.VERCEL_ENV ? ` (this is a "${process.env.VERCEL_ENV}" deployment: the variable must be ticked for that environment)` : '';
+const problems = [];
+if (!url) problems.push('SUPABASE_URL is missing' + env);
+else if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)) problems.push(`SUPABASE_URL should look like https://<project-ref>.supabase.co (got "${url}")`);
+if (!key) problems.push('SUPABASE_ANON_KEY is missing' + env);
+if (problems.length) {
+    problems.forEach(p => console.error('✗ ' + p));
+    console.error('Fix in Vercel → Settings → Environment Variables, then redeploy.');
     process.exit(1);
 }
 if (/service_role|^sb_secret_/.test(key)) {
